@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "wcaId": "2016SHEN13",
-  "generatedAt": "2026-11-16T12:47:28.638Z",
+  "generatedAt": "2026-11-23T14:42:15.011Z",
   "sources": {
     "official": {
-      "fetchedAt": "2026-11-16T12:47:28.638Z",
-      "exportDate": "2026-11-15T00:30:08Z",
+      "fetchedAt": "2026-11-23T14:42:15.011Z",
+      "exportDate": "2026-11-22T00:30:17Z",
       "country": "CA",
       "competitionCount": 6,
       "events": {
@@ -14,18 +14,18 @@
             "timeMs": 2820,
             "precisionMs": 10,
             "rank": {
-              "world": 23466,
-              "continent": 6471,
-              "country": 833
+              "world": 23541,
+              "continent": 6496,
+              "country": 835
             }
           },
           "average": {
             "timeMs": 3640,
             "precisionMs": 10,
             "rank": {
-              "world": 10090,
-              "continent": 2803,
-              "country": 371
+              "world": 10124,
+              "continent": 2816,
+              "country": 375
             },
             "kind": "ao5"
           },
@@ -89,17 +89,17 @@
             "timeMs": 8150,
             "precisionMs": 10,
             "rank": {
-              "world": 8971,
-              "continent": 2316,
-              "country": 310
+              "world": 9022,
+              "continent": 2326,
+              "country": 312
             }
           },
           "average": {
             "timeMs": 8790,
             "precisionMs": 10,
             "rank": {
-              "world": 3937,
-              "continent": 1059,
+              "world": 3964,
+              "continent": 1063,
               "country": 144
             },
             "kind": "ao5"
@@ -202,17 +202,17 @@
             "timeMs": 37080,
             "precisionMs": 10,
             "rank": {
-              "world": 7600,
-              "continent": 1827,
-              "country": 209
+              "world": 7628,
+              "continent": 1832,
+              "country": 210
             }
           },
           "average": {
             "timeMs": 42690,
             "precisionMs": 10,
             "rank": {
-              "world": 7523,
-              "continent": 1835,
+              "world": 7545,
+              "continent": 1840,
               "country": 211
             },
             "kind": "ao5"
@@ -286,8 +286,8 @@
             "timeMs": 271750,
             "precisionMs": 10,
             "rank": {
-              "world": 9257,
-              "continent": 2084,
+              "world": 9285,
+              "continent": 2092,
               "country": 267
             }
           },
@@ -322,18 +322,18 @@
             "timeMs": 19110,
             "precisionMs": 10,
             "rank": {
-              "world": 13686,
-              "continent": 3252,
-              "country": 395
+              "world": 13727,
+              "continent": 3258,
+              "country": 398
             }
           },
           "average": {
             "timeMs": 20930,
             "precisionMs": 10,
             "rank": {
-              "world": 9242,
-              "continent": 2191,
-              "country": 276
+              "world": 9277,
+              "continent": 2196,
+              "country": 279
             },
             "kind": "ao5"
           },
@@ -378,9 +378,9 @@
             "timeMs": 49590,
             "precisionMs": 10,
             "rank": {
-              "world": 32089,
-              "continent": 10889,
-              "country": 1025
+              "world": 32193,
+              "continent": 10925,
+              "country": 1030
             }
           },
           "average": null,
@@ -414,8 +414,8 @@
             "timeMs": 5690,
             "precisionMs": 10,
             "rank": {
-              "world": 23451,
-              "continent": 6212,
+              "world": 23512,
+              "continent": 6223,
               "country": 733
             }
           },
@@ -423,8 +423,8 @@
             "timeMs": 9320,
             "precisionMs": 10,
             "rank": {
-              "world": 27057,
-              "continent": 7135,
+              "world": 27120,
+              "continent": 7152,
               "country": 891
             },
             "kind": "ao5"
@@ -470,8 +470,8 @@
             "timeMs": 5070,
             "precisionMs": 10,
             "rank": {
-              "world": 13988,
-              "continent": 3879,
+              "world": 14022,
+              "continent": 3887,
               "country": 432
             }
           },
@@ -479,8 +479,8 @@
             "timeMs": 7510,
             "precisionMs": 10,
             "rank": {
-              "world": 11539,
-              "continent": 3062,
+              "world": 11560,
+              "continent": 3071,
               "country": 365
             },
             "kind": "ao5"
@@ -526,8 +526,8 @@
             "timeMs": 35000,
             "precisionMs": 10,
             "rank": {
-              "world": 15106,
-              "continent": 4894,
+              "world": 15156,
+              "continent": 4922,
               "country": 536
             }
           },
@@ -535,9 +535,9 @@
             "timeMs": 39460,
             "precisionMs": 10,
             "rank": {
-              "world": 12286,
-              "continent": 3988,
-              "country": 424
+              "world": 12327,
+              "continent": 4011,
+              "country": 425
             },
             "kind": "ao5"
           },
@@ -580,7 +580,7 @@
       }
     },
     "unofficial": {
-      "fetchedAt": "2026-11-16T12:47:28.638Z",
+      "fetchedAt": "2026-11-23T14:42:15.011Z",
       "events": {
         "222": {
           "single": {

@@ -1,37 +1,37 @@
 {
   "schemaVersion": 1,
   "username": "uselessleaf",
-  "fetchedAt": "2026-11-16T12:47:31.888Z",
+  "fetchedAt": "2026-11-23T14:42:18.404Z",
   "stats": [
     {
       "label": "league rank",
       "value": "SS",
-      "detail": "#119 Canada · #2,057 global"
+      "detail": "#127 Canada · #2,143 global"
     },
     {
       "label": "TR",
-      "value": "20000",
+      "value": "19897",
       "detail": "best rank U"
     },
     {
       "label": "APM / PPS / VS",
-      "value": "81.2 / 1.98 / 163.7",
+      "value": "79.2 / 1.94 / 160.8",
       "detail": "last 10 games stats"
     },
     {
       "label": "40L PB",
       "value": "32.950s",
-      "detail": "#410 Canada · #6,560 global"
+      "detail": "#412 Canada · #6,578 global"
     },
     {
       "label": "Blitz PB",
       "value": "587,087",
-      "detail": "#147 Canada · #1,988 global"
+      "detail": "#147 Canada · #1,984 global"
     },
     {
       "label": "win rate",
       "value": "49.8%",
-      "detail": "3,405 / 6,837 games played · 867h time played"
+      "detail": "3,405 / 6,838 games played · 868h time played"
     }
   ],
   "history": {
@@ -43,7 +43,7 @@
       },
       {
         "label": "Sep 9, 2024",
-        "value": 18128
+        "value": 18223
       },
       {
         "label": "Oct 7, 2024",
@@ -51,7 +51,7 @@
       },
       {
         "label": "Oct 23, 2024",
-        "value": 20144
+        "value": 20064
       },
       {
         "label": "Nov 11, 2024",
@@ -59,23 +59,23 @@
       },
       {
         "label": "Nov 28, 2024",
-        "value": 20288
+        "value": 20356
       },
       {
         "label": "Dec 11, 2024",
         "value": 20718
       },
       {
-        "label": "Dec 20, 2024",
-        "value": 20311
+        "label": "Dec 21, 2024",
+        "value": 20232
       },
       {
         "label": "Dec 28, 2024",
         "value": 20395
       },
       {
-        "label": "Jan 12, 2025",
-        "value": 20550
+        "label": "Jan 13, 2025",
+        "value": 20491
       },
       {
         "label": "Mar 3, 2025",
@@ -83,7 +83,7 @@
       },
       {
         "label": "Apr 9, 2025",
-        "value": 19655
+        "value": 19572
       },
       {
         "label": "Apr 27, 2025",
@@ -91,7 +91,7 @@
       },
       {
         "label": "May 16, 2025",
-        "value": 19759
+        "value": 19829
       },
       {
         "label": "May 30, 2025",
@@ -99,7 +99,7 @@
       },
       {
         "label": "Jul 10, 2025",
-        "value": 19765
+        "value": 19662
       },
       {
         "label": "Jul 27, 2025",
@@ -107,15 +107,15 @@
       },
       {
         "label": "Aug 10, 2025",
-        "value": 19692
+        "value": 19783
       },
       {
         "label": "Oct 5, 2025",
         "value": 19930
       },
       {
-        "label": "Oct 14, 2025",
-        "value": 21042
+        "label": "Oct 17, 2025",
+        "value": 20971
       },
       {
         "label": "Nov 11, 2025",
@@ -123,7 +123,7 @@
       },
       {
         "label": "Nov 29, 2025",
-        "value": 20077
+        "value": 20161
       },
       {
         "label": "Dec 16, 2025",
@@ -131,7 +131,7 @@
       },
       {
         "label": "Dec 26, 2025",
-        "value": 20381
+        "value": 20251
       },
       {
         "label": "Jan 13, 2026",
@@ -139,47 +139,47 @@
       },
       {
         "label": "Jan 27, 2026",
-        "value": 19771
+        "value": 19671
       },
       {
         "label": "Feb 5, 2026",
         "value": 19882
       },
       {
-        "label": "Feb 19, 2026",
-        "value": 20240
+        "label": "Feb 20, 2026",
+        "value": 20137
       },
       {
         "label": "Mar 12, 2026",
         "value": 19544
       },
       {
-        "label": "Apr 3, 2026",
-        "value": 19915
+        "label": "Apr 4, 2026",
+        "value": 20002
       },
       {
         "label": "Apr 24, 2026",
         "value": 20076
       },
       {
-        "label": "May 24, 2026",
-        "value": 20392
+        "label": "May 25, 2026",
+        "value": 20456
       },
       {
         "label": "Jul 14, 2026",
         "value": 20415
       },
       {
-        "label": "Oct 6, 2026",
-        "value": 20393
+        "label": "Oct 7, 2026",
+        "value": 20256
       },
       {
         "label": "Oct 24, 2026",
         "value": 20918
       },
       {
-        "label": "Nov 14, 2026",
-        "value": 20000
+        "label": "Nov 23, 2026",
+        "value": 19897
       }
     ]
   }
