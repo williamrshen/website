@@ -1,37 +1,37 @@
 {
   "schemaVersion": 1,
   "username": "uselessleaf",
-  "fetchedAt": "2026-11-23T14:42:18.404Z",
+  "fetchedAt": "2026-11-30T15:29:54.438Z",
   "stats": [
     {
       "label": "league rank",
-      "value": "SS",
-      "detail": "#127 Canada · #2,143 global"
+      "value": "U",
+      "detail": "#99 Canada · #1,663 global"
     },
     {
       "label": "TR",
-      "value": "19897",
+      "value": "20620",
       "detail": "best rank U"
     },
     {
       "label": "APM / PPS / VS",
-      "value": "79.2 / 1.94 / 160.8",
+      "value": "90.9 / 2.13 / 182.9",
       "detail": "last 10 games stats"
     },
     {
       "label": "40L PB",
       "value": "32.950s",
-      "detail": "#412 Canada · #6,578 global"
+      "detail": "#414 Canada · #6,591 global"
     },
     {
       "label": "Blitz PB",
       "value": "587,087",
-      "detail": "#147 Canada · #1,984 global"
+      "detail": "#147 Canada · #1,994 global"
     },
     {
       "label": "win rate",
       "value": "49.8%",
-      "detail": "3,405 / 6,838 games played · 868h time played"
+      "detail": "3,433 / 6,889 games played · 873h time played"
     }
   ],
   "history": {
@@ -43,143 +43,143 @@
       },
       {
         "label": "Sep 9, 2024",
-        "value": 18223
+        "value": 18118
       },
       {
-        "label": "Oct 7, 2024",
-        "value": 19133
+        "label": "Oct 8, 2024",
+        "value": 19095
       },
       {
-        "label": "Oct 23, 2024",
-        "value": 20064
+        "label": "Oct 24, 2024",
+        "value": 20155
       },
       {
-        "label": "Nov 11, 2024",
-        "value": 20130
+        "label": "Nov 12, 2024",
+        "value": 19810
       },
       {
-        "label": "Nov 28, 2024",
-        "value": 20356
+        "label": "Dec 1, 2024",
+        "value": 20397
       },
       {
-        "label": "Dec 11, 2024",
-        "value": 20718
+        "label": "Dec 12, 2024",
+        "value": 20781
       },
       {
-        "label": "Dec 21, 2024",
-        "value": 20232
+        "label": "Dec 23, 2024",
+        "value": 20465
       },
       {
-        "label": "Dec 28, 2024",
-        "value": 20395
+        "label": "Jan 1, 2025",
+        "value": 20345
       },
       {
-        "label": "Jan 13, 2025",
-        "value": 20491
+        "label": "Jan 18, 2025",
+        "value": 20655
       },
       {
-        "label": "Mar 3, 2025",
-        "value": 20137
+        "label": "Mar 16, 2025",
+        "value": 20167
       },
       {
-        "label": "Apr 9, 2025",
-        "value": 19572
+        "label": "Apr 13, 2025",
+        "value": 19580
       },
       {
-        "label": "Apr 27, 2025",
-        "value": 19994
+        "label": "May 8, 2025",
+        "value": 20008
       },
       {
-        "label": "May 16, 2025",
-        "value": 19829
+        "label": "May 22, 2025",
+        "value": 19838
       },
       {
-        "label": "May 30, 2025",
-        "value": 20462
+        "label": "Jun 3, 2025",
+        "value": 20555
       },
       {
-        "label": "Jul 10, 2025",
-        "value": 19662
-      },
-      {
-        "label": "Jul 27, 2025",
-        "value": 19945
-      },
-      {
-        "label": "Aug 10, 2025",
-        "value": 19783
-      },
-      {
-        "label": "Oct 5, 2025",
-        "value": 19930
-      },
-      {
-        "label": "Oct 17, 2025",
-        "value": 20971
-      },
-      {
-        "label": "Nov 11, 2025",
+        "label": "Jul 17, 2025",
         "value": 20135
       },
       {
-        "label": "Nov 29, 2025",
-        "value": 20161
+        "label": "Aug 4, 2025",
+        "value": 19583
       },
       {
-        "label": "Dec 16, 2025",
-        "value": 19536
+        "label": "Aug 19, 2025",
+        "value": 20025
       },
       {
-        "label": "Dec 26, 2025",
-        "value": 20251
+        "label": "Oct 7, 2025",
+        "value": 20363
       },
       {
-        "label": "Jan 13, 2026",
-        "value": 19962
+        "label": "Oct 29, 2025",
+        "value": 21004
       },
       {
-        "label": "Jan 27, 2026",
-        "value": 19671
+        "label": "Nov 24, 2025",
+        "value": 19884
       },
       {
-        "label": "Feb 5, 2026",
-        "value": 19882
+        "label": "Dec 9, 2025",
+        "value": 19805
       },
       {
-        "label": "Feb 20, 2026",
-        "value": 20137
+        "label": "Dec 23, 2025",
+        "value": 19832
       },
       {
-        "label": "Mar 12, 2026",
-        "value": 19544
+        "label": "Jan 5, 2026",
+        "value": 19800
       },
       {
-        "label": "Apr 4, 2026",
-        "value": 20002
+        "label": "Jan 23, 2026",
+        "value": 19894
       },
       {
-        "label": "Apr 24, 2026",
-        "value": 20076
+        "label": "Feb 1, 2026",
+        "value": 19867
       },
       {
-        "label": "May 25, 2026",
-        "value": 20456
+        "label": "Feb 17, 2026",
+        "value": 20168
       },
       {
-        "label": "Jul 14, 2026",
-        "value": 20415
+        "label": "Mar 4, 2026",
+        "value": 19860
       },
       {
-        "label": "Oct 7, 2026",
-        "value": 20256
+        "label": "Mar 27, 2026",
+        "value": 19945
       },
       {
-        "label": "Oct 24, 2026",
-        "value": 20918
+        "label": "Apr 17, 2026",
+        "value": 19876
       },
       {
-        "label": "Nov 23, 2026",
-        "value": 19897
+        "label": "May 18, 2026",
+        "value": 20131
+      },
+      {
+        "label": "Jul 6, 2026",
+        "value": 20489
+      },
+      {
+        "label": "Sep 28, 2026",
+        "value": 20518
+      },
+      {
+        "label": "Oct 22, 2026",
+        "value": 20887
+      },
+      {
+        "label": "Nov 14, 2026",
+        "value": 20541
+      },
+      {
+        "label": "Nov 30, 2026",
+        "value": 20620
       }
     ]
   }
