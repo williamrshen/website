@@ -14,9 +14,9 @@ export function About({ onOpenDetail }: { onOpenDetail: OpenDetail }) {
         <p className={styles.bio}>{profile.bio}</p>
         <p className={styles.bio}>now — {profile.now}</p>
         <div className={styles.links}>
-          <a className={styles.link} href={profile.resume.href} download={profile.resume.filename}>
-            résumé <span aria-hidden="true">↓</span>
-            <span className={styles.visuallyHidden}> (PDF)</span>
+          <a className={styles.link} href={profile.resume.href} target="_blank" rel="noopener noreferrer">
+            résumé <span aria-hidden="true">↗</span>
+            <span className={styles.visuallyHidden}> (PDF, opens in a new tab)</span>
           </a>
           <button className={styles.link} onClick={() => onOpenDetail(contact)}>
             say hello <span aria-hidden="true">↗</span>

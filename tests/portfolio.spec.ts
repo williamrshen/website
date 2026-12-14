@@ -495,18 +495,18 @@ test('contact dialog lists email, LinkedIn, and GitHub', async ({ page }) => {
   }
 })
 
-test('résumé link downloads the PDF', async ({ page, request }) => {
+test('résumé link opens the PDF in the browser', async ({ page, request }) => {
   await page.goto('/')
   await scrollTo(page, await collapseDistance(page))
   const link = page.locator('#about').getByRole('link', { name: /résumé/ })
   await expect(link).toHaveAttribute('href', '/resume.pdf')
-  await expect(link).toHaveAttribute('download', 'William Shen - Resume.pdf')
+  await expect(link).not.toHaveAttribute('download')
+  await expect(link).toHaveAttribute('target', '_blank')
+  await expect(link).toHaveAttribute('rel', /noopener/)
   const response = await request.get('/resume.pdf')
   expect(response.ok()).toBe(true)
   expect(response.headers()['content-type']).toContain('application/pdf')
   expect((await response.body()).subarray(0, 5).toString()).toBe('%PDF-')
-  const [download] = await Promise.all([page.waitForEvent('download'), link.click()])
-  expect(download.suggestedFilename()).toBe('William Shen - Resume.pdf')
 })
 
 test('link previews have a 1200×630 social card', async ({ page, request }) => {
