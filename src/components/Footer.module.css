@@ -31,31 +31,36 @@
 
 .seasons {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 6px 10px;
-  font: 10px monospace;
-  letter-spacing: 0.8px;
-  text-transform: uppercase;
+  gap: 8px;
 }
-
-.seasonLabel { color: var(--muted); opacity: 0.75; }
 
 .season {
-  padding: 2px 0;
-  border: 0;
-  border-bottom: 1px solid transparent;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 6px;
   background: none;
-  font: inherit;
-  letter-spacing: inherit;
-  text-transform: inherit;
   color: var(--muted);
+  opacity: 0.6;
   cursor: pointer;
-  transition: color 0.15s, border-color 0.15s;
+  transition: color 0.15s, opacity 0.15s, border-color 0.15s, background 0.15s;
 }
 
-.season:hover { color: var(--ink); }
-.season[aria-pressed='true'] { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
+.season svg { width: 15px; height: 15px; }
+.season:hover { opacity: 1; color: var(--ink); }
+.season[aria-pressed='true'] { opacity: 1; border-color: var(--line); background: rgb(167 189 129 / 12%); }
+.season[aria-pressed='true'][data-season='spring'] { color: #c96f86; }
+.season[aria-pressed='true'][data-season='summer'] { color: #c49b2d; }
+.season[aria-pressed='true'][data-season='autumn'] { color: #c8742f; }
+.season[aria-pressed='true'][data-season='winter'] { color: #6c93b5; }
+:global([data-theme='evening']) .season[aria-pressed='true'][data-season='spring'] { color: #eea8ba; }
+:global([data-theme='evening']) .season[aria-pressed='true'][data-season='summer'] { color: #ebd178; }
+:global([data-theme='evening']) .season[aria-pressed='true'][data-season='autumn'] { color: #e29958; }
+:global([data-theme='evening']) .season[aria-pressed='true'][data-season='winter'] { color: #a7c9e6; }
 
 .verse { max-width: 520px; margin: 0; text-align: right; }
 .verse blockquote { margin: 0; }
