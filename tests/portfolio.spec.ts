@@ -175,7 +175,7 @@ test('experience shows three roles, expands to all, and shows role details in a 
   await expect(section.getByText('EXPERIENCE /', { exact: true })).toBeVisible()
   const cards = section.getByRole('button', { name: /·/ })
   await expect(cards).toHaveCount(3)
-  await expect(cards).toContainText(['Geotab · Current', 'Sun Life · Fall 2025', 'Code Ninjas · Winter 2025'])
+  await expect(cards).toContainText(['Geotab · Summer + Fall 2026', 'Sun Life · Fall 2025', 'Code Ninjas · Winter 2025'])
   const toggle = section.locator('button[aria-expanded]')
   await expect(toggle).toHaveAccessibleName('Show all 4 roles')
   await expect(toggle).toHaveAttribute('aria-expanded', 'false')
@@ -208,7 +208,8 @@ test('experience shows three roles, expands to all, and shows role details in a 
   // Choosing another role swaps the panel content in place.
   await section.getByRole('button', { name: /Geotab/ }).click()
   const geotab = section.getByRole('region', { name: 'Software Development Intern' })
-  await expect(geotab).toContainText('Role details coming soon.')
+  await expect(geotab).toContainText('GKE ETL pipeline')
+  await expect(geotab.getByRole('list', { name: 'Skills and tools' })).toContainText('Terraform')
   await expect(sunLife).not.toHaveAttribute('aria-current')
   await section.getByRole('button', { name: /Young Engineers/ }).click()
   await expect(section.getByRole('region')).toContainText('Young Engineers')
@@ -576,11 +577,9 @@ test('structured data describes the person and stays in sync with the page data'
   expect(person.url).toBe(await page.locator('head link[rel="canonical"]').getAttribute('href'))
   expect(person.email).toBe(contactLinks.find((link) => link.kind === 'email')!.href)
   expect(person.sameAs).toEqual(contactLinks.filter((link) => link.kind !== 'email').map((link) => link.href))
-  // The current role is the first experience card.
-  const current = experience[0].detail
-  expect(person.jobTitle).toBe(current.title)
-  expect(person.worksFor.name).toBe(current.subtitle)
-  expect(person.worksFor.url).toBe(current.link!.href)
+  expect(person.affiliation.name).toBe('University of Waterloo')
+  expect(person.worksFor).toBeUndefined()
+  expect(person.jobTitle).toBeUndefined()
 })
 
 test('unknown and retired URLs return the 404 page', async ({ page }) => {
