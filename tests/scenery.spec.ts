@@ -64,6 +64,7 @@ test('the garden fades into the page at its bottom edge while it scrolls away', 
 
 test('the scenery follows the theme, with lit windows and lamps in the evening', async ({ page }) => {
   await page.goto('/')
+  await expect(page.locator('[data-scenery] canvas').first()).toBeAttached()
   await scrollThrough(page)
   const before = await pixels(page, 1)
   await page.getByRole('button', { name: 'switch to evening' }).click()
@@ -72,6 +73,7 @@ test('the scenery follows the theme, with lit windows and lamps in the evening',
 
 test('the scenery moves with the blocks when one grows', async ({ page }) => {
   await page.goto('/')
+  await expect(page.locator('[data-scenery] canvas').first()).toBeAttached()
   const footerTop = async () => Math.max(...(await canvases(page)).map((rect) => rect.top))
   const before = await footerTop()
   const section = page.locator('#experience')
@@ -114,8 +116,8 @@ test('clicking the scenes opens their dialogs and panels', async ({ page }) => {
 test('laptop screens get a smaller pair of scenes, clear of the content', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 })
   await page.goto('/')
+  await expect(page.locator('[data-scenery] canvas')).toHaveCount(2)
   const rects = await canvases(page)
-  expect(rects).toHaveLength(2)
   for (const canvas of rects) for (const item of await content(page)) expect(overlap(canvas, item), JSON.stringify({ canvas, item })).toBe(false)
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
   await expect(page.locator('[data-scenery-opener]')).toHaveCount(2)
@@ -125,10 +127,13 @@ test('laptop screens get a smaller pair of scenes, clear of the content', async 
   await expect(page.locator('#experience [role="region"]').getByRole('heading', { level: 3 })).toHaveText('Software Development Intern')
 })
 
-test('phones get no scenery', async ({ page }) => {
+test('phones get no scenery and skip loading its code', async ({ page }) => {
+  const sceneryRequests: string[] = []
+  page.on('request', (request) => { if (/Scenery|scenery/.test(request.url())) sceneryRequests.push(request.url()) })
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/')
   await expect(page.locator('#about')).toBeVisible()
   expect(await canvases(page)).toHaveLength(0)
   await expect(page.locator('[data-scenery-opener]')).toHaveCount(0)
+  expect(sceneryRequests).toEqual([])
 })

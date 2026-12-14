@@ -1,15 +1,18 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { About } from './components/About'
 import { CardSection } from './components/CardSection'
 import { DetailDialog } from './components/DetailDialog'
 import { Footer } from './components/Footer'
 import { GardenExperience } from './components/GardenExperience'
 import { HobbySection } from './components/HobbySection'
-import { Scenery } from './components/Scenery'
 import { experience } from './data/experience'
 import { projects } from './data/projects'
 import type { Detail } from './data/types'
 import styles from './App.module.css'
+
+// Loaded only on viewports wide enough for margin scenes (84px+ per side at 86% content width).
+const Scenery = lazy(() => import('./components/Scenery').then((module) => ({ default: module.Scenery })))
+const SCENERY_QUERY = '(min-width: 1200px)'
 
 const THEME_KEY = 'theme'
 
@@ -26,6 +29,15 @@ function initialEvening() {
 function App() {
   const [evening, setEvening] = useState(initialEvening)
   const [activeDetail, setActiveDetail] = useState<Detail | null>(null)
+  const [hasMargins, setHasMargins] = useState(() => window.matchMedia(SCENERY_QUERY).matches)
+
+  useEffect(() => {
+    const query = window.matchMedia(SCENERY_QUERY)
+    const onChange = () => setHasMargins(query.matches)
+    onChange()
+    query.addEventListener('change', onChange)
+    return () => query.removeEventListener('change', onChange)
+  }, [])
 
   useEffect(() => {
     document.documentElement.dataset.theme = evening ? 'evening' : 'daylight'
@@ -49,7 +61,11 @@ function App() {
         dialogOpen={activeDetail !== null}
       />
       <div className={styles.site}>
-        <Scenery evening={evening} onOpenDetail={setActiveDetail} />
+        {hasMargins && (
+          <Suspense fallback={null}>
+            <Scenery evening={evening} onOpenDetail={setActiveDetail} />
+          </Suspense>
+        )}
         <main>
           <About onOpenDetail={setActiveDetail} />
           <CardSection

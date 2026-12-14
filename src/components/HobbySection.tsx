@@ -1,18 +1,25 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import mcsrIcon from '../assets/hobbies/mcsr.svg'
 import speedcubingIcon from '../assets/hobbies/speedcubing.svg'
 import tableTennisIcon from '../assets/hobbies/table-tennis.svg'
 import tetrisIcon from '../assets/hobbies/tetris.svg'
 import { hobbies, hobbySnapshotDate } from '../data/hobbies'
-import { cubingProfileUrl, cubingSnapshot, featuredCubingEvent, getCubingView, type CubingSource } from '../data/cubing'
 import type { Detail, Hobby } from '../data/types'
 import { clearSectionHash, useDetailPanel, useHashPanel } from '../hooks/useDetailPanel'
+import type { CubingSource } from '../data/cubing'
 import { DetailPanel } from './DetailPanel'
-import { CubingControls, CubingExtras } from './CubingStats'
-import { CubingProgression } from './CubingProgression'
 import split from './DetailPanel.module.css'
 import styles from './HobbySection.module.css'
-import cubingStyles from './CubingStats.module.css'
+
+type CubingBundle = {
+  CubingPanel: typeof import('./CubingPanel').CubingPanel
+  cubingTileMeta: typeof import('../data/cubing').cubingTileMeta
+  featuredCubingEvent: string
+}
+let cubingPromise: Promise<CubingBundle> | null = null
+const loadCubing = () => (cubingPromise ??= Promise.all([import('./CubingPanel'), import('../data/cubing')]).then(
+  ([{ CubingPanel }, { cubingTileMeta, featuredCubingEvent }]) => ({ CubingPanel, cubingTileMeta, featuredCubingEvent }),
+))
 
 const icons: Record<string, string> = {
   tetris: tetrisIcon,
@@ -32,18 +39,13 @@ const toDetail = (hobby: Hobby): Detail => ({
 })
 
 export function HobbySection() {
+  const sectionRef = useRef<HTMLElement>(null)
+  const [cubing, setCubing] = useState<CubingBundle | null>(null)
   const [cubingSource, setCubingSource] = useState<CubingSource>('official')
-  const [cubingEvent, setCubingEvent] = useState(featuredCubingEvent)
-  const headline = getCubingView(cubingSource, featuredCubingEvent)
-  const cubingView = getCubingView(cubingSource, cubingEvent)
-  const items = hobbies.map(hobby => hobby.id === 'speedcubing' ? {
-    ...hobby,
-    stats: [
-      { ...headline.stats[0], label: `${headline.stats[0].label} · ${cubingSource}` },
-      headline.stats[1],
-    ],
-    link: { label: 'View WCA profile', href: cubingProfileUrl },
-  } : hobby)
+  const [cubingEvent, setCubingEvent] = useState('333')
+  const items = hobbies.map((hobby) => hobby.id === 'speedcubing' && cubing
+    ? { ...hobby, ...cubing.cubingTileMeta(cubingSource) }
+    : hobby)
   // Tiles shrink to just their header in the side list; `hobby-tile` crops (rather than
   // squashes) their snapshots during the morph. See index.css.
   const panel = useDetailPanel(items, 'hobby', {
@@ -54,8 +56,32 @@ export function HobbySection() {
   const { selected, split: isSplit, itemsRef, panelRef } = panel
   const isCubing = selected?.id === 'speedcubing'
 
+  // The cubing snapshot and progression charts live in their own chunk; fetch it once the
+  // section nears the screen (or right away if Speedcubing is opened directly).
+  useEffect(() => {
+    if (cubing) return
+    let active = true
+    const fetchNow = () => {
+      void loadCubing().then((module) => {
+        if (!active) return
+        setCubing(module)
+        setCubingEvent((current) => current || module.featuredCubingEvent)
+      })
+    }
+    if (isCubing) { fetchNow(); return () => { active = false } }
+    const element = sectionRef.current
+    if (!element) return
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return
+      observer.disconnect()
+      fetchNow()
+    }, { rootMargin: '80% 0px' })
+    observer.observe(element)
+    return () => { active = false; observer.disconnect() }
+  }, [cubing, isCubing])
+
   return (
-    <section className={styles.section} id="hobbies" aria-labelledby="hobbies-heading">
+    <section className={styles.section} ref={sectionRef} id="hobbies" aria-labelledby="hobbies-heading">
       <div className={styles.heading}>
         <h2 id="hobbies-heading">in my spare time</h2>
         <span>HOBBIES /</span>
@@ -86,25 +112,30 @@ export function HobbySection() {
             })}
           </ul>
         </div>
-        {selected && (
+        {selected && (isCubing ? (
+          cubing && (
+            <cubing.CubingPanel
+              baseDetail={toDetail(selected)}
+              source={cubingSource}
+              eventId={cubingEvent}
+              onSourceChange={setCubingSource}
+              onEventChange={setCubingEvent}
+              id={panel.panelId}
+              titleId={panel.panelTitleId}
+              panelRef={panelRef}
+              onClose={panel.close}
+            />
+          )
+        ) : (
           <DetailPanel
-            detail={isCubing ? { ...toDetail(selected), stats: cubingView.stats, note: cubingView.note } : toDetail(selected)}
+            detail={toDetail(selected)}
             itemKey={selected.id}
             id={panel.panelId}
             titleId={panel.panelTitleId}
             panelRef={panelRef}
             onClose={panel.close}
-            contentClassName={isCubing ? cubingStyles.detail : undefined}
-            beforeStats={isCubing ? <CubingControls source={cubingSource} eventId={cubingEvent} snapshot={cubingSnapshot}
-              onSourceChange={setCubingSource} onEventChange={setCubingEvent}
-              emptyMessage={cubingView.emptyMessage} announcement={cubingView.announcement} /> : undefined}
-            afterStats={isCubing ? <>
-              <CubingExtras stats={cubingView.extraStats} />
-              <CubingProgression key={`${cubingSource}-${cubingEvent}`} histories={cubingView.progression}
-                metrics={cubingView.progressionMetrics} updatedAt={cubingView.updatedAt} />
-            </> : undefined}
           />
-        )}
+        ))}
       </div>
     </section>
   )

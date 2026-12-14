@@ -62,6 +62,18 @@ const events = configuration.events as Record<string, EventConfig>
 export const featuredCubingEvent = configuration.featuredEvent
 export const cubingSnapshot = generated as CubingSnapshot
 export const cubingProfileUrl = `https://www.worldcubeassociation.org/persons/${configuration.wcaId}`
+
+/** Featured 3×3 headline stats and profile link for the Speedcubing tile. */
+export function cubingTileMeta(source: CubingSource) {
+  const headline = getCubingView(source, featuredCubingEvent)
+  return {
+    stats: [
+      { ...headline.stats[0], label: `${headline.stats[0].label} · ${source}` },
+      headline.stats[1],
+    ],
+    link: { label: 'View WCA profile', href: cubingProfileUrl },
+  }
+}
 const numbers = new Intl.NumberFormat('en-CA')
 const dates = new Intl.DateTimeFormat('en-CA', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
 
