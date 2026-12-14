@@ -22,6 +22,6 @@ export const profile = {
     href: '/resume.pdf',
     filename: 'William Shen - Resume.pdf',
   },
-  bio: 'third-year math student at waterloo who likes algorithms, games, and good food.',
-  now: 'swe intern @ geotab',
+  bio: 'third-year math student at uwaterloo who likes software dev, games, good food, and jesus',
+  now: '3b term @ uwaterloo',
 }

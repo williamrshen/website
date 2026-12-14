@@ -9,7 +9,8 @@ export function About({ onOpenDetail }: { onOpenDetail: OpenDetail }) {
     <section className={styles.hero} id="about" aria-labelledby="intro-heading" tabIndex={-1}>
       <Portrait />
       <div className={styles.intro}>
-        <h1 id="intro-heading">I'm William.<br />Curious by <em>nature.</em></h1>
+        <p className={styles.kicker}>WELCOME TO MY GARDEN /</p>
+        <h1 id="intro-heading"><em>hello!</em> i'm william</h1>
         <p className={styles.bio}>{profile.bio}</p>
         <p className={styles.bio}>now — {profile.now}</p>
         <div className={styles.links}>

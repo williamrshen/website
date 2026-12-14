@@ -627,14 +627,15 @@ test('introduction shows identity, portrait, and current focus', async ({ page }
   }
   await scrollTo(page, await collapseDistance(page))
   const about = page.locator('#about')
-  await expect(about.getByRole('heading', { level: 1 })).toHaveText("I'm William.Curious by nature.")
-  await expect(about.getByText('third-year math student at waterloo who likes algorithms, games, and good food.')).toBeVisible()
+  await expect(about.getByRole('heading', { level: 1 })).toHaveText("hello! i'm william")
+  await expect(about.getByText('WELCOME TO MY GARDEN /')).toBeVisible()
+  await expect(about.getByText('third-year math student at uwaterloo who likes software dev, games, good food, and jesus')).toBeVisible()
   const portrait = about.getByRole('img', { name: /William Shen smiling/ })
   await expect(portrait).toBeVisible()
   expect(await portrait.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth)).toBe(1000)
   await expect(about.locator('figcaption')).toHaveText('01 / east coast road trip, me with a lobster')
   await expect(about).not.toContainText('HELLO, WORLD')
-  await expect(about.getByText('now — swe intern @ geotab')).toBeVisible()
+  await expect(about.getByText('now — 3b term @ uwaterloo')).toBeVisible()
   for (const removed of ['aka uselessleaf', 'Explore my work']) {
     await expect(about.getByText(removed)).toHaveCount(0)
   }

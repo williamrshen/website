@@ -10,6 +10,7 @@
 }
 
 .hero:focus { outline: none; }
+.kicker { font: 11px monospace; letter-spacing: 1px; color: var(--muted); margin: 0 0 18px; }
 .intro h1 { font-size: clamp(44px, 4.8vw, 69px); font-weight: 400; line-height: 1.1; letter-spacing: -3.5px; margin: 0 0 32px; }
 .intro h1 em { font-family: Georgia, serif; font-weight: 400; color: var(--accent); }
 .bio { font-size: 18px; line-height: 1.7; color: var(--ink); max-width: 400px; margin: 0; }
