@@ -36,8 +36,6 @@ type SceneObject = { [K in GardenObject['type']]: Omit<Extract<GardenObject, { t
 export type SceneryScene = {
   down: number
   out: number
-  /** Show this scene on narrower laptop margins (`minMargin`–`fullMargin`), not only wide screens. */
-  compact?: boolean
   /** Makes the whole scene clickable (when individual objects don't each open something different). */
   opens?: SceneryOpens
   islands: (Point & { radius: number })[]
@@ -49,8 +47,6 @@ export type SceneryBlock = { left?: SceneryScene; right?: SceneryScene }
 export type SceneryConfig = {
   /** Margins narrower than this (CSS pixels) get no scenery. */
   minMargin: number
-  /** Below this margin width (down to `minMargin`), only scenes with `compact: true` are shown. */
-  fullMargin: number
   /** How many tiles fit across a margin, which sets the tile size within `unit`'s bounds. */
   marginTiles: number
   unit: { min: number; max: number }
@@ -102,7 +98,6 @@ export function buildScenery(config: SceneryConfig, frame: SceneryFrame): Scener
   })
 
   const geometry: Geometry[] = [], islands: Island[] = [], openers: SceneryOpener[] = []
-  const compact = margin < config.fullMargin
   const first = blocks[0], last = blocks[blocks.length - 1]
   const scenePy = (block: SceneryFrame['blocks'][number], scene: SceneryScene) => block.top + scene.down * unit
   const alignOf = (rect: SceneryCanvas): SceneryOpener['align'] => {
@@ -116,7 +111,7 @@ export function buildScenery(config: SceneryConfig, frame: SceneryFrame): Scener
   for (const block of blocks) {
     for (const side of ['left', 'right'] as const) {
       const scene = config.blocks[block.id]?.[side]
-      if (!scene || (compact && !scene.compact)) continue
+      if (!scene) continue
       const edge = side === 'left' ? content.left - scene.out * unit : content.right + scene.out * unit
       const anchor = world(edge, scenePy(block, scene)), prefix = `${block.id}-${side}`
       const own = scene.islands.map((island, index) => ({ id: `${prefix}-${index}`, x: anchor.x + island.x, y: anchor.y + island.y, radius: island.radius }))

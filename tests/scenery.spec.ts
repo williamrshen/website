@@ -113,20 +113,6 @@ test('clicking the scenes opens their dialogs and panels', async ({ page }) => {
   }
 })
 
-test('laptop screens get a smaller pair of scenes, clear of the content', async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 800 })
-  await page.goto('/')
-  await expect(page.locator('[data-scenery] canvas')).toHaveCount(2)
-  const rects = await canvases(page)
-  for (const canvas of rects) for (const item of await content(page)) expect(overlap(canvas, item), JSON.stringify({ canvas, item })).toBe(false)
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
-  await expect(page.locator('[data-scenery-opener]')).toHaveCount(2)
-  const workshop = page.locator('[data-scenery-opener="experience-right"]')
-  await workshop.scrollIntoViewIfNeeded()
-  await workshop.click()
-  await expect(page.locator('#experience [role="region"]').getByRole('heading', { level: 3 })).toHaveText('Software Development Intern')
-})
-
 test('phones get no scenery and skip loading its code', async ({ page }) => {
   const sceneryRequests: string[] = []
   page.on('request', (request) => { if (/Scenery|scenery/.test(request.url())) sceneryRequests.push(request.url()) })

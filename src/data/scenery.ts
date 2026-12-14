@@ -12,15 +12,14 @@ import { projectEntries } from './projectEntries.ts'
  * screen and +y toward the lower left. See `SceneryConfig` for the rest.
  */
 export const scenery: SceneryConfig = {
-  minMargin: 84,
-  fullMargin: 136,
+  minMargin: 136,
   marginTiles: 8.6,
-  unit: { min: 10, max: 26 },
+  unit: { min: 13, max: 26 },
   blocks: {
     about: {
       // A log cabin, its mailbox at the gate (it opens the contact details).
       left: {
-        down: 9, out: 5.3, compact: true,
+        down: 9, out: 5.3,
         islands: [{ x: 0, y: 0, radius: 2.3 }],
         objects: [
           { id: 'pine', type: 'pine', x: -1.3, y: -1.3, scale: 0.55 },
@@ -49,7 +48,7 @@ export const scenery: SceneryConfig = {
       },
       // A workshop with a signpost: one sign per role.
       right: {
-        down: 6, out: 5.1, compact: true,
+        down: 6, out: 5.1,
         opens: { label: 'experience', href: `#experience/${experience[0].id}` },
         islands: [{ x: 0, y: 0, radius: 2.1 }],
         objects: [

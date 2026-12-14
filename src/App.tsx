@@ -10,9 +10,9 @@ import { projects } from './data/projects'
 import type { Detail } from './data/types'
 import styles from './App.module.css'
 
-// Loaded only on viewports wide enough for margin scenes (84px+ per side at 86% content width).
+// Loaded only on viewports wide enough for margin scenes (136px+ on each side of the 1120px column).
 const Scenery = lazy(() => import('./components/Scenery').then((module) => ({ default: module.Scenery })))
-const SCENERY_QUERY = '(min-width: 1200px)'
+const SCENERY_QUERY = '(min-width: 1392px)'
 
 const THEME_KEY = 'theme'
 

@@ -43,7 +43,7 @@ test('wide pages get a canvas for the margins that have a scene, which covers al
 })
 
 test('nothing reaches into the content column', () => {
-  for (const width of [1280, 1366, 1400, 1440, 1600, 1920, 2560]) {
+  for (const width of [1400, 1440, 1600, 1920, 2560]) {
     const page = frame(width), built = buildScenery(scenery, page), { left, right } = page.content
     for (const item of bounds(built)) {
       assert.ok(item.right <= left + 0.5 || item.left >= right - 0.5, `${item.owner} reaches into the content at ${width}px`)
@@ -56,7 +56,7 @@ test('nothing reaches into the content column', () => {
 })
 
 test('every scene keeps its grass at least two tiles clear of the content', () => {
-  for (const width of [1280, 1366, 1400, 1440, 1920]) {
+  for (const width of [1400, 1440, 1920]) {
     const page = frame(width), built = buildScenery(scenery, page)
     for (const island of built.islands) {
       // An island of radius r spans r·√2 tiles to either side on screen.
@@ -68,7 +68,7 @@ test('every scene keeps its grass at least two tiles clear of the content', () =
 })
 
 test('the scenes stay on the page', () => {
-  for (const width of [1280, 1366, 1400, 1440, 1920]) {
+  for (const width of [1400, 1440, 1920]) {
     const built = buildScenery(scenery, frame(width))
     for (const item of bounds(built)) {
       assert.ok(item.left >= -2 && item.right <= width + 2, `${item.owner} runs off the page at ${width}px`)
@@ -76,16 +76,8 @@ test('the scenes stay on the page', () => {
   }
 })
 
-test('laptop widths get one compact scene on each side', () => {
-  for (const width of [1280, 1366]) {
-    const built = buildScenery(scenery, frame(width))
-    assert.deepEqual(built.islands.map((island) => island.id), ['about-left-0', 'experience-right-0'])
-    assert.deepEqual(built.openers.map((opener) => opener.id), ['about-left-mailbox', 'experience-right'])
-  }
-})
-
 test('narrow pages get no scenery', () => {
-  const built = buildScenery(scenery, frame(1024))
+  const built = buildScenery(scenery, frame(1280))
   assert.equal(built.tiles.length + built.canvases.length + built.geometry.length + built.openers.length, 0)
 })
 
