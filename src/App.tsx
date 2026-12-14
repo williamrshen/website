@@ -8,6 +8,7 @@ import { HobbySection } from './components/HobbySection'
 import { experience } from './data/experience'
 import { projects } from './data/projects'
 import type { Detail } from './data/types'
+import { currentSeason, seasons, type Season } from './garden/seasons'
 import styles from './App.module.css'
 
 // Loaded only on viewports wide enough for margin scenes (136px+ on each side of the 1120px column).
@@ -15,6 +16,17 @@ const Scenery = lazy(() => import('./components/Scenery').then((module) => ({ de
 const SCENERY_QUERY = '(min-width: 1392px)'
 
 const THEME_KEY = 'theme'
+const SEASON_KEY = 'season'
+
+function initialSeason(): Season {
+  const fromUrl = new URLSearchParams(location.search).get('season')
+  if (seasons.includes(fromUrl as Season)) return fromUrl as Season
+  try {
+    const saved = localStorage.getItem(SEASON_KEY)
+    if (seasons.includes(saved as Season)) return saved as Season
+  } catch { /* storage unavailable */ }
+  return currentSeason(location.search, new Date())
+}
 
 function initialEvening() {
   try {
@@ -28,6 +40,7 @@ function initialEvening() {
 
 function App() {
   const [evening, setEvening] = useState(initialEvening)
+  const [season, setSeason] = useState<Season>(initialSeason)
   const [activeDetail, setActiveDetail] = useState<Detail | null>(null)
   const [hasMargins, setHasMargins] = useState(() => window.matchMedia(SCENERY_QUERY).matches)
 
@@ -52,6 +65,7 @@ function App() {
       <a className={styles.skipLink} href="#about">Skip to introduction</a>
       <GardenExperience
         evening={evening}
+        season={season}
         onToggleTheme={() => {
           const next = !evening
           setEvening(next)
@@ -63,7 +77,7 @@ function App() {
       <div className={styles.site}>
         {hasMargins && (
           <Suspense fallback={null}>
-            <Scenery evening={evening} onOpenDetail={setActiveDetail} />
+            <Scenery evening={evening} season={season} onOpenDetail={setActiveDetail} />
           </Suspense>
         )}
         <main>
@@ -89,7 +103,13 @@ function App() {
           />
           <HobbySection />
         </main>
-        <Footer />
+        <Footer
+          season={season}
+          onSelectSeason={(next) => {
+            setSeason(next)
+            try { localStorage.setItem(SEASON_KEY, next) } catch { /* ignore */ }
+          }}
+        />
       </div>
       <div className={styles.grain} aria-hidden="true" />
       <DetailDialog detail={activeDetail} onClose={() => setActiveDetail(null)} />

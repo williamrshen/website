@@ -1,13 +1,14 @@
 import type { MouseEvent } from 'react'
 import type { OpenDetail } from '../data/types'
+import type { Season } from '../garden/seasons'
 import { useScenery } from '../hooks/useScenery'
 import styles from './Scenery.module.css'
 
-type Props = { evening: boolean; onOpenDetail: OpenDetail }
+type Props = { evening: boolean; season: Season; onOpenDetail: OpenDetail }
 
 /** Decorative scenery down the page (see `src/data/scenery.ts`), laid over its parent. */
-export function Scenery({ evening, onOpenDetail }: Props) {
-  const { layer, openers } = useScenery(evening)
+export function Scenery({ evening, season, onOpenDetail }: Props) {
+  const { layer, openers } = useScenery(evening, season)
   return (
     <>
       <div className={styles.scenery} ref={layer} data-scenery aria-hidden="true" />

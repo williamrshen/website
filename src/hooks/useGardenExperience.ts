@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from 'react'
 import { garden as gardenConfig, gardenPalettes, gardenSeasons } from '../data/garden'
 import { gardenLinks } from '../garden/links'
-import { currentSeason } from '../garden/seasons'
+import type { Season } from '../garden/seasons'
 import { GardenScene } from '../garden/scene'
 
 if (import.meta.env.DEV) {
@@ -12,10 +12,10 @@ if (import.meta.env.DEV) {
 
 const clamp = (value: number) => Math.max(0, Math.min(1, value))
 const smooth = (value: number) => { const t = clamp(value); return t * t * (3 - 2 * t) }
-type Controller = { setEvening: (value: boolean) => void; setDialogOpen: (value: boolean) => void }
+type Controller = { setEvening: (value: boolean) => void; setSeason: (value: Season) => void; setDialogOpen: (value: boolean) => void }
 
 /** Owns the animation lifecycle. Scroll/pointer frames update refs, not React renders. */
-export function useGardenExperience(evening: boolean, dialogOpen: boolean, classNames: { target: string }) {
+export function useGardenExperience(evening: boolean, season: Season, dialogOpen: boolean, classNames: { target: string }) {
   const experience = useRef<HTMLDivElement>(null)
   const garden = useRef<HTMLElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
@@ -28,6 +28,7 @@ export function useGardenExperience(evening: boolean, dialogOpen: boolean, class
   const hint = useRef<HTMLAnchorElement>(null)
   const cursor = useRef<HTMLDivElement>(null)
   const controller = useRef<Controller | null>(null)
+  const initial = useRef({ evening, season, dialogOpen })
 
   useLayoutEffect(() => {
     const root = experience.current, gardenElement = garden.current, canvasElement = canvas.current
@@ -40,12 +41,12 @@ export function useGardenExperience(evening: boolean, dialogOpen: boolean, class
     const scene = context ? new GardenScene(canvasElement, context, gardenConfig) : null
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
     const pointerQuery = window.matchMedia('(pointer: fine)')
-    let night = false, modalOpen = false, progress = 0, visibleHeight = 0
+    let night = initial.current.evening, modalOpen = initial.current.dialogOpen, progress = 0, visibleHeight = 0
     let width = 0, height = 0, frame = 0
 
     let palettes = gardenPalettes, config = gardenConfig
-    const season = gardenSeasons[currentSeason(location.search, new Date())]
-    const palette = () => palettes[night ? season.evening : season.daylight]
+    let activeSeason = gardenSeasons[initial.current.season]
+    const palette = () => palettes[night ? activeSeason.evening : activeSeason.daylight]
     const render = (time = 0) => scene?.render(time, palette(), motionQuery.matches)
     // The oak, pines, and creek link to sections of the page.
     const links = scene && gardenLinks({
@@ -167,6 +168,7 @@ export function useGardenExperience(evening: boolean, dialogOpen: boolean, class
     controller.current = {
       // The wordmark changes width with the theme, so re-measure the header.
       setEvening(value) { night = value; updateScroll(); render() },
+      setSeason(value) { activeSeason = gardenSeasons[value]; render() },
       setDialogOpen(value) { modalOpen = value; if (value) hideCursor() },
     }
     resize()
@@ -204,6 +206,7 @@ export function useGardenExperience(evening: boolean, dialogOpen: boolean, class
   }, [])
 
   useLayoutEffect(() => { controller.current?.setEvening(evening) }, [evening])
+  useLayoutEffect(() => { controller.current?.setSeason(season) }, [season])
   useLayoutEffect(() => { controller.current?.setDialogOpen(dialogOpen) }, [dialogOpen])
 
   return { experience, garden, canvas, targets, label, brand, mode, navigation, hint, cursor }

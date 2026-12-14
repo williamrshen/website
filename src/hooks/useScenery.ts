@@ -3,28 +3,29 @@ import { gardenPalettes, gardenSeasons } from '../data/garden'
 import { scenery as config } from '../data/scenery'
 import { buildScenery, type Scenery, type SceneryCanvas, type SceneryFrame, type SceneryOpener } from '../garden/scenery'
 import { drawScenery } from '../garden/sceneryCanvas'
-import { currentSeason } from '../garden/seasons'
+import type { Season } from '../garden/seasons'
 
 type Piece = { canvas: HTMLCanvasElement; rect: SceneryCanvas; visible: boolean; stale: boolean }
 
 /**
  * Lays the scenery over the element's parent and keeps it fitted: it re-measures the blocks when
- * the page resizes or a block grows (cards expanding, a panel opening), and redraws on a theme
- * change. Canvases are only drawn while on (or near) the screen. Returns the layer and the
+ * the page resizes or a block grows (cards expanding, a panel opening), and redraws on a theme or
+ * season change. Canvases are only drawn while on (or near) the screen. Returns the layer and the
  * clickable objects, placed in the parent's pixels.
  */
-export function useScenery(evening: boolean) {
+export function useScenery(evening: boolean, season: Season) {
   const layer = useRef<HTMLDivElement>(null)
   const [openers, setOpeners] = useState<SceneryOpener[]>([])
-  const controller = useRef<{ setEvening(value: boolean): void } | null>(null)
+  const controller = useRef<{ setEvening(value: boolean): void; setSeason(value: Season): void } | null>(null)
+  const initial = useRef({ evening, season })
 
   useLayoutEffect(() => {
     const root = layer.current, container = root?.parentElement
     if (!root || !container) return
-    const season = gardenSeasons[currentSeason(location.search, new Date())]
-    let night = false, scenery: Scenery | null = null, key = '', frame = 0
+    let activeSeason = gardenSeasons[initial.current.season]
+    let night = initial.current.evening, scenery: Scenery | null = null, key = '', frame = 0
     const pieces: Piece[] = []
-    const palette = () => gardenPalettes[night ? season.evening : season.daylight]
+    const palette = () => gardenPalettes[night ? activeSeason.evening : activeSeason.daylight]
 
     const draw = (piece: Piece) => {
       if (!scenery || !piece.visible || !piece.stale) return
@@ -94,6 +95,10 @@ export function useScenery(evening: boolean) {
         night = value
         for (const piece of pieces) { piece.stale = true; draw(piece) }
       },
+      setSeason(value) {
+        activeSeason = gardenSeasons[value]
+        for (const piece of pieces) { piece.stale = true; draw(piece) }
+      },
     }
     layout()
 
@@ -107,6 +112,7 @@ export function useScenery(evening: boolean) {
   }, [])
 
   useLayoutEffect(() => { controller.current?.setEvening(evening) }, [evening])
+  useLayoutEffect(() => { controller.current?.setSeason(season) }, [season])
 
   return { layer, openers }
 }

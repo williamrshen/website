@@ -1,19 +1,21 @@
 import { contact } from '../data/contact'
 import { profile } from '../data/profile'
 import type { OpenDetail } from '../data/types'
+import type { Season } from '../garden/seasons'
 import { useGardenExperience } from '../hooks/useGardenExperience'
 import { Logo } from './Logo'
 import styles from './GardenExperience.module.css'
 
 type Props = {
   evening: boolean
+  season: Season
   dialogOpen: boolean
   onToggleTheme: () => void
   onOpenDetail: OpenDetail
 }
 
-export function GardenExperience({ evening, dialogOpen, onToggleTheme, onOpenDetail }: Props) {
-  const { experience, garden, canvas, targets, label, brand, mode, navigation, hint, cursor } = useGardenExperience(evening, dialogOpen, {
+export function GardenExperience({ evening, season, dialogOpen, onToggleTheme, onOpenDetail }: Props) {
+  const { experience, garden, canvas, targets, label, brand, mode, navigation, hint, cursor } = useGardenExperience(evening, season, dialogOpen, {
     target: styles.target,
   })
   const themeLabel = evening ? 'switch to daytime' : 'switch to evening'

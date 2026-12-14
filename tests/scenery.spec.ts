@@ -62,13 +62,22 @@ test('the garden fades into the page at its bottom edge while it scrolls away', 
   await expect.poll(fade).toBe(0)
 })
 
-test('the scenery follows the theme, with lit windows and lamps in the evening', async ({ page }) => {
+test('the scenery follows the theme and the footer season switcher', async ({ page }) => {
   await page.goto('/')
   await expect(page.locator('[data-scenery] canvas').first()).toBeAttached()
   await scrollThrough(page)
   const before = await pixels(page, 1)
   await page.getByRole('button', { name: 'switch to evening' }).click()
   await expect.poll(() => pixels(page, 1)).not.toBe(before)
+
+  const beforeSeason = await pixels(page, 1)
+  const group = page.getByRole('contentinfo').getByRole('group', { name: 'Garden season' })
+  const target = (await group.getByRole('button', { name: 'autumn' }).getAttribute('aria-pressed')) === 'true' ? 'spring' : 'autumn'
+  await group.getByRole('button', { name: target }).click()
+  await expect(group.getByRole('button', { name: target })).toHaveAttribute('aria-pressed', 'true')
+  await expect.poll(() => pixels(page, 1)).not.toBe(beforeSeason)
+  await page.reload()
+  await expect(page.getByRole('contentinfo').getByRole('button', { name: target })).toHaveAttribute('aria-pressed', 'true')
 })
 
 test('the scenery moves with the blocks when one grows', async ({ page }) => {
