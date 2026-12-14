@@ -8,9 +8,12 @@ export type ColorName =
   | 'grass' | 'grassLight' | 'grassTuft'
   | 'water' | 'waterLight' | 'creekBank' | 'bridgeDeck' | 'bridgeRail'
   | 'sunflowerPetal' | 'sunflowerCenter' | 'tulip' | 'lavender' | 'snowball' | 'mushroomCap' | 'mushroomStem'
+  | 'cabinLog' | 'cabinLogDark' | 'shedWall' | 'roof' | 'roofDark' | 'door' | 'window' | 'chimney'
+  | 'post' | 'sign' | 'mailbox' | 'mailboxFlag' | 'lampPost' | 'lampLight' | 'fence' | 'planter' | 'soil'
+  | 'table' | 'tableLine' | 'net' | 'paddle' | 'cubeCore' | 'obsidian' | 'portal' | 'portalLight'
 
 /** A list of related colors; objects pick one by index (wrapping if a palette has fewer entries). */
-export type SwatchName = 'leaves' | 'flowers' | 'pine' | 'path'
+export type SwatchName = 'leaves' | 'flowers' | 'pine' | 'path' | 'tetromino' | 'cube'
 
 /** Either a single named color or an entry in a swatch. */
 export type Paint = ColorName | { swatch: SwatchName; index: number }
@@ -41,6 +44,11 @@ export type Palette = {
   snow?: { color: string; cover: number }
   /** What moves over the garden: drifting fireflies (default), falling leaves, snow, or blooming flowers. */
   live?: LiveEffect
+  /**
+   * Colors that give off light (lit windows, lamps): drawn at full brightness and without snow, in
+   * a soft `halo` of light reaching `reach` tiles.
+   */
+  glow?: Partial<Record<ColorName, { reach: number; halo: string }>>
 }
 
 export type LiveEffect = 'fireflies' | 'leaves' | 'snow' | 'blooms'
@@ -98,6 +106,9 @@ export type Island = Point & {
 export const species = ['sunflower', 'tulips', 'lavender', 'snowball', 'mushrooms'] as const
 export type Species = typeof species[number]
 
+export const tetrominoes = ['I', 'O', 'T', 'S', 'Z', 'J', 'L'] as const
+export type Tetromino = typeof tetrominoes[number]
+
 /** Parameters for each object type, keyed by `type`. Add a type here and in `objectTypes`. */
 export type ObjectParams = {
   /** Voxel oak with a tall trunk and a broad three-lobed canopy. */
@@ -128,6 +139,32 @@ export type ObjectParams = {
   bridge: { length?: number; width?: number; rise?: number }
   /** A showpiece plant, bigger than the scattered ones: one of a few species. */
   specimen: { species: Species; scale?: number }
+  /**
+   * A small house, `width` along local x and `depth` along y, with a stepped gable roof. The door
+   * is on its +x side and the windows on its +y side, the two sides that face the camera unturned.
+   * `shed` swaps the log walls for painted boards.
+   */
+  house: { width?: number; depth?: number; wallHeight?: number; chimney?: boolean; shed?: boolean }
+  /** A mailbox on a post, its flag up. */
+  mailbox: Record<never, never>
+  /** A street lamp. */
+  lamppost: Record<never, never>
+  /** A post with `boards` signs pointing alternately along local x and y. */
+  signpost: { boards: number }
+  /** A raised wooden bed full of soil, `length` along local x and `width` along y, centered here. */
+  planter: { length: number; width: number }
+  /** A picket fence `length` long along local x, centered here. */
+  fence: { length: number }
+  /** A ping-pong table along local x, with its net, two paddles, and a ball. */
+  pingpong: Record<never, never>
+  /** A scrambled puzzle cube; each sticker's color is drawn from the `cube` swatch. */
+  puzzleCube: { scale?: number }
+  /** An upright tetromino standing in the local x–z plane, in a color from the `tetromino` swatch. */
+  tetromino: { shape: Tetromino; color?: number }
+  /** A nether portal: an obsidian frame standing in the local x–z plane around a purple glow. */
+  portal: Record<never, never>
+  /** A round pond of small square cells with a bank and a few pebbles. */
+  pond: { radius: number; pebbles?: number }
   /** Scatters plants across islands, more on bigger ones, out to near their edges. */
   scatter: {
     count: number

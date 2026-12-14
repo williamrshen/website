@@ -80,12 +80,21 @@ const daylight: Palette = {
     water: '#8fbcc4', waterLight: '#a9cfd4', creekBank: '#8ea36f', bridgeDeck: '#b8956a', bridgeRail: '#8d7051',
     sunflowerPetal: '#e2b443', sunflowerCenter: '#7b5534', tulip: '#cf5a4c', lavender: '#9886c2',
     snowball: '#f0eee2', mushroomCap: '#c45a43', mushroomStem: '#ebe2cb',
+    cabinLog: '#b48a5e', cabinLogDark: '#a27b52', shedWall: '#a3b5a2', roof: '#9b5f48', roofDark: '#8a533f',
+    door: '#6f5038', window: '#e5dcb4', chimney: '#a99d8d',
+    post: '#8b7050', sign: '#c4a473', mailbox: '#c9533f', mailboxFlag: '#e2b443', lampPost: '#56625a', lampLight: '#f0dc9a',
+    fence: '#ece6d6', planter: '#a7865c', soil: '#7d634a',
+    table: '#4f7f8f', tableLine: '#f3efe6', net: '#e2ddcd', paddle: '#c4523f', cubeCore: '#3e4440',
+    obsidian: '#433b52', portal: '#9a72cf', portalLight: '#b898e3',
   },
   swatches: {
     leaves: ['#819b4d', '#8ba352', '#91a957', '#789648', '#9ab15c', '#88a04c'],
     flowers: ['#dfc17a', '#ece2b7', '#e98aa7', '#9886c2', '#f3efe6'],
     pine: ['#819d6a', '#668650', '#527446', '#72975d'],
     path: ['#d1c8a7', '#c5bf9e'],
+    // TETR.IO's piece colors (I O T S Z J L), softened to sit with the garden.
+    tetromino: ['#6cbfc4', '#e3c35a', '#a37cc8', '#8cbc62', '#d36a5c', '#6a86c8', '#df9a52'],
+    cube: ['#f3efe6', '#e7cf5a', '#c9533f', '#df8a45', '#5a7fc0', '#6fa65a'],
   },
   ground: { fill: '148,175,109', fillGrid: 0.06, fillLight: 0.11, stroke: '123,151,87', strokeAlpha: 0.43 },
   shadow: { center: '#4a643630', edge: '#4a643600' },
@@ -96,12 +105,18 @@ const daylight: Palette = {
 
 /**
  * An evening version of a daylight palette: the same colors and seasonal effect under dimmer light,
- * a darker shadow, and glowing fireflies (in summer). `overrides` replaces anything else, e.g. a
- * season's grid tint.
+ * a darker shadow, glowing fireflies (in summer), and lit windows and lamps. `overrides` replaces
+ * anything else, e.g. a season's grid tint.
  */
 const atEvening = (palette: Palette, overrides: Partial<Palette> = {}): Palette => ({
   ...palette,
+  colors: { ...palette.colors, window: '#f4cf78', lampLight: '#ffe6a6' },
   light: { box: 0.61, pine: 0.64 },
+  glow: {
+    window: { reach: 1.5, halo: '#f6c96a40' },
+    lampLight: { reach: 2.8, halo: '#ffd98a4a' },
+    portalLight: { reach: 1.8, halo: '#b898e333' },
+  },
   ground: { fill: '167,204,114', fillGrid: 0.055, fillLight: 0.1, stroke: '195,224,145', strokeAlpha: 0.45 },
   shadow: { center: '#071b2459', edge: '#4a643600' },
   firefly: { color: '#e7efb0', size: 2.3, glow: { blur: 9, color: '#e4f7a6' } },
@@ -127,6 +142,8 @@ const autumn: Palette = {
     flowers: ['#c96a3a', '#e0b45a'],
     pine: ['#7f9466', '#63804f', '#4f6e45', '#6f8d5a'],
     path: daylight.swatches.path,
+    tetromino: daylight.swatches.tetromino,
+    cube: daylight.swatches.cube,
   },
   ground: { ...daylight.ground, fill: '170,155,100', stroke: '150,132,82' },
   shadow: { center: '#5a4a3030', edge: '#5a4a3000' },
@@ -151,6 +168,8 @@ const winter: Palette = {
     flowers: ['#e9eef2', '#d7dee6'],
     pine: ['#6f8a6a', '#55704f', '#435d40', '#61795a'],
     path: ['#e0dccd', '#d6d1bf'],
+    tetromino: daylight.swatches.tetromino,
+    cube: daylight.swatches.cube,
   },
   ground: { ...daylight.ground, fill: '150,165,175', stroke: '118,134,150' },
   shadow: { center: '#46566430', edge: '#46566400' },
@@ -179,6 +198,8 @@ const spring: Palette = {
     flowers: ['#f2b8c6', '#fff3b0'],
     pine: ['#86a86c', '#6a8d52', '#567a48', '#79a05f'],
     path: daylight.swatches.path,
+    tetromino: daylight.swatches.tetromino,
+    cube: daylight.swatches.cube,
   },
   firefly: { color: '#f2c6d2', size: 1.7 },
   live: 'blooms',

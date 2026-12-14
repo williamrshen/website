@@ -33,6 +33,8 @@ test('every registered object type builds', () => {
     oak: { scale: 0.5 }, pine: { scale: 1 }, plant: { flower: true }, rock: { scale: 1 },
     path: { stones: 3, step: { x: 0.3, y: 0.3 } }, bench: {}, creek: { length: 2, width: 0.5 }, bridge: {},
     specimen: { species: 'sunflower' }, scatter: { count: 10, flowerEvery: 2, clearRadius: 0 },
+    house: { chimney: true }, mailbox: {}, lamppost: {}, signpost: { boards: 3 }, planter: { length: 2, width: 0.8 },
+    fence: { length: 2 }, pingpong: {}, puzzleCube: {}, tetromino: { shape: 'T' }, portal: {}, pond: { radius: 1 },
   }
   for (const [type, value] of Object.entries(params)) {
     const world = buildWorld(minimal([{ id: type, type, ...value } as GardenObject]))

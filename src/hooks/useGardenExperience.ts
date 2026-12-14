@@ -91,6 +91,8 @@ export function useGardenExperience(evening: boolean, dialogOpen: boolean, class
       const modeEnd = width / 2 - brandInset - modeElement.offsetWidth
       const properties: Record<string, string | number> = {
         '--garden-height': `${visibleHeight}px`,
+        // Once scrolling, the garden's bottom edge fades into the page (and the path below it), until it becomes the bar.
+        '--edge-fade': `${64 * smooth(progress / 0.08) * (1 - smooth((progress - 0.3) / 0.35))}px`,
         '--header-height': `${(width <= 680 ? 104 : 132) * (1 - eased) + navHeight * eased}px`,
         '--brand-x': `${brandStart + (brandEnd - brandStart) * eased}px`,
         '--mode-x': `${modeStart + (modeEnd - modeStart) * eased}px`,

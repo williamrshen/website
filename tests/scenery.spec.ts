@@ -1,0 +1,103 @@
+import { expect, test, type Page } from '@playwright/test'
+
+test.use({ reducedMotion: 'reduce' })
+
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('theme', 'daylight'))
+})
+
+type Rect = { left: number; top: number; right: number; bottom: number }
+
+/** Page rectangles of the scenery canvases. */
+const canvases = (page: Page) => page.locator('[data-scenery] canvas').evaluateAll((elements) => elements.map((element) => {
+  const rect = element.getBoundingClientRect()
+  return { left: rect.left, top: rect.top + scrollY, right: rect.right, bottom: rect.bottom + scrollY }
+}))
+
+/** Page rectangles of the text and controls the scenery must stay clear of. */
+const content = (page: Page) => page.locator('main :is(h1, h2, p, button, figure, li), footer :is(p, figure)').evaluateAll((elements) => elements
+  .map((element) => element.getBoundingClientRect())
+  .filter((rect) => rect.width && rect.height)
+  .map((rect) => ({ left: rect.left, top: rect.top + scrollY, right: rect.right, bottom: rect.bottom + scrollY })))
+
+const overlap = (a: Rect, b: Rect) => a.left < b.right - 0.5 && b.left < a.right - 0.5 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5
+
+/** Draws are deferred until a canvas is near the screen, so scroll through the page first. */
+async function scrollThrough(page: Page) {
+  const height = await page.evaluate(() => document.documentElement.scrollHeight)
+  for (let y = 0; y < height; y += 600) {
+    await page.evaluate((top) => window.scrollTo({ top, behavior: 'instant' }), y)
+    await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+  }
+}
+
+const pixels = (page: Page, index: number) => page.locator('[data-scenery] canvas').nth(index).evaluate((canvas: HTMLCanvasElement) => canvas.toDataURL())
+
+test('wide pages get scenes that stay clear of the content and out of the way', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', (error) => errors.push(error.message))
+  await page.goto('/')
+  const layer = page.locator('[data-scenery]')
+  await expect(layer).toHaveAttribute('aria-hidden', 'true')
+  await expect(layer).toHaveCSS('pointer-events', 'none')
+  const rects = await canvases(page)
+  // A margin beside each block that has a scene (nine of the ten).
+  expect(rects.length).toBeGreaterThanOrEqual(9)
+  for (const canvas of rects) for (const item of await content(page)) expect(overlap(canvas, item), JSON.stringify({ canvas, item })).toBe(false)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+
+  await scrollThrough(page)
+  const blank = await page.evaluate(() => document.createElement('canvas').toDataURL())
+  for (let index = 0; index < rects.length; index++) expect(await pixels(page, index)).not.toBe(blank)
+  expect(errors).toEqual([])
+})
+
+test('the garden fades into the page at its bottom edge while it scrolls away', async ({ page }) => {
+  await page.goto('/')
+  const fade = () => page.locator('#garden').evaluate((element) => parseFloat(getComputedStyle(element.parentElement!).getPropertyValue('--edge-fade')))
+  expect(await fade()).toBe(0)
+  await page.evaluate(() => window.scrollTo({ top: 200, behavior: 'instant' }))
+  await expect.poll(fade).toBeGreaterThan(30)
+  await page.evaluate(() => window.scrollTo({ top: 1400, behavior: 'instant' }))
+  await expect.poll(fade).toBe(0)
+})
+
+test('the scenery follows the theme, with lit windows and lamps in the evening', async ({ page }) => {
+  await page.goto('/')
+  await scrollThrough(page)
+  const before = await pixels(page, 1)
+  await page.getByRole('button', { name: 'switch to evening' }).click()
+  await expect.poll(() => pixels(page, 1)).not.toBe(before)
+})
+
+test('the scenery moves with the blocks when one grows', async ({ page }) => {
+  await page.goto('/')
+  const footerTop = async () => Math.max(...(await canvases(page)).map((rect) => rect.top))
+  const before = await footerTop()
+  const section = page.locator('#experience')
+  const height = await section.evaluate((element) => element.getBoundingClientRect().height)
+  await section.getByRole('button', { name: /Show all/ }).click()
+  const grown = await section.evaluate((element) => element.getBoundingClientRect().height) - height
+  expect(grown).toBeGreaterThan(20)
+  await expect.poll(async () => Math.round(await footerTop() - before)).toBe(Math.round(grown))
+})
+
+test('clicking the mailbox says hello', async ({ page }) => {
+  await page.goto('/')
+  const mailbox = page.locator('[data-scenery-opener="about-left-mailbox"]')
+  await expect(mailbox).toHaveAttribute('tabindex', '-1')
+  await mailbox.scrollIntoViewIfNeeded()
+  await mailbox.hover()
+  await mailbox.click()
+  const dialog = page.getByRole('dialog')
+  await expect(dialog).toBeVisible()
+  await expect(dialog.getByRole('heading', { name: 'Let’s chat!' })).toBeVisible()
+})
+
+test('phones get no scenery', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/')
+  await expect(page.locator('#about')).toBeVisible()
+  expect(await canvases(page)).toHaveLength(0)
+  await expect(page.locator('[data-scenery-opener]')).toHaveCount(0)
+})

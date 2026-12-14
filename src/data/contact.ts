@@ -1,4 +1,4 @@
-import type { ContactLink, Detail } from './types'
+import type { ContactLink, Detail } from './types.ts'
 
 export const contactLinks: ContactLink[] = [
   { kind: 'email', label: 'Email', value: 'w22shen@uwaterloo.ca', href: 'mailto:w22shen@uwaterloo.ca' },

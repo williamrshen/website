@@ -12,6 +12,8 @@ const defaults: { [K in ObjectType]: ObjectParams[K] } = {
   oak: { scale: 0.4 }, pine: { scale: 0.6 }, plant: { scale: 0.8, flower: true }, rock: { scale: 0.4 },
   path: { stones: 3, step: { x: 0.35, y: 0.48 } }, bench: {}, creek: { length: 2, width: 0.5 }, bridge: {},
   specimen: { species: 'sunflower' },
+  house: { chimney: true }, mailbox: {}, lamppost: {}, signpost: { boards: 3 }, planter: { length: 2, width: 0.8 },
+  fence: { length: 2 }, pingpong: {}, puzzleCube: {}, tetromino: { shape: 'T' }, portal: {}, pond: { radius: 1 },
   scatter: { count: 10, flowerEvery: 3, clearRadius: 0 },
 }
 const turns = [0, 90, 180, 270] as const

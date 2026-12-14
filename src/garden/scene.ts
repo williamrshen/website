@@ -1,22 +1,8 @@
+import { drawBox, drawGeometry, drawIslandShadow, drawTile, polygon, shade, type Surface } from './draw.ts'
 import { bloomAt, flakeAt, leafAt } from './live.ts'
 import { buildWorld } from './objects.ts'
 import { convexHull, insidePolygon, silhouette } from './outline.ts'
-import type { Faces, GardenConfig, Paint, Palette, PineLayer, Point, Tile, World } from './types.ts'
-
-const allFaces: Faces = { top: true, left: true, right: true }
-
-/** Mixes two #rrggbb colors; `amount` 0 keeps `from`, 1 gives `to`. */
-function mix(from: string, to: string, amount: number) {
-  const a = parseInt(from.slice(1, 7), 16), b = parseInt(to.slice(1, 7), 16)
-  const channel = (shift: number) => Math.round(((a >> shift) & 255) * (1 - amount) + ((b >> shift) & 255) * amount)
-  return `#${((channel(16) << 16) | (channel(8) << 8) | channel(0)).toString(16).padStart(6, '0')}`
-}
-
-function shade(hex: string, factor = 1) {
-  const color = parseInt(hex.slice(1), 16)
-  const channel = (value: number) => Math.min(255, value * factor) | 0
-  return `rgb(${channel(color >> 16)},${channel((color >> 8) & 255)},${channel(color & 255)})`
-}
+import type { Faces, GardenConfig, Paint, Palette, Point, Tile, World } from './types.ts'
 
 type Layer = { canvas: HTMLCanvasElement; palette: Palette; highlight?: string }
 /** A shape's on-screen outline and its bounding box, for hit testing. */
@@ -79,60 +65,21 @@ export class GardenScene {
     }
   }
 
-  private polygon(points: Point[], fill?: string, stroke?: string) {
-    const ctx = this.target
-    ctx.beginPath()
-    points.forEach((point, index) => {
-      if (index) ctx.lineTo(point.x, point.y)
-      else ctx.moveTo(point.x, point.y)
-    })
-    ctx.closePath()
-    if (fill) { ctx.fillStyle = fill; ctx.fill() }
-    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 0.65; ctx.stroke() }
+  /** `target` as a surface for the shared drawing helpers. */
+  private get surface(): Surface {
+    return { context: this.target, project: (x, y, z) => this.project(x, y, z), unit: this.unit }
   }
 
-  private paint(paint: Paint, palette: Palette) {
-    if (typeof paint === 'string') return palette.colors[paint]
-    const swatch = palette.swatches[paint.swatch]
-    return swatch[paint.index % swatch.length]
+  private polygon(points: Point[], fill?: string, stroke?: string) {
+    polygon(this.target, points, fill, stroke)
   }
 
   private box(
     x: number, y: number, z: number,
     width: number, depth: number, height: number,
-    paint: Paint, palette: Palette, faces = allFaces,
+    paint: Paint, palette: Palette, faces?: Faces,
   ) {
-    const a = this.project(x, y, z + height)
-    const b = this.project(x + width, y, z + height)
-    const c = this.project(x + width, y + depth, z + height)
-    const d = this.project(x, y + depth, z + height)
-    const b0 = this.project(x + width, y, z)
-    const c0 = this.project(x + width, y + depth, z)
-    const d0 = this.project(x, y + depth, z)
-    const color = this.paint(paint, palette), dim = palette.light.box
-    if (faces.left) this.polygon([d, c, c0, d0], shade(color, 0.73 * dim))
-    if (faces.right) this.polygon([b, c, c0, b0], shade(color, 0.88 * dim))
-    // Snow covers top faces; water only frosts over.
-    const snow = palette.snow && mix(color, palette.snow.color, palette.snow.cover * (paint === 'water' || paint === 'waterLight' ? 0.35 : 1))
-    if (faces.top) this.polygon([a, b, c, d], shade(snow || color, 1.09 * dim))
-  }
-
-  private drawPine(layer: PineLayer, palette: Palette) {
-    const { x, y, z, radius, height, tip: lean, tier } = layer
-    const a = this.project(x - radius, y - radius, z)
-    const b = this.project(x + radius, y - radius, z)
-    const c = this.project(x + radius, y + radius, z)
-    const d = this.project(x - radius, y + radius, z)
-    const tip = this.project(x + lean.x, y + lean.y, z + height)
-    const dim = palette.light.pine, snow = palette.snow
-    // Sloped faces hold less snow than flat tops, so pines are frosted evenly rather than capped.
-    const greens = palette.swatches.pine.map((color) => snow ? mix(color, snow.color, snow.cover * 0.35) : color)
-    const lit = shade(greens[tier % greens.length], dim), shadowed = shade(greens[(tier + 1) % greens.length], 0.84 * dim)
-    // The back faces only peek out above the front ones, so they continue the front halves' colors.
-    this.polygon([a, b, tip], lit)
-    this.polygon([b, c, tip], lit)
-    this.polygon([c, d, tip], shadowed)
-    this.polygon([d, a, tip], shadowed)
+    drawBox(this.surface, x, y, z, width, depth, height, paint, palette, faces)
   }
 
   resize() {
@@ -252,53 +199,21 @@ export class GardenScene {
 
   /** Grass and grid lines; `pointer` brightens the tiles around it. */
   private drawGround(palette: Palette, pointer: Point | null, tiles = this.visibleTiles) {
-    const ctx = this.target, unit = this.unit, ground = palette.ground
+    const surface = this.surface, unit = this.unit
     for (const tile of tiles) {
       const point = this.project(tile.x + 0.5, tile.y + 0.5)
       const light = pointer ? Math.max(0, 1 - Math.hypot(point.x - pointer.x, point.y - pointer.y) / (unit * 3.9)) : 0
-      const alpha = Math.max(tile.gridFade * 0.85, light * 0.9)
-      if (alpha < 0.008 && !tile.grass) continue
-      if (tile.grass) {
-        this.box(tile.x + 0.045, tile.y + 0.045, -0.15, 0.91, 0.91, 0.145, tile.variation > 0.65 ? 'grassLight' : 'grass', palette)
-        if (tile.variation > 0.8) {
-          ctx.globalAlpha = tile.fade * 0.55
-          this.box(tile.x + 0.14, tile.y + 0.14, 0.001, 0.15, 0.18, 0.04, 'grassTuft', palette)
-        }
-      }
-      ctx.globalAlpha = 1
-      const fill = `rgba(${ground.fill},${tile.gridFade * ground.fillGrid + light * ground.fillLight})`
-      const stroke = `rgba(${ground.stroke},${alpha * ground.strokeAlpha})`
-      this.polygon([
-        this.project(tile.x, tile.y), this.project(tile.x + 1, tile.y),
-        this.project(tile.x + 1, tile.y + 1), this.project(tile.x, tile.y + 1),
-      ], fill, stroke)
+      drawTile(surface, tile, palette, light)
     }
   }
 
   /** Island shadows, then every object back to front; objects using `highlight` are lit up. */
   private drawObjects(palette: Palette, highlight?: string) {
-    const ctx = this.target, unit = this.unit
-    for (const island of this.world.islands) {
-      const point = this.project(island.x, island.y), radius = island.radius * unit * 0.72
-      ctx.save()
-      ctx.translate(point.x + unit * 0.5, point.y + unit * 0.15)
-      ctx.scale(1, 0.48)
-      const gradient = ctx.createRadialGradient(0, 0, 0, 0, 0, radius)
-      gradient.addColorStop(0, palette.shadow.center)
-      gradient.addColorStop(1, palette.shadow.edge)
-      ctx.fillStyle = gradient
-      ctx.beginPath()
-      ctx.arc(0, 0, radius, 0, Math.PI * 2)
-      ctx.fill()
-      ctx.restore()
-    }
+    const surface = this.surface
+    for (const island of this.world.islands) drawIslandShadow(surface, island, palette)
     const lit = highlight ? new Set(this.world.objects.filter((object) => object.link === highlight).map((object) => object.id)) : null
     const bright = { ...palette, light: { box: palette.light.box * 1.13, pine: palette.light.pine * 1.13 } }
-    for (const item of this.world.geometry) {
-      const paint = lit?.has(item.owner) ? bright : palette
-      if (item.kind === 'pine') this.drawPine(item, paint)
-      else this.box(item.x, item.y, item.z, item.width, item.depth, item.height, item.paint, paint, item.faces)
-    }
+    for (const item of this.world.geometry) drawGeometry(surface, item, lit?.has(item.owner) ? bright : palette)
   }
 
   private drawFocusRing(palette: Palette, link: string) {

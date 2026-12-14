@@ -1,5 +1,6 @@
 .experience {
   --garden-height: 100svh;
+  --edge-fade: 0px;
   --header-height: 132px;
   --brand-x: 0px;
   --mode-width: 86px;
@@ -23,6 +24,7 @@
   background: var(--paper);
   isolation: isolate;
   will-change: height;
+  mask-image: linear-gradient(to bottom, #000 calc(100% - var(--edge-fade)), #0000);
   /* Captured as its own layer so view-transition snapshots of page content stay beneath it. */
   view-transition-name: garden-surface;
 }

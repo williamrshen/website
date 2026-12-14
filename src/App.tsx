@@ -5,6 +5,7 @@ import { DetailDialog } from './components/DetailDialog'
 import { Footer } from './components/Footer'
 import { GardenExperience } from './components/GardenExperience'
 import { HobbySection } from './components/HobbySection'
+import { Scenery } from './components/Scenery'
 import { experience } from './data/experience'
 import { projects } from './data/projects'
 import type { Detail } from './data/types'
@@ -47,30 +48,33 @@ function App() {
         onOpenDetail={setActiveDetail}
         dialogOpen={activeDetail !== null}
       />
-      <main>
-        <About onOpenDetail={setActiveDetail} />
-        <CardSection
-          id="experience"
-          title="where i've worked"
-          meta="EXPERIENCE /"
-          items={experience}
-          itemNoun="roles"
-          onOpenDetail={setActiveDetail}
-          layout="panel"
-        />
-        <CardSection
-          id="work"
-          title="a few things i've grown"
-          meta="PROJECTS /"
-          items={projects}
-          itemNoun="projects"
-          onOpenDetail={setActiveDetail}
-          layout="panel"
-          mirrored
-        />
-        <HobbySection />
-      </main>
-      <Footer />
+      <div className={styles.site}>
+        <Scenery evening={evening} onOpenDetail={setActiveDetail} />
+        <main>
+          <About onOpenDetail={setActiveDetail} />
+          <CardSection
+            id="experience"
+            title="where i've worked"
+            meta="EXPERIENCE /"
+            items={experience}
+            itemNoun="roles"
+            onOpenDetail={setActiveDetail}
+            layout="panel"
+          />
+          <CardSection
+            id="work"
+            title="a few things i've grown"
+            meta="PROJECTS /"
+            items={projects}
+            itemNoun="projects"
+            onOpenDetail={setActiveDetail}
+            layout="panel"
+            mirrored
+          />
+          <HobbySection />
+        </main>
+        <Footer />
+      </div>
       <div className={styles.grain} aria-hidden="true" />
       <DetailDialog detail={activeDetail} onClose={() => setActiveDetail(null)} />
     </div>

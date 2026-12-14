@@ -2,6 +2,12 @@
   min-height: 100svh;
 }
 
+/* The content below the garden, with the scenery behind it. */
+.site {
+  position: relative;
+  isolation: isolate;
+}
+
 .skipLink {
   position: fixed;
   z-index: 30;

@@ -1,7 +1,9 @@
 import { buildLive } from './live.ts'
 import { createRandom, seedFromId, type Random } from './random.ts'
-import type {
-  Faces, GardenConfig, GardenLink, GardenObject, Geometry, Island, ObjectParams, ObjectType, Orientation, Paint, PlacedObject, Point, Tile, World,
+import {
+  tetrominoes,
+  type Faces, type GardenConfig, type GardenLink, type GardenObject, type Geometry, type Island, type ObjectParams,
+  type ObjectType, type Orientation, type Paint, type PlacedObject, type Point, type Tetromino, type Tile, type World,
 } from './types.ts'
 
 const allFaces: Faces = { top: true, left: true, right: true }
@@ -88,6 +90,17 @@ const canopyLobes = [
   { x: -1.7, y: 1, z: 5, rx: 2.1, ry: 2, rz: 1.4 },
   { x: 1.3, y: -1.5, z: 5.3, rx: 2, ry: 2, rz: 1.4 },
 ]
+
+/** Each tetromino's cells as (x, z), standing on the ground as it spawns in Tetris. */
+const tetrominoCells: Record<Tetromino, [number, number][]> = {
+  I: [[0, 0], [1, 0], [2, 0], [3, 0]],
+  O: [[0, 0], [1, 0], [0, 1], [1, 1]],
+  T: [[1, 0], [0, 1], [1, 1], [2, 1]],
+  S: [[0, 0], [1, 0], [1, 1], [2, 1]],
+  Z: [[1, 0], [2, 0], [0, 1], [1, 1]],
+  J: [[0, 0], [1, 0], [2, 0], [0, 1]],
+  L: [[0, 0], [1, 0], [2, 0], [2, 1]],
+}
 
 /** Registry of object types. Each builder only describes shapes; placement is handled for it. */
 export const objectTypes: { [K in ObjectType]: ObjectBuilder<K> } = {
@@ -252,6 +265,126 @@ export const objectTypes: { [K in ObjectType]: ObjectBuilder<K> } = {
     }
   },
 
+  house(b, { width = 2.2, depth = 1.7, wallHeight = 1.1, chimney = false, shed = false }) {
+    const x0 = -width / 2, y0 = -depth / 2, hidden = { top: false, left: true, right: true }
+    if (shed) b.box(x0, y0, 0, width, depth, wallHeight, 'shedWall')
+    else {
+      // Log courses in two shades; only the top course shows its top.
+      const courses = Math.max(3, Math.round(wallHeight / 0.22)), course = wallHeight / courses
+      for (let i = 0; i < courses; i++) {
+        b.box(x0, y0, i * course, width, depth, course, i % 2 ? 'cabinLogDark' : 'cabinLog', i === courses - 1 ? undefined : hidden)
+      }
+    }
+    b.box(x0 + width, -0.18, 0, 0.04, 0.36, Math.min(0.72, wallHeight * 0.7), 'door')
+    const windows = Math.max(1, Math.round(width / 1.1))
+    for (let i = 0; i < windows; i++) {
+      b.box(x0 + (width / (windows + 1)) * (i + 1) - 0.16, y0 + depth, wallHeight * 0.4, 0.32, 0.04, 0.3, 'window')
+    }
+    // A stepped gable with its ridge along x, overhanging the walls a little.
+    const steps = 4, rise = 0.22, over = 0.12
+    for (let k = 0; k < steps; k++) {
+      const inset = (depth / 2 / steps) * k
+      b.box(x0 - over, y0 - over + inset, wallHeight + k * rise, width + over * 2, depth + over * 2 - inset * 2, rise, k % 2 ? 'roofDark' : 'roof')
+    }
+    if (chimney) b.box(x0 + width * 0.68, y0 + depth * 0.12, wallHeight, 0.3, 0.3, steps * rise + 0.35, 'chimney')
+  },
+
+  mailbox(b) {
+    b.box(-0.04, -0.04, 0, 0.08, 0.08, 0.9, 'post')
+    b.box(-0.25, -0.13, 0.9, 0.5, 0.26, 0.26, 'mailbox')
+    b.box(0.08, 0.13, 1, 0.04, 0.04, 0.28, 'mailboxFlag')
+  },
+
+  lamppost(b) {
+    b.box(-0.1, -0.1, 0, 0.2, 0.2, 0.15, 'lampPost')
+    b.box(-0.04, -0.04, 0.15, 0.08, 0.08, 1.5, 'lampPost')
+    b.box(-0.12, -0.12, 1.65, 0.24, 0.24, 0.24, 'lampLight')
+    b.box(-0.16, -0.16, 1.89, 0.32, 0.32, 0.06, 'lampPost')
+    b.box(-0.05, -0.05, 1.95, 0.1, 0.1, 0.08, 'lampPost')
+  },
+
+  signpost(b, { boards }) {
+    b.box(-0.05, -0.05, 0, 0.1, 0.1, 0.8 + boards * 0.26, 'post')
+    for (let i = 0; i < boards; i++) {
+      const z = 0.62 + i * 0.26
+      if (i % 2) b.box(-0.03, 0.05, z, 0.06, 0.62, 0.17, 'sign')
+      else b.box(0.05, -0.03, z, 0.62, 0.06, 0.17, 'sign')
+    }
+  },
+
+  planter(b, { length, width }) {
+    b.box(-length / 2, -width / 2, 0, length, width, 0.3, 'planter')
+    b.box(-length / 2 + 0.07, -width / 2 + 0.07, 0.3, length - 0.14, width - 0.14, 0.005, 'soil')
+  },
+
+  fence(b, { length }) {
+    const posts = Math.max(2, Math.round(length / 0.5) + 1), step = length / (posts - 1)
+    for (const z of [0.16, 0.38]) b.box(-length / 2, -0.02, z, length, 0.04, 0.05, 'fence')
+    for (let i = 0; i < posts; i++) b.box(-length / 2 + i * step - 0.04, -0.04, 0, 0.08, 0.08, 0.56, 'fence')
+  },
+
+  pingpong(b) {
+    for (const x of [-0.8, 0.74]) for (const y of [-0.42, 0.36]) b.box(x, y, 0, 0.06, 0.06, 0.55, 'lampPost')
+    b.box(-0.9, -0.5, 0.55, 1.8, 1, 0.06, 'table')
+    // The center line in two halves, so the net sorts between them.
+    b.box(-0.9, -0.015, 0.61, 0.9, 0.03, 0.004, 'tableLine')
+    b.box(-0.015, -0.56, 0.61, 0.03, 1.12, 0.13, 'net')
+    b.box(0.015, -0.015, 0.61, 0.885, 0.03, 0.004, 'tableLine')
+    b.box(-0.6, 0.12, 0.61, 0.22, 0.2, 0.03, 'paddle')
+    b.box(0.45, -0.32, 0.61, 0.22, 0.2, 0.03, 'paddle')
+    b.box(0.25, 0.18, 0.78, 0.06, 0.06, 0.06, 'tableLine')
+  },
+
+  puzzleCube(b, { scale = 1 }) {
+    const size = 0.75 * scale, cell = size / 3, gap = cell * 0.08, sticker = cell - gap * 2, z = 0.02
+    const x0 = -size / 2, y0 = -size / 2, color = () => ({ swatch: 'cube' as const, index: Math.floor(b.random() * 6) })
+    b.box(x0, y0, z, size, size, size, 'cubeCore')
+    for (let i = 0; i < 3; i++) {
+      for (let j = 0; j < 3; j++) {
+        b.box(x0 + i * cell + gap, y0 + j * cell + gap, z + size, sticker, sticker, 0.015, color())
+        b.box(x0 + i * cell + gap, y0 + size, z + j * cell + gap, sticker, 0.015, sticker, color())
+        b.box(x0 + size, y0 + i * cell + gap, z + j * cell + gap, 0.015, sticker, sticker, color())
+      }
+    }
+  },
+
+  tetromino(b, { shape, color = tetrominoes.indexOf(shape) }) {
+    const size = 0.42, paint = { swatch: 'tetromino' as const, index: color }
+    for (const [x, z] of tetrominoCells[shape]) b.box(x * size - size, -size / 2, z * size, size, size, size, paint)
+  },
+
+  portal(b) {
+    const size = 0.34, columns = 4, rows = 5
+    for (let x = 0; x < columns; x++) {
+      for (let z = 0; z < rows; z++) {
+        if (x === 0 || x === columns - 1 || z === 0 || z === rows - 1) b.box((x - columns / 2) * size, -size / 2, z * size, size, size, size, 'obsidian')
+      }
+    }
+    for (let x = 1; x < columns - 1; x++) {
+      for (let z = 1; z < rows - 1; z++) {
+        b.box((x - columns / 2) * size, -size * 0.1, z * size, size, size * 0.2, size, b.random() < 0.3 ? 'portalLight' : 'portal')
+      }
+    }
+  },
+
+  pond(b, { radius, pebbles = 5 }) {
+    const cell = 0.25, bank = 0.2, cells = Math.ceil((radius + bank) / cell)
+    // A slightly lumpy outline, so the pond doesn't read as a perfect ellipse.
+    const lumps = [b.random() * Math.PI * 2, b.random() * Math.PI * 2]
+    const edge = (angle: number) => radius * (1 + 0.08 * Math.sin(angle * 2 + lumps[0]) + 0.05 * Math.sin(angle * 3 + lumps[1]))
+    for (let i = -cells; i < cells; i++) {
+      for (let j = -cells; j < cells; j++) {
+        const x = (i + 0.5) * cell, y = (j + 0.5) * cell, distance = Math.hypot(x, y), reach = edge(Math.atan2(y, x))
+        if (distance < reach) b.box(i * cell, j * cell, -0.025, cell, cell, 0.05, b.random() < 0.12 ? 'waterLight' : 'water')
+        else if (distance < reach + bank) b.box(i * cell, j * cell, -0.015, cell, cell, 0.035, 'creekBank')
+      }
+    }
+    for (let i = 0; i < pebbles; i++) {
+      const angle = b.random() * Math.PI * 2, size = 0.08 + b.random() * 0.07, at = edge(angle) + bank
+      b.box(Math.cos(angle) * at - size / 2, Math.sin(angle) * at - size / 2, 0, size, size * 0.8, size * 0.55, 'rock')
+    }
+  },
+
   scatter(b, { count, flowerEvery, clearRadius, keepOut = 0.12 }) {
     const islands = b.islands.filter((island) => island.plants !== false)
     // Bigger islands get proportionally more plants, spread evenly out to near their edge.
@@ -363,25 +496,24 @@ export function expandBed(config: GardenConfig): { objects: GardenObject[]; link
   }
 }
 
-/** Builds the world geometry from a config. Pure and deterministic, so it can run anywhere. */
-export function buildWorld(config: GardenConfig): World {
-  const islands = new Map<string, Island>()
-  for (const island of config.islands) {
-    if (islands.has(island.id)) throw new Error(`Duplicate garden island id "${island.id}"`)
-    islands.set(island.id, island)
-  }
-  const ids = new Set<string>(), { objects, links } = expandBed(config)
+/**
+ * Builds objects into geometry, sorted back to front, and records where each one ended up.
+ * Positions are relative to their island (from `islands`) or to the world origin.
+ */
+export function placeObjects(objects: GardenObject[], islands: Island[], links: Record<string, GardenLink> = {}) {
+  const byId = new Map(islands.map((island) => [island.id, island]))
+  const ids = new Set<string>()
   const geometry: Geometry[] = [], placed: PlacedObject[] = [], scatters: (() => void)[] = []
   for (const object of objects) {
     if (ids.has(object.id)) throw new Error(`Duplicate garden object id "${object.id}"`)
     ids.add(object.id)
     const { type, id, island: _island, x: _x, y: _y, seed, rotate, mirror, link, ...params } = object
     if (link !== undefined && !links[link]) throw new Error(`Garden object "${id}" links to unknown link "${link}"`)
-    const at = position(object, islands)
+    const at = position(object, byId)
     placed.push({ ...at, id, type, island: object.island, rotate: rotate ?? 0, mirror: mirror ?? false, link })
     const build = () => {
       const builder = createBuilder(id, at, orientation(id, { rotate, mirror }),
-        createRandom(seed ?? seedFromId(id)), config.islands, geometry)
+        createRandom(seed ?? seedFromId(id)), islands, geometry)
       ;(objectTypes[type] as ObjectBuilder<typeof type>)(builder, params as ObjectParams[typeof type])
     }
     // Scatters go last so their plants can stay out of everything else.
@@ -391,6 +523,18 @@ export function buildWorld(config: GardenConfig): World {
   for (const build of scatters) build()
   // Painter's algorithm: back to front. Array.sort is stable, so ties keep config order.
   geometry.sort((a, b) => a.order - b.order)
+  return { geometry, placed }
+}
+
+/** Builds the world geometry from a config. Pure and deterministic, so it can run anywhere. */
+export function buildWorld(config: GardenConfig): World {
+  const ids = new Set<string>()
+  for (const island of config.islands) {
+    if (ids.has(island.id)) throw new Error(`Duplicate garden island id "${island.id}"`)
+    ids.add(island.id)
+  }
+  const { objects, links } = expandBed(config)
+  const { geometry, placed } = placeObjects(objects, config.islands, links)
 
   const { count, seed, area } = config.fireflies, random = createRandom(seed)
   const fireflies = Array.from({ length: count }, () => ({
