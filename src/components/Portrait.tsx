@@ -51,19 +51,21 @@ export function Portrait() {
     >
       <div className={styles.frame}>
         {portraits.map((photo, position) => (
-          <img
-            key={photo.src}
-            className={styles.image}
-            data-active={position === index}
-            src={photo.src}
-            alt={photo.alt}
-            width={photo.width}
-            height={photo.height}
-            style={{ objectPosition: photo.position }}
-            aria-hidden={position !== index}
-            loading={position === 0 ? undefined : 'lazy'}
-            decoding="async"
-          />
+          <picture key={photo.src}>
+            <source srcSet={photo.avif} type="image/avif" />
+            <img
+              className={styles.image}
+              data-active={position === index}
+              src={photo.src}
+              alt={photo.alt}
+              width={photo.width}
+              height={photo.height}
+              style={{ objectPosition: photo.position }}
+              aria-hidden={position !== index}
+              loading={position === 0 ? undefined : 'lazy'}
+              decoding="async"
+            />
+          </picture>
         ))}
         {count > 1 && (
           <>

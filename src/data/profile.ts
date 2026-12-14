@@ -1,5 +1,7 @@
-import burlington from '../assets/burlington.jpg'
-import portrait from '../assets/portrait.jpg'
+import burlingtonAvif from '../assets/burlington.avif'
+import burlington from '../assets/burlington.webp'
+import portraitAvif from '../assets/portrait.avif'
+import portrait from '../assets/portrait.webp'
 
 export const profile = {
   name: 'William Shen',
@@ -8,12 +10,12 @@ export const profile = {
   /** Hero slideshow. `position` is the CSS object-position used to crop each photo into the portrait frame. */
   portraits: [
     {
-      src: portrait, width: 1000, height: 1162, position: '50% 20%',
+      avif: portraitAvif, src: portrait, width: 1000, height: 1162, position: '50% 20%',
       alt: 'William Shen smiling beside a giant pink lobster statue',
       caption: 'east coast road trip, me with a lobster',
     },
     {
-      src: burlington, width: 2048, height: 1536, position: '60% 50%',
+      avif: burlingtonAvif, src: burlington, width: 1280, height: 960, position: '60% 50%',
       alt: 'William Shen leaning on a blue railing and looking out over the lake from a pier in Burlington',
       caption: 'went salmon watching',
     },
