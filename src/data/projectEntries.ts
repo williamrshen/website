@@ -17,6 +17,21 @@ export type Project = {
 // The first three are shown before expanding.
 export const projectEntries: Project[] = [
   {
+    id: 'garden-portfolio',
+    name: 'Garden Portfolio',
+    summary: 'Interactive isometric voxel garden & portfolio',
+    time: '2026',
+    link: { label: 'View on GitHub', href: 'https://github.com/williamrshen/website' },
+    bullets: [
+      'Built a custom Canvas 2D isometric voxel engine with seasonal palettes, live weather particles (fireflies, falling leaves, snowfall, blooms), and evening glow',
+      'Created a scroll-driven hero garden with object picking, keyboard navigation, clickable margin scenes, and an in-browser dev editor',
+      'Automated weekly GitHub Actions snapshots to refresh live TETR.IO, MCSR Ranked, and WCA/csTimer speedcubing stats with interactive progression charts',
+      'Code-split margin scenery and cubing history bundles for fast loads, backed by 90+ unit tests and 80+ Playwright browser and snapshot checks',
+    ],
+    tags: ['React', 'TypeScript', 'Canvas 2D', 'Vite', 'Playwright', 'GitHub Actions'],
+    plant: 'tulips',
+  },
+  {
     id: 'communal-catalogue',
     name: 'Communal Catalogue',
     summary: 'Full-stack library management system',

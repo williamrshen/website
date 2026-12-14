@@ -113,7 +113,7 @@ test('clickable scenes cover their objects without overlapping each other', () =
   }
   assert.deepEqual(built.openers.filter((opener) => opener.href).map((opener) => [opener.id, opener.href]), [
     ['experience-right', '#experience/geotab'],
-    ['work-left', '#work/communal-catalogue'],
+    ['work-left', '#work/garden-portfolio'],
     ['hobbies-left-portal', '#hobbies/mcsr'],
     ['hobbies-left-cube', '#hobbies/speedcubing'],
     ['hobbies-right-tetromino', '#hobbies/tetris'],

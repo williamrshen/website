@@ -108,7 +108,7 @@ test('clicking the scenes opens their dialogs and panels', async ({ page }) => {
 
   for (const [openerId, sectionId, heading] of [
     ['experience-right', 'experience', 'Software Development Intern'],
-    ['work-left', 'work', 'Communal Catalogue'],
+    ['work-left', 'work', 'Garden Portfolio'],
     ['hobbies-left-portal', 'hobbies', 'MCSR Ranked'],
     ['hobbies-left-cube', 'hobbies', 'Speedcubing'],
     ['hobbies-right-tetromino', 'hobbies', 'TETR.IO'],

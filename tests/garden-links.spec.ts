@@ -75,6 +75,7 @@ for (const destination of destinations) {
 }
 
 const projects = [
+  { id: 'garden-portfolio', name: 'Garden Portfolio' },
   { id: 'communal-catalogue', name: 'Communal Catalogue' },
   { id: 'snowballistic', name: 'Snowballistic' },
   { id: 'competitive-programming', name: 'Competitive Programming' },

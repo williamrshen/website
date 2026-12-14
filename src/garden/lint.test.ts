@@ -62,7 +62,7 @@ test('links to sections the page lacks', () => {
   assert.deepEqual(missingSections(garden, page('about', 'experience', 'hobbies')).map((warning) => warning.object),
     ['links.projects', ...projectPlants.map((plant) => `links.${plant.id}`)])
   assert.match(missingSections(garden, page())[0].message, /goes to "#about", but the page has no element with id "about"/)
-  assert.match(missingSections(garden, page())[3].message, /goes to "#work\/communal-catalogue", but the page has no element with id "work"/)
+  assert.match(missingSections(garden, page())[3].message, /goes to "#work\/garden-portfolio", but the page has no element with id "work"/)
   // Only in-page links are checked.
   assert.deepEqual(missingSections({ ...garden, bed: undefined, links: { cv: { label: 'cv', href: '/resume.pdf' } } }, page()), [])
 })

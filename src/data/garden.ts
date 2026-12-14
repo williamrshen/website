@@ -28,7 +28,7 @@ export const garden: GardenConfig = {
   // Project plants spread around the pines, clear of their lowest branches; projects fill the spots in order.
   bed: {
     island: 'right', section: 'projects', scale: 1.1, plants: projectPlants,
-    spots: [{ x: -0.9, y: 1.6 }, { x: 1.9, y: -1.3 }, { x: 2.25, y: 1 }, { x: 0.5, y: 2.3 }, { x: -1.5, y: 0.7 }],
+    spots: [{ x: 2.3, y: -0.25 }, { x: -0.9, y: 1.6 }, { x: 1.9, y: -1.3 }, { x: 2.25, y: 1 }, { x: 0.5, y: 2.3 }, { x: -1.5, y: 0.7 }],
   },
   ground: { extent: 45, seed: 51 },
   islands: [

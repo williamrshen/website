@@ -1,5 +1,6 @@
 import communalCatalogueIcon from '../assets/projects/communal-catalogue.svg'
 import competitiveProgrammingIcon from '../assets/projects/competitive-programming.svg'
+import gardenPortfolioIcon from '../assets/projects/garden-portfolio.svg'
 import gendentifyIcon from '../assets/projects/gendentify.svg'
 import snowballisticIcon from '../assets/projects/snowballistic.svg'
 import youtubeIcon from '../assets/projects/youtube.svg'
@@ -7,6 +8,7 @@ import { projectEntries } from './projectEntries'
 import type { CardItem } from './types'
 
 const icons: Record<string, string> = {
+  'garden-portfolio': gardenPortfolioIcon,
   'communal-catalogue': communalCatalogueIcon,
   snowballistic: snowballisticIcon,
   'competitive-programming': competitiveProgrammingIcon,
