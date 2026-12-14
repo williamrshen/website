@@ -1,4 +1,4 @@
-import { useId, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react'
+import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { flushSync } from 'react-dom'
 
 const transitionName = (...parts: string[]) => parts.join('-').replace(/[^a-zA-Z0-9_-]/g, '-')
@@ -127,4 +127,60 @@ export function useDetailPanel<T extends { id: string }>(items: T[], prefix: str
   }
 
   return { selected, split, select, open, close, cardProps, containerProps, itemsRef, panelRef, panelId, panelTitleId }
+}
+
+/** Forget a `#<section>/<item>` deep link so reloading doesn't reopen a closed panel. */
+export function clearSectionHash(sectionId: string) {
+  if (location.hash.startsWith(`#${sectionId}/`)) {
+    history.replaceState(history.state, '', location.pathname + location.search)
+  }
+}
+
+/**
+ * Open a panel item from `#<section>/<item>` links (the garden's project plants, the margin scenes,
+ * or a shared URL), both on load and when followed.
+ */
+export function useHashPanel<T extends { id: string }>(
+  sectionId: string,
+  items: T[],
+  open: (id: string, options?: { animate?: boolean; focus?: boolean }) => void,
+  enabled = true,
+) {
+  const latest = useRef({ items, open })
+  useLayoutEffect(() => { latest.current = { items, open } })
+
+  useEffect(() => {
+    if (!enabled) return
+    const prefix = `#${sectionId}/`
+    const linked = (hash: string) => {
+      if (!hash.startsWith(prefix)) return null
+      const item = decodeURIComponent(hash.slice(prefix.length))
+      return latest.current.items.some((entry) => entry.id === item) ? item : null
+    }
+    const show = (item: string, focus: boolean) => {
+      const section = document.getElementById(sectionId)
+      const rect = section?.getBoundingClientRect()
+      const inView = Boolean(rect && rect.top >= 0 && rect.top <= window.innerHeight * 0.55)
+      if (section && !inView) section.scrollIntoView({ block: 'start' })
+      latest.current.open(item, { animate: false, focus })
+    }
+    const onHashChange = () => {
+      const item = linked(location.hash)
+      if (item) show(item, true)
+    }
+    // Following the link that's already in the URL doesn't fire `hashchange`, so watch for that click.
+    const onClick = (event: MouseEvent) => {
+      const href = event.target instanceof Element ? event.target.closest('a[href^="#"]')?.getAttribute('href') : null
+      const item = href && href === location.hash ? linked(href) : null
+      if (item) { event.preventDefault(); show(item, true) }
+    }
+    const initial = linked(location.hash)
+    if (initial) show(initial, false)
+    window.addEventListener('hashchange', onHashChange)
+    document.addEventListener('click', onClick)
+    return () => {
+      window.removeEventListener('hashchange', onHashChange)
+      document.removeEventListener('click', onClick)
+    }
+  }, [sectionId, enabled])
 }

@@ -2,23 +2,25 @@ import type { SceneryConfig } from '../garden/scenery.ts'
 import { contact } from './contact.ts'
 import { experience } from './experience.ts'
 import { projectPlants } from './garden.ts'
+import { projectEntries } from './projectEntries.ts'
 
 /**
  * Scenery down the page: a few small scenes beside the blocks, in either margin. Blocks are the
- * page's sections (by id) and the footer. Scene objects use the garden's object types, plus `opens`
- * to make one open a detail when clicked; positions are in tiles relative to the scene's anchor,
- * with +x toward the lower right of the screen and +y toward the lower left. See `SceneryConfig`
- * for the rest.
+ * page's sections (by id) and the footer. Scene objects use the garden's object types; `opens` on
+ * a scene or an object makes it open a detail dialog or a `#<section>/<item>` panel when clicked.
+ * Positions are in tiles relative to the scene's anchor, with +x toward the lower right of the
+ * screen and +y toward the lower left. See `SceneryConfig` for the rest.
  */
 export const scenery: SceneryConfig = {
-  minMargin: 136,
+  minMargin: 84,
+  fullMargin: 136,
   marginTiles: 8.6,
-  unit: { min: 13, max: 26 },
+  unit: { min: 10, max: 26 },
   blocks: {
     about: {
       // A log cabin, its mailbox at the gate (it opens the contact details).
       left: {
-        down: 9, out: 5.3,
+        down: 9, out: 5.3, compact: true,
         islands: [{ x: 0, y: 0, radius: 2.3 }],
         objects: [
           { id: 'pine', type: 'pine', x: -1.3, y: -1.3, scale: 0.55 },
@@ -47,7 +49,8 @@ export const scenery: SceneryConfig = {
       },
       // A workshop with a signpost: one sign per role.
       right: {
-        down: 6, out: 5.1,
+        down: 6, out: 5.1, compact: true,
+        opens: { label: 'experience', href: `#experience/${experience[0].id}` },
         islands: [{ x: 0, y: 0, radius: 2.1 }],
         objects: [
           { id: 'shed', type: 'house', shed: true, width: 1.6, depth: 1.3, wallHeight: 0.95 },
@@ -60,6 +63,7 @@ export const scenery: SceneryConfig = {
       // A raised bed with one plant per project, as in the garden.
       left: {
         down: 6, out: 5.1,
+        opens: { label: 'projects', href: `#work/${projectEntries[0].id}` },
         islands: [{ x: 0, y: 0, radius: 2.2 }],
         objects: [
           { id: 'planter', type: 'planter', length: 2.6, width: 0.8 },
@@ -76,16 +80,16 @@ export const scenery: SceneryConfig = {
         down: 7, out: 5.1,
         islands: [{ x: 0, y: 0, radius: 2.2 }],
         objects: [
-          { id: 'portal', type: 'portal', x: -0.3, y: -0.6 },
-          { id: 'cube', type: 'puzzleCube', x: 1, y: 0.9 },
+          { id: 'portal', type: 'portal', x: -1.1, y: -0.9, opens: { label: 'MCSR Ranked', href: '#hobbies/mcsr' } },
+          { id: 'cube', type: 'puzzleCube', x: 1.2, y: 1.1, opens: { label: 'Speedcubing', href: '#hobbies/speedcubing' } },
         ],
       },
       right: {
         down: 7, out: 5.1,
         islands: [{ x: 0, y: 0, radius: 2.2 }],
         objects: [
-          { id: 'tetromino', type: 'tetromino', shape: 'T', x: -1.3, y: -1.1 },
-          { id: 'table', type: 'pingpong', x: 0.4, y: 0.6 },
+          { id: 'tetromino', type: 'tetromino', shape: 'T', x: -1.6, y: -1.3, opens: { label: 'TETR.IO', href: '#hobbies/tetris' } },
+          { id: 'table', type: 'pingpong', x: 0.7, y: 0.9, opens: { label: 'Table Tennis', href: '#hobbies/table-tennis' } },
         ],
       },
     },

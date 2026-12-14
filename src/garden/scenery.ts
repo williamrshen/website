@@ -22,8 +22,8 @@ export type SceneryFrame = {
   blocks: { id: string; top: number; height: number }[]
 }
 
-/** Something to open when a scene object is clicked, and what its hover label says. */
-export type SceneryOpens = { label: string; detail: Detail }
+/** Something a scene object does when clicked, and what its hover label says. */
+export type SceneryOpens = { label: string } & ({ detail: Detail; href?: never } | { href: string; detail?: never })
 
 /** An object in a scene, positioned in tiles relative to the scene's anchor. */
 type SceneObject = { [K in GardenObject['type']]: Omit<Extract<GardenObject, { type: K }>, 'island'> }[GardenObject['type']] & { opens?: SceneryOpens }
@@ -36,6 +36,10 @@ type SceneObject = { [K in GardenObject['type']]: Omit<Extract<GardenObject, { t
 export type SceneryScene = {
   down: number
   out: number
+  /** Show this scene on narrower laptop margins (`minMargin`–`fullMargin`), not only wide screens. */
+  compact?: boolean
+  /** Makes the whole scene clickable (when individual objects don't each open something different). */
+  opens?: SceneryOpens
   islands: (Point & { radius: number })[]
   objects: SceneObject[]
 }
@@ -45,6 +49,8 @@ export type SceneryBlock = { left?: SceneryScene; right?: SceneryScene }
 export type SceneryConfig = {
   /** Margins narrower than this (CSS pixels) get no scenery. */
   minMargin: number
+  /** Below this margin width (down to `minMargin`), only scenes with `compact: true` are shown. */
+  fullMargin: number
   /** How many tiles fit across a margin, which sets the tile size within `unit`'s bounds. */
   marginTiles: number
   unit: { min: number; max: number }
@@ -53,8 +59,8 @@ export type SceneryConfig = {
 
 export type SceneryCanvas = { left: number; top: number; width: number; height: number }
 
-/** A clickable object: what it opens and its screen bounds, in container pixels. */
-export type SceneryOpener = SceneryOpens & { id: string; rect: SceneryCanvas }
+/** A clickable object: what it opens, its screen bounds in container pixels, and label alignment. */
+export type SceneryOpener = SceneryOpens & { id: string; rect: SceneryCanvas; align: 'left' | 'center' | 'right' }
 
 export type Scenery = {
   /** Screen size of one tile step, in CSS pixels. */
@@ -96,14 +102,21 @@ export function buildScenery(config: SceneryConfig, frame: SceneryFrame): Scener
   })
 
   const geometry: Geometry[] = [], islands: Island[] = [], openers: SceneryOpener[] = []
+  const compact = margin < config.fullMargin
   const first = blocks[0], last = blocks[blocks.length - 1]
   const scenePy = (block: SceneryFrame['blocks'][number], scene: SceneryScene) => block.top + scene.down * unit
+  const alignOf = (rect: SceneryCanvas): SceneryOpener['align'] => {
+    const mid = rect.left + rect.width / 2
+    if (mid < 60) return 'left'
+    if (mid > frame.width - 60) return 'right'
+    return 'center'
+  }
 
   // Scenes beside the blocks.
   for (const block of blocks) {
     for (const side of ['left', 'right'] as const) {
       const scene = config.blocks[block.id]?.[side]
-      if (!scene) continue
+      if (!scene || (compact && !scene.compact)) continue
       const edge = side === 'left' ? content.left - scene.out * unit : content.right + scene.out * unit
       const anchor = world(edge, scenePy(block, scene)), prefix = `${block.id}-${side}`
       const own = scene.islands.map((island, index) => ({ id: `${prefix}-${index}`, x: anchor.x + island.x, y: anchor.y + island.y, radius: island.radius }))
@@ -116,7 +129,14 @@ export function buildScenery(config: SceneryConfig, frame: SceneryFrame): Scener
       }
       const placed = placeObjects(objects, own).geometry
       geometry.push(...placed)
-      for (const opener of opening) openers.push({ ...opener, rect: screenBounds(placed.filter((item) => item.owner === opener.id)) })
+      if (scene.opens && placed.length) {
+        const rect = screenBounds(placed)
+        openers.push({ ...scene.opens, id: prefix, rect, align: alignOf(rect) })
+      }
+      for (const opener of opening) {
+        const rect = screenBounds(placed.filter((item) => item.owner === opener.id))
+        openers.push({ ...opener, rect, align: alignOf(rect) })
+      }
     }
   }
 

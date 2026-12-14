@@ -6,7 +6,7 @@ import tetrisIcon from '../assets/hobbies/tetris.svg'
 import { hobbies, hobbySnapshotDate } from '../data/hobbies'
 import { cubingProfileUrl, cubingSnapshot, featuredCubingEvent, getCubingView, type CubingSource } from '../data/cubing'
 import type { Detail, Hobby } from '../data/types'
-import { useDetailPanel } from '../hooks/useDetailPanel'
+import { clearSectionHash, useDetailPanel, useHashPanel } from '../hooks/useDetailPanel'
 import { DetailPanel } from './DetailPanel'
 import { CubingControls, CubingExtras } from './CubingStats'
 import { CubingProgression } from './CubingProgression'
@@ -46,7 +46,11 @@ export function HobbySection() {
   } : hobby)
   // Tiles shrink to just their header in the side list; `hobby-tile` crops (rather than
   // squashes) their snapshots during the morph. See index.css.
-  const panel = useDetailPanel(items, 'hobby', { transitionClass: 'hobby-tile' })
+  const panel = useDetailPanel(items, 'hobby', {
+    transitionClass: 'hobby-tile',
+    onClose: () => clearSectionHash('hobbies'),
+  })
+  useHashPanel('hobbies', items, panel.open)
   const { selected, split: isSplit, itemsRef, panelRef } = panel
   const isCubing = selected?.id === 'speedcubing'
 

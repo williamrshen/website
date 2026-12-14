@@ -43,7 +43,7 @@ test('wide pages get a canvas for the margins that have a scene, which covers al
 })
 
 test('nothing reaches into the content column', () => {
-  for (const width of [1400, 1440, 1600, 1920, 2560]) {
+  for (const width of [1280, 1366, 1400, 1440, 1600, 1920, 2560]) {
     const page = frame(width), built = buildScenery(scenery, page), { left, right } = page.content
     for (const item of bounds(built)) {
       assert.ok(item.right <= left + 0.5 || item.left >= right - 0.5, `${item.owner} reaches into the content at ${width}px`)
@@ -56,7 +56,7 @@ test('nothing reaches into the content column', () => {
 })
 
 test('every scene keeps its grass at least two tiles clear of the content', () => {
-  for (const width of [1400, 1440, 1920]) {
+  for (const width of [1280, 1366, 1400, 1440, 1920]) {
     const page = frame(width), built = buildScenery(scenery, page)
     for (const island of built.islands) {
       // An island of radius r spans r·√2 tiles to either side on screen.
@@ -68,7 +68,7 @@ test('every scene keeps its grass at least two tiles clear of the content', () =
 })
 
 test('the scenes stay on the page', () => {
-  for (const width of [1400, 1440, 1920]) {
+  for (const width of [1280, 1366, 1400, 1440, 1920]) {
     const built = buildScenery(scenery, frame(width))
     for (const item of bounds(built)) {
       assert.ok(item.left >= -2 && item.right <= width + 2, `${item.owner} runs off the page at ${width}px`)
@@ -76,8 +76,16 @@ test('the scenes stay on the page', () => {
   }
 })
 
+test('laptop widths get one compact scene on each side', () => {
+  for (const width of [1280, 1366]) {
+    const built = buildScenery(scenery, frame(width))
+    assert.deepEqual(built.islands.map((island) => island.id), ['about-left-0', 'experience-right-0'])
+    assert.deepEqual(built.openers.map((opener) => opener.id), ['about-left-mailbox', 'experience-right'])
+  }
+})
+
 test('narrow pages get no scenery', () => {
-  const built = buildScenery(scenery, frame(1280))
+  const built = buildScenery(scenery, frame(1024))
   assert.equal(built.tiles.length + built.canvases.length + built.geometry.length + built.openers.length, 0)
 })
 
@@ -101,14 +109,30 @@ test('nothing is cut off at the top of the scenery', () => {
   }
 })
 
-test('the mailbox opens the contact details', () => {
+test('clickable scenes cover their objects without overlapping each other', () => {
   const built = buildScenery(scenery, frame(1440))
   const mailbox = built.openers.find((opener) => opener.id === 'about-left-mailbox')
-  assert.ok(mailbox)
+  assert.ok(mailbox && mailbox.detail)
   assert.equal(mailbox.detail.kicker, 'SAY HELLO')
   const parts = bounds(built).filter((item) => item.owner === 'about-left-mailbox')
   for (const part of parts) {
     assert.ok(part.left >= mailbox.rect.left && part.right <= mailbox.rect.left + mailbox.rect.width)
     assert.ok(part.top >= mailbox.rect.top && part.bottom <= mailbox.rect.top + mailbox.rect.height)
+  }
+  assert.deepEqual(built.openers.filter((opener) => opener.href).map((opener) => [opener.id, opener.href]), [
+    ['experience-right', '#experience/geotab'],
+    ['work-left', '#work/communal-catalogue'],
+    ['hobbies-left-portal', '#hobbies/mcsr'],
+    ['hobbies-left-cube', '#hobbies/speedcubing'],
+    ['hobbies-right-tetromino', '#hobbies/tetris'],
+    ['hobbies-right-table', '#hobbies/table-tennis'],
+  ])
+  for (let i = 0; i < built.openers.length; i++) {
+    const a = built.openers[i].rect
+    for (let j = i + 1; j < built.openers.length; j++) {
+      const b = built.openers[j].rect
+      const overlaps = a.left < b.left + b.width && b.left < a.left + a.width && a.top < b.top + b.height && b.top < a.top + a.height
+      assert.equal(overlaps, false, `${built.openers[i].id} overlaps ${built.openers[j].id}`)
+    }
   }
 })

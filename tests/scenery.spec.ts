@@ -82,7 +82,7 @@ test('the scenery moves with the blocks when one grows', async ({ page }) => {
   await expect.poll(async () => Math.round(await footerTop() - before)).toBe(Math.round(grown))
 })
 
-test('clicking the mailbox says hello', async ({ page }) => {
+test('clicking the scenes opens their dialogs and panels', async ({ page }) => {
   await page.goto('/')
   const mailbox = page.locator('[data-scenery-opener="about-left-mailbox"]')
   await expect(mailbox).toHaveAttribute('tabindex', '-1')
@@ -92,6 +92,37 @@ test('clicking the mailbox says hello', async ({ page }) => {
   const dialog = page.getByRole('dialog')
   await expect(dialog).toBeVisible()
   await expect(dialog.getByRole('heading', { name: 'Let’s chat!' })).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(dialog).toHaveCount(0)
+
+  for (const [openerId, sectionId, heading] of [
+    ['experience-right', 'experience', 'Software Development Intern'],
+    ['work-left', 'work', 'Communal Catalogue'],
+    ['hobbies-left-portal', 'hobbies', 'MCSR Ranked'],
+    ['hobbies-left-cube', 'hobbies', 'Speedcubing'],
+    ['hobbies-right-tetromino', 'hobbies', 'TETR.IO'],
+    ['hobbies-right-table', 'hobbies', 'Table Tennis'],
+  ]) {
+    const opener = page.locator(`[data-scenery-opener="${openerId}"]`)
+    await expect(opener).toHaveAttribute('tabindex', '-1')
+    await opener.scrollIntoViewIfNeeded()
+    await opener.click()
+    await expect(page.locator(`#${sectionId} [role="region"]`).getByRole('heading', { level: 3 })).toHaveText(heading)
+  }
+})
+
+test('laptop screens get a smaller pair of scenes, clear of the content', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await page.goto('/')
+  const rects = await canvases(page)
+  expect(rects).toHaveLength(2)
+  for (const canvas of rects) for (const item of await content(page)) expect(overlap(canvas, item), JSON.stringify({ canvas, item })).toBe(false)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+  await expect(page.locator('[data-scenery-opener]')).toHaveCount(2)
+  const workshop = page.locator('[data-scenery-opener="experience-right"]')
+  await workshop.scrollIntoViewIfNeeded()
+  await workshop.click()
+  await expect(page.locator('#experience [role="region"]').getByRole('heading', { level: 3 })).toHaveText('Software Development Intern')
 })
 
 test('phones get no scenery', async ({ page }) => {

@@ -38,4 +38,15 @@
   pointer-events: none;
 }
 
+.opener[data-align='left']::after {
+  left: 0;
+  transform: translateY(6px);
+}
+
+.opener[data-align='right']::after {
+  left: auto;
+  right: 0;
+  transform: translateY(6px);
+}
+
 .opener:hover::after { opacity: 1; }
