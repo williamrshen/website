@@ -14,7 +14,7 @@
 }
 
 .heading h2 { font-size: 31px; font-weight: 400; letter-spacing: -1px; margin: 0; }
-.heading > span { font: 9px monospace; letter-spacing: 1px; color: var(--muted); }
+.heading > span { font: 9px var(--font-mono); letter-spacing: 1px; color: var(--muted); }
 
 .grid {
   display: grid;
@@ -63,11 +63,11 @@
 :global([data-theme='evening']) .icon[data-tone='1'] { background: #354742; }
 :global([data-theme='evening']) .icon[data-tone='2'] { background: #4b4c39; }
 
-.eyebrow { display: block; margin-bottom: 4px; font-size: 9px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--muted); }
+.eyebrow { display: block; margin-bottom: 4px; font: 9px var(--font-mono); letter-spacing: 1.4px; text-transform: uppercase; color: var(--muted); }
 .title { display: block; font-size: 15px; font-weight: 600; }
 .stat { display: flex; flex-direction: column; gap: 6px; }
 .value { font-size: 30px; letter-spacing: -1px; line-height: 1; font-variant-numeric: tabular-nums; }
-.label { font: 9px monospace; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+.label { font: 9px var(--font-mono); letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
 .more { margin-top: auto; display: flex; justify-content: space-between; padding-top: 14px; border-top: 1px solid var(--line); font-size: 11px; color: var(--muted); }
 
 /*

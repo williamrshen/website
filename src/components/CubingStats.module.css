@@ -41,7 +41,7 @@
 :global([data-theme='evening']) .sources button[aria-pressed='true'] { background: #a7bd811e; }
 
 .event { display: flex; align-items: center; gap: 10px; min-width: 0; }
-.event label { font: 9px monospace; letter-spacing: 1px; text-transform: uppercase; }
+.event label { font: 9px var(--font-mono); letter-spacing: 1px; text-transform: uppercase; }
 .event select {
   max-width: 190px;
   min-width: 0;
@@ -58,7 +58,7 @@
 .detail .empty { margin: 14px 0 0; font-size: 12px; line-height: 1.6; }
 .extraSection { margin-top: 20px; }
 .extras { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: 0; }
-.extras dt { font: 9px monospace; letter-spacing: 0.5px; text-transform: uppercase; overflow-wrap: anywhere; }
+.extras dt { font: 9px var(--font-mono); letter-spacing: 0.5px; text-transform: uppercase; overflow-wrap: anywhere; }
 .extras dd { margin: 7px 0 0; font-size: 15px; overflow-wrap: anywhere; }
 .visuallyHidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 

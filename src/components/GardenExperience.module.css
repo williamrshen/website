@@ -100,7 +100,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  font-weight: 650;
+  font-weight: 600;
   font-size: 18px;
   letter-spacing: -0.7px;
   white-space: nowrap;
@@ -192,13 +192,20 @@
   pointer-events: none;
   width: 18px;
   height: 18px;
-  border: 1px solid #e3efbd;
+  border: 1.5px solid #487857;
   border-radius: 50%;
-  background: #f7ffd98c;
-  box-shadow: 0 0 12px #c3df84b3, 0 0 30px #afd27370;
+  background: #6ea37d4d;
+  box-shadow: 0 0 12px #5c916d59, 0 0 26px #6ea37d36;
   transform: translate(-50%, -50%);
   opacity: 0;
   transition: width 0.15s, height 0.15s, opacity 0.2s;
+}
+
+:global([data-theme='evening']) .cursor {
+  border-width: 1px;
+  border-color: #e3efbd;
+  background: #f7ffd98c;
+  box-shadow: 0 0 12px #c3df84b3, 0 0 30px #afd27370;
 }
 
 .cursor[data-active='true'] { width: 30px; height: 30px; }

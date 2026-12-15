@@ -14,7 +14,7 @@
 }
 
 .heading h2 { font-size: 31px; font-weight: 400; letter-spacing: -1px; margin: 0; }
-.heading > span { font: 9px monospace; letter-spacing: 1px; color: var(--muted); }
+.heading > span { font: 9px var(--font-mono); letter-spacing: 1px; color: var(--muted); }
 
 .grid {
   display: grid;
@@ -62,7 +62,7 @@
 .visual[data-tone='1'] { background: #e4e6dc; }
 .visual[data-tone='2'] { background: #eae5d8; }
 .visual img { width: 43px; height: 43px; }
-.monogram { font-family: Georgia, serif; font-size: 22px; letter-spacing: -0.5px; color: #5e7654; }
+.monogram { font-family: var(--font-serif); font-size: 22px; letter-spacing: -0.5px; color: #5e7654; }
 
 :global([data-theme='evening']) .visual { background: #354739; }
 :global([data-theme='evening']) .visual[data-tone='1'] { background: #354742; }
@@ -70,8 +70,8 @@
 :global([data-theme='evening']) .monogram { color: #c9d9a8; }
 
 .text { min-width: 0; }
-.title { font-size: 14px; font-weight: 600; display: block; margin-bottom: 7px; }
-.summary { font-size: 10px; color: var(--muted); display: block; line-height: 1.7; }
+.title { font-size: 15px; font-weight: 600; line-height: 1.3; display: block; margin-bottom: 5px; }
+.summary { font-size: 12px; color: var(--muted); display: block; line-height: 1.55; }
 .arrow { margin-left: auto; color: var(--muted); font-size: 18px; }
 
 .toggle {
@@ -121,7 +121,7 @@
 .split .visual { width: 46px; height: 46px; border-radius: 7px; }
 .split .visual img { width: 31px; height: 31px; }
 .split .monogram { font-size: 17px; }
-.split .title { font-size: 13px; margin-bottom: 4px; }
+.split .title { font-size: 14px; margin-bottom: 4px; }
 .split .arrow { display: block; font-size: 14px; opacity: 0; transform: translateX(-4px); transition: opacity 0.2s, transform 0.2s; }
 .split .card:hover .arrow { opacity: 1; transform: none; }
 .split .card[aria-current='true'] .arrow { visibility: hidden; }
@@ -132,7 +132,7 @@
   .extra { margin-top: 20px; }
   .card { flex-wrap: wrap; gap: 13px; }
   .visual { width: 52px; height: 52px; }
-  .title { font-size: 12px; }
+  .title { font-size: 13px; }
   .arrow { display: none; }
 }
 
@@ -144,8 +144,8 @@
   .grid { grid-template-columns: 1fr; gap: 0; }
   .extra { margin-top: 0; }
   .card { flex-wrap: nowrap; padding: 20px 0; gap: 17px; }
-  .title { font-size: 14px; }
-  .summary { font-size: 11px; }
+  .title { font-size: 15px; }
+  .summary { font-size: 12px; }
   .arrow { display: block; }
   .mirrored .heading { flex-direction: column; align-items: flex-end; text-align: right; }
 }

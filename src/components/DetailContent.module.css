@@ -2,7 +2,7 @@
 .content h3 { font-weight: 400; letter-spacing: -1px; font-size: 30px; margin: 14px 0 0; }
 .content p { font-size: 14px; line-height: 1.9; color: var(--muted); }
 .content .subtitle { margin: 6px 0 0; font-size: 15px; color: var(--ink); }
-.kicker { text-transform: uppercase; letter-spacing: 2px; font-size: 9px; color: var(--accent); }
+.kicker { font: 9px var(--font-mono); text-transform: uppercase; letter-spacing: 2px; color: var(--accent); }
 
 .bullets { display: grid; gap: 12px; margin: 24px 0 0; padding: 0; list-style: none; }
 
@@ -31,7 +31,7 @@
   padding: 5px 10px;
   border: 1px solid var(--line);
   border-radius: 20px;
-  font: 10px monospace;
+  font: 10px var(--font-mono);
   letter-spacing: 0.4px;
   color: var(--muted);
 }
@@ -48,11 +48,11 @@
 }
 
 .stats > div { padding: 14px; background: var(--paper); }
-.stats dt { font: 9px monospace; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+.stats dt { font: 9px var(--font-mono); letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
 .stats dd { margin: 8px 0 0; }
 .statValue { display: block; font-size: 19px; letter-spacing: -0.4px; overflow-wrap: anywhere; }
 .statDetail { display: block; margin-top: 5px; font-size: 10px; line-height: 1.5; color: var(--muted); }
-.content .note { margin: 22px 0 0; font: 9px monospace; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+.content .note { margin: 22px 0 0; font: 9px var(--font-mono); letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
 
 .contacts { display: grid; gap: 10px; margin: 24px 0 0; padding: 0; list-style: none; }
 
@@ -71,7 +71,7 @@
 .contactIcon svg { width: 17px; height: 17px; }
 :global([data-theme='evening']) .contactIcon { background: #354739; color: #c9d9a8; }
 .contactText { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
-.contactLabel { font: 9px monospace; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+.contactLabel { font: 9px var(--font-mono); letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
 .contactValue { font-size: 14px; overflow-wrap: anywhere; }
 .contactArrow { margin-left: auto; color: var(--muted); }
 

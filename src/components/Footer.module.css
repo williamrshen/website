@@ -21,7 +21,7 @@
   align-items: center;
   gap: 10px;
   margin: 0;
-  font-family: Georgia, serif;
+  font-family: var(--font-serif);
   font-size: 16px;
   font-style: italic;
   color: var(--accent);
@@ -66,7 +66,7 @@
 .verse blockquote { margin: 0; }
 .verse p { margin: 0; font-size: 12px; line-height: 1.85; }
 .verse em { font-style: normal; font-weight: 600; color: var(--accent); }
-.verse figcaption { margin-top: 10px; font: 9px monospace; letter-spacing: 1px; text-transform: uppercase; }
+.verse figcaption { margin-top: 10px; font: 9px var(--font-mono); letter-spacing: 1px; text-transform: uppercase; }
 
 @media (max-width: 680px) {
   .footer { flex-direction: column; gap: 20px; padding-top: 32px; }
