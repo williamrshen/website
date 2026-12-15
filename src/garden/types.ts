@@ -144,7 +144,7 @@ export type ObjectParams = {
    * is on its +x side and the windows on its +y side, the two sides that face the camera unturned.
    * `shed` swaps the log walls for painted boards.
    */
-  house: { width?: number; depth?: number; wallHeight?: number; chimney?: boolean; shed?: boolean }
+  house: { width?: number; depth?: number; wallHeight?: number; chimney?: boolean; shed?: boolean; weathervane?: boolean }
   /** A mailbox on a post, its flag up. */
   mailbox: Record<never, never>
   /** A street lamp. */

@@ -265,7 +265,7 @@ export const objectTypes: { [K in ObjectType]: ObjectBuilder<K> } = {
     }
   },
 
-  house(b, { width = 2.2, depth = 1.7, wallHeight = 1.1, chimney = false, shed = false }) {
+  house(b, { width = 2.2, depth = 1.7, wallHeight = 1.1, chimney = false, shed = false, weathervane = false }) {
     const x0 = -width / 2, y0 = -depth / 2, hidden = { top: false, left: true, right: true }
     if (shed) b.box(x0, y0, 0, width, depth, wallHeight, 'shedWall')
     else {
@@ -287,6 +287,13 @@ export const objectTypes: { [K in ObjectType]: ObjectBuilder<K> } = {
       b.box(x0 - over, y0 - over + inset, wallHeight + k * rise, width + over * 2, depth + over * 2 - inset * 2, rise, k % 2 ? 'roofDark' : 'roof')
     }
     if (chimney) b.box(x0 + width * 0.68, y0 + depth * 0.12, wallHeight, 0.3, 0.3, steps * rise + 0.35, 'chimney')
+    if (weathervane) {
+      const ridge = wallHeight + steps * rise
+      b.box(-0.06, -0.06, ridge, 0.12, 0.12, 0.05, 'lampPost')
+      b.box(-0.025, -0.025, ridge + 0.05, 0.05, 0.05, 0.5, 'lampPost')
+      b.box(-0.14, -0.015, ridge + 0.27, 0.28, 0.03, 0.03, 'lampPost')
+      b.box(-0.015, -0.14, ridge + 0.27, 0.03, 0.28, 0.03, 'lampPost')
+    }
   },
 
   mailbox(b) {

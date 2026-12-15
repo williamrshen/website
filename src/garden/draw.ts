@@ -79,6 +79,25 @@ export function drawBox(
   if (faces.top) polygon(context, [a, b, c, d], shade(snow || color, 1.09 * dim))
 }
 
+/** Draws a shaded 3-face isometric voxel in a literal #rrggbb color (no snow cap). */
+export function drawVoxel(
+  { context, project }: Surface,
+  x: number, y: number, z: number,
+  width: number, depth: number, height: number,
+  color: string, dim = 1,
+) {
+  const a = project(x, y, z + height)
+  const b = project(x + width, y, z + height)
+  const c = project(x + width, y + depth, z + height)
+  const d = project(x, y + depth, z + height)
+  const b0 = project(x + width, y, z)
+  const c0 = project(x + width, y + depth, z)
+  const d0 = project(x, y + depth, z)
+  polygon(context, [d, c, c0, d0], shade(color, 0.73 * dim))
+  polygon(context, [b, c, c0, b0], shade(color, 0.88 * dim))
+  polygon(context, [a, b, c, d], shade(color, 1.09 * dim))
+}
+
 export function drawPine({ context, project }: Surface, layer: PineLayer, palette: Palette) {
   const { x, y, z, radius, height, tip: lean, tier } = layer
   const a = project(x - radius, y - radius, z)

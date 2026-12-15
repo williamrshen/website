@@ -11,7 +11,9 @@
 import type { Detail } from '../data/types.ts'
 import { cycleRandom } from './live.ts'
 import { placeObjects } from './objects.ts'
-import type { GardenObject, Geometry, Island, Point, Tile } from './types.ts'
+import { seedFromId } from './random.ts'
+import type { SceneryEffect } from './sceneryLive.ts'
+import type { Box, GardenObject, Geometry, Island, Point, Tile } from './types.ts'
 
 /** Where the content sits, in CSS pixels relative to the scenery's container. */
 export type SceneryFrame = {
@@ -71,6 +73,8 @@ export type Scenery = {
   islands: Island[]
   /** Sorted back to front. */
   geometry: Geometry[]
+  /** Live ambient effects attached to scene objects (smoke, bees, pond, portal, ping-pong, oak leaf). */
+  effects: SceneryEffect[]
   openers: SceneryOpener[]
 }
 
@@ -78,7 +82,7 @@ const clamp = (value: number, min: number, max: number) => Math.max(min, Math.mi
 /** How far beyond the grass the grid shows, in tiles, and how strongly. */
 const gridReach = 1.7, gridStrength = 0.36
 
-const empty = (unit: number, content: Scenery['content']): Scenery => ({ unit, content, project: () => ({ x: 0, y: 0 }), canvases: [], tiles: [], islands: [], geometry: [], openers: [] })
+const empty = (unit: number, content: Scenery['content']): Scenery => ({ unit, content, project: () => ({ x: 0, y: 0 }), canvases: [], tiles: [], islands: [], geometry: [], effects: [], openers: [] })
 
 export function buildScenery(config: SceneryConfig, frame: SceneryFrame): Scenery {
   const { content, blocks } = frame
@@ -97,7 +101,7 @@ export function buildScenery(config: SceneryConfig, frame: SceneryFrame): Scener
     y: (x + y) * unit * 0.5 - z * unit * 1.05,
   })
 
-  const geometry: Geometry[] = [], islands: Island[] = [], openers: SceneryOpener[] = []
+  const geometry: Geometry[] = [], islands: Island[] = [], openers: SceneryOpener[] = [], effects: SceneryEffect[] = []
   const first = blocks[0], last = blocks[blocks.length - 1]
   const scenePy = (block: SceneryFrame['blocks'][number], scene: SceneryScene) => block.top + scene.down * unit
   const alignOf = (rect: SceneryCanvas): SceneryOpener['align'] => {
@@ -123,7 +127,6 @@ export function buildScenery(config: SceneryConfig, frame: SceneryFrame): Scener
         if (opens) opening.push({ ...opens, id })
       }
       const placed = placeObjects(objects, own).geometry
-      geometry.push(...placed)
       if (scene.opens && placed.length) {
         const rect = screenBounds(placed)
         openers.push({ ...scene.opens, id: prefix, rect, align: alignOf(rect) })
@@ -132,6 +135,9 @@ export function buildScenery(config: SceneryConfig, frame: SceneryFrame): Scener
         const rect = screenBounds(placed.filter((item) => item.owner === opener.id))
         openers.push({ ...opener, rect, align: alignOf(rect) })
       }
+      const live = collectSceneEffects(objects, placed)
+      effects.push(...live.effects)
+      geometry.push(...(live.replaced.size ? placed.filter((item) => !live.replaced.has(item)) : placed))
     }
   }
 
@@ -151,7 +157,7 @@ export function buildScenery(config: SceneryConfig, frame: SceneryFrame): Scener
       if (reaches) canvases.push(rect)
     }
   }
-  return { unit, project, content, canvases, tiles, islands, geometry, openers }
+  return { unit, project, content, canvases, tiles, islands, geometry, effects, openers }
 
   /** Container-pixel bounds of some geometry, a little padded. */
   function screenBounds(items: Geometry[]): SceneryCanvas {
@@ -195,4 +201,138 @@ export function buildScenery(config: SceneryConfig, frame: SceneryFrame): Scener
     }
     return tiles
   }
+}
+
+/** Extracts live ambient effects from one scene's objects and their placed geometry. */
+function collectSceneEffects(objects: GardenObject[], placed: Geometry[]): { effects: SceneryEffect[]; replaced: Set<Geometry> } {
+  const effects: SceneryEffect[] = []
+  const replaced = new Set<Geometry>()
+  const boxesOf = (owner: string) => placed.filter((item): item is Box => item.kind === 'box' && item.owner === owner)
+
+  for (const object of objects) {
+    const seed = seedFromId(object.id)
+    if (object.type === 'house') {
+      const boxes = boxesOf(object.id)
+      if (object.chimney) {
+        const chimney = boxes.find((box) => box.paint === 'chimney')
+        if (chimney) {
+          effects.push({
+            kind: 'smoke',
+            x: chimney.x + chimney.width / 2,
+            y: chimney.y + chimney.depth / 2,
+            z: chimney.z + chimney.height,
+            seed,
+          })
+        }
+      }
+      if (object.weathervane) {
+        const rods = boxes.filter((box) => box.paint === 'lampPost')
+        const rod = rods.reduce<Box | null>((best, box) => (!best || box.z + box.height > best.z + best.height ? box : best), null)
+        if (rod) {
+          effects.push({
+            kind: 'weathervane',
+            x: rod.x + rod.width / 2,
+            y: rod.y + rod.depth / 2,
+            z: rod.z + rod.height,
+            seed,
+          })
+        }
+      }
+    } else if (object.type === 'planter') {
+      const boxes = boxesOf(object.id)
+      const soil = boxes.find((box) => box.paint === 'soil') ?? boxes[0]
+      if (!soil) continue
+      const specimens = objects.filter((candidate) => candidate.type === 'specimen')
+      const targets = specimens.flatMap((specimen) => {
+        const parts = boxesOf(specimen.id)
+        if (!parts.length) return []
+        const top = Math.max(...parts.map((part) => part.z + part.height))
+        return [{ x: specimen.x ?? 0, y: specimen.y ?? 0, z: top }]
+      })
+      if (!targets.length) {
+        const cx = soil.x + soil.width / 2, cy = soil.y + soil.depth / 2, top = soil.z + soil.height + 0.35
+        targets.push({ x: cx, y: cy, z: top })
+      }
+      effects.push({
+        kind: 'bees',
+        x: soil.x + soil.width / 2,
+        y: soil.y + soil.depth / 2,
+        z: soil.z + soil.height,
+        targets,
+        seed,
+      })
+    } else if (object.type === 'pond') {
+      effects.push({
+        kind: 'pond',
+        x: object.x ?? 0,
+        y: object.y ?? 0,
+        z: 0.025,
+        radius: object.radius,
+        seed,
+      })
+    } else if (object.type === 'portal') {
+      const opening = boxesOf(object.id).filter((box) => box.paint === 'portal' || box.paint === 'portalLight')
+      if (!opening.length) continue
+      const minX = Math.min(...opening.map((box) => box.x))
+      const minY = Math.min(...opening.map((box) => box.y))
+      const minZ = Math.min(...opening.map((box) => box.z))
+      const maxX = Math.max(...opening.map((box) => box.x + box.width))
+      const maxY = Math.max(...opening.map((box) => box.y + box.depth))
+      const maxZ = Math.max(...opening.map((box) => box.z + box.height))
+      effects.push({
+        kind: 'portal',
+        x: minX, y: minY, z: minZ,
+        width: maxX - minX, depth: maxY - minY, height: maxZ - minZ,
+        seed,
+      })
+    } else if (object.type === 'pingpong') {
+      const boxes = boxesOf(object.id)
+      const table = boxes.find((box) => box.paint === 'table')
+      if (!table) continue
+      const tableTop = table.z + table.height
+      const tableCenterX = table.x + table.width / 2
+      const tableCenterY = table.y + table.depth / 2
+      const ball = boxes.find((box) => box.paint === 'tableLine' && box.z > tableTop + 0.05)
+      if (ball) replaced.add(ball)
+      const axis = table.width >= table.depth ? 'x' : 'y'
+      const halfLength = (axis === 'x' ? table.width : table.depth) / 2
+      const halfWidth = (axis === 'x' ? table.depth : table.width) / 2
+      const rest = ball
+        ? { x: ball.x + ball.width / 2, y: ball.y + ball.depth / 2 }
+        : { x: table.x + table.width * 0.65, y: table.y + table.depth * 0.65 }
+      const paddles = boxes
+        .filter((box) => box.paint === 'paddle')
+        .map((box) => {
+          replaced.add(box)
+          const px = box.x + box.width / 2, py = box.y + box.depth / 2
+          const along = axis === 'x' ? px - tableCenterX : py - tableCenterY
+          return { x: px, y: py, width: box.width, depth: box.depth, height: box.height, side: (along < 0 ? -1 : 1) as -1 | 1 }
+        })
+      effects.push({
+        kind: 'pingpong',
+        x: tableCenterX,
+        y: tableCenterY,
+        z: tableTop,
+        halfLength,
+        halfWidth,
+        axis,
+        rest,
+        paddles,
+        seed,
+      })
+    } else if (object.type === 'oak') {
+      const scale = object.scale ?? 1
+      effects.push({
+        kind: 'oakLeaf',
+        x: object.x ?? 0,
+        y: object.y ?? 0,
+        radius: 2.6 * scale,
+        height: 6.2 * scale,
+        scale,
+        seed,
+      })
+    }
+  }
+
+  return { effects, replaced }
 }

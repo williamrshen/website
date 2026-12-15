@@ -52,7 +52,7 @@ export const scenery: SceneryConfig = {
         opens: { label: 'experience', href: `#experience/${experience[0].id}` },
         islands: [{ x: 0, y: 0, radius: 2.1 }],
         objects: [
-          { id: 'shed', type: 'house', shed: true, width: 1.6, depth: 1.3, wallHeight: 0.95 },
+          { id: 'shed', type: 'house', shed: true, weathervane: true, width: 1.6, depth: 1.3, wallHeight: 0.95 },
           { id: 'signpost', type: 'signpost', x: -0.4, y: 1.4, boards: experience.length },
           { id: 'lamp', type: 'lamppost', x: 0.5, y: -1.4 },
         ],

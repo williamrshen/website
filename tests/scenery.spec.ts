@@ -132,3 +132,21 @@ test('phones get no scenery and skip loading its code', async ({ page }) => {
   await expect(page.locator('[data-scenery-opener]')).toHaveCount(0)
   expect(sceneryRequests).toEqual([])
 })
+
+test('animated scenery freezes under reduced motion and animates when motion is enabled', async ({ page }) => {
+  await page.goto('/?season=summer')
+  await page.locator('#about').scrollIntoViewIfNeeded()
+  await expect(page.locator('[data-scenery] canvas').first()).toBeAttached()
+  await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+
+  // Reduced motion (from test.use above): cabin chimney canvas stays identical over time.
+  const frozenBefore = await pixels(page, 0)
+  await page.waitForTimeout(250)
+  expect(await pixels(page, 0)).toBe(frozenBefore)
+
+  // Enabling motion starts the live animation loop for visible animated canvases.
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await expect.poll(() => pixels(page, 0)).not.toBe(frozenBefore)
+  const moving = await pixels(page, 0)
+  await expect.poll(() => pixels(page, 0)).not.toBe(moving)
+})
