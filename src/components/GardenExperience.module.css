@@ -226,6 +226,13 @@
   .down { width: 26px; height: 35px; }
 }
 
+@media (max-width: 380px) {
+  .brand { font-size: 12px; gap: 5px; }
+  .brand svg { width: 19px; height: 24px; }
+  .brandDot { margin-left: -5px; }
+  .navigation { gap: 7px; font-size: 9.5px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .world, .targets { transform: none; will-change: auto; }
   .label { transition: none; }
