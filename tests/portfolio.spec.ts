@@ -435,22 +435,34 @@ test('hero photo is a captioned slideshow with controls, autoplay, and reduced-m
   const caption = slideshow.locator('figcaption')
   const lobster = slideshow.locator('img[alt*="lobster"]')
   const burlington = slideshow.locator('img[alt*="Burlington"]')
-  await expect(caption).toHaveText('01 / east coast road trip, me with a lobster')
+  const fergus = slideshow.locator('img[alt*="Grand River"]')
+  const couple = slideshow.locator('img[alt*="girlfriend"]')
+  await expect(caption).toHaveText('01 / lobster on the east coast')
   await expect(lobster).toHaveCSS('opacity', '1')
   await expect(burlington).toHaveCSS('opacity', '0')
 
-  // Manual controls wrap around in both directions.
+  // Manual controls step through every slide and wrap around in both directions.
   await slideshow.getByRole('button', { name: 'Next photo' }).click({ force: true })
   await expect(caption).toHaveText('02 / went salmon watching')
   await expect(burlington).toHaveCSS('opacity', '1')
   await expect(burlington).toHaveJSProperty('complete', true)
   expect(await burlington.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0)
   await slideshow.getByRole('button', { name: 'Next photo' }).click({ force: true })
-  await expect(caption).toHaveText('01 / east coast road trip, me with a lobster')
+  await expect(caption).toHaveText('03 / the grand river in fergus')
+  await expect(fergus).toHaveCSS('opacity', '1')
+  await expect(fergus).toHaveJSProperty('complete', true)
+  expect(await fergus.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0)
+  await slideshow.getByRole('button', { name: 'Next photo' }).click({ force: true })
+  await expect(caption).toHaveText('04 / me and my lovely girlfriend')
+  await expect(couple).toHaveCSS('opacity', '1')
+  await expect(couple).toHaveJSProperty('complete', true)
+  expect(await couple.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0)
+  await slideshow.getByRole('button', { name: 'Next photo' }).click({ force: true })
+  await expect(caption).toHaveText('01 / lobster on the east coast')
   await slideshow.getByRole('button', { name: 'Previous photo' }).click({ force: true })
-  await expect(caption).toHaveText('02 / went salmon watching')
-  await slideshow.getByRole('button', { name: 'Photo 1: east coast road trip, me with a lobster' }).click()
-  await expect(caption).toHaveText('01 / east coast road trip, me with a lobster')
+  await expect(caption).toHaveText('04 / me and my lovely girlfriend')
+  await slideshow.getByRole('button', { name: 'Photo 1: lobster on the east coast' }).click()
+  await expect(caption).toHaveText('01 / lobster on the east coast')
   await expect(slideshow.getByRole('button', { name: /^Photo 1/ })).toHaveAttribute('aria-current', 'true')
 
   // It advances on its own, but not while the pointer is over it.
@@ -462,7 +474,7 @@ test('hero photo is a captioned slideshow with controls, autoplay, and reduced-m
   await expect(caption).toHaveText('02 / went salmon watching')
   await page.mouse.move(0, 0)
   await page.clock.runFor(6100)
-  await expect(caption).toHaveText('01 / east coast road trip, me with a lobster')
+  await expect(caption).toHaveText('03 / the grand river in fergus')
 })
 
 test('hero slideshow does not autoplay when reduced motion is preferred', async ({ page }) => {
@@ -471,7 +483,7 @@ test('hero slideshow does not autoplay when reduced motion is preferred', async 
   await page.goto('/')
   const caption = page.locator('#about').getByRole('figure', { name: 'Photos of William' }).locator('figcaption')
   await page.clock.runFor(30000)
-  await expect(caption).toHaveText('01 / east coast road trip, me with a lobster')
+  await expect(caption).toHaveText('01 / lobster on the east coast')
 })
 
 test('contact dialog lists email, LinkedIn, and GitHub', async ({ page }) => {
@@ -632,7 +644,7 @@ test('introduction shows identity, portrait, and current focus', async ({ page }
   const portrait = about.getByRole('img', { name: /William Shen smiling/ })
   await expect(portrait).toBeVisible()
   expect(await portrait.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth)).toBe(1000)
-  await expect(about.locator('figcaption')).toHaveText('01 / east coast road trip, me with a lobster')
+  await expect(about.locator('figcaption')).toHaveText('01 / lobster on the east coast')
   await expect(about).not.toContainText('HELLO, WORLD')
   await expect(about.getByText('now — 3b term @ uwaterloo')).toBeVisible()
   for (const removed of ['aka uselessleaf', 'Explore my work']) {
