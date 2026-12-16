@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import type { Detail } from '../data/types'
+import { ChartDropdown } from './ChartDropdown'
 import { ContactIcon } from './ContactIcon'
 import { Sparkline } from './Sparkline'
 import styles from './DetailContent.module.css'
@@ -45,7 +46,11 @@ export function DetailContent({ detail, titleId, descriptionId, headingLevel = 2
         </dl>
       )}
       {afterStats}
-      {detail.history && <Sparkline key={detail.history.label} series={detail.history} />}
+      {detail.history && detail.history.points.length >= 2 && (
+        <ChartDropdown key={detail.history.label} label={detail.history.label}>
+          <Sparkline series={detail.history} />
+        </ChartDropdown>
+      )}
       {detail.contacts && detail.contacts.length > 0 && (
         <ul className={styles.contacts}>
           {detail.contacts.map((contact) => {

@@ -123,6 +123,11 @@ test('source and event changes update the same panel, with no external browser r
   const thirdStat = panel.locator('dd').nth(2).locator('span')
   await expect(thirdStat.nth(0)).toHaveText('7')
   await expect(thirdStat.nth(1)).toHaveText('35 attempts')
+  const chartToggle = panel.getByRole('button', { name: 'PB progression' })
+  await expect(chartToggle).toHaveAttribute('aria-expanded', 'false')
+  await expect(panel.getByRole('figure', { name: 'PB progression' })).toHaveCount(0)
+  await chartToggle.click()
+  await expect(chartToggle).toHaveAttribute('aria-expanded', 'true')
   const officialChart = panel.getByRole('figure', { name: 'PB progression' })
   expect((await officialChart.boundingBox())!.y).toBeGreaterThan((await panel.locator('dl').first().boundingBox())!.y)
   await expect(officialChart.getByLabel('Metric', { exact: true }).locator('option')).toHaveText(['Single', 'Ao5'])
@@ -216,11 +221,13 @@ test('custom csTimer trimming is not presented as a standard ao5', async ({ page
   const { panel } = await openCubing(page, data)
   await panel.getByRole('button', { name: 'Unofficial', exact: true }).click()
   await expect(panel.locator('dt').nth(1)).toHaveText('custom Ao5')
+  await panel.getByRole('button', { name: 'PB progression' }).click()
   await expect(panel.getByLabel('Metric', { exact: true }).locator('option[value="ao5"]')).toHaveText('Custom Ao5')
 })
 
 test('chart metric dropdown, zoom, and keyboard inspection preserve real record dates', async ({ page }, testInfo) => {
   const { panel } = await openCubing(page)
+  await panel.getByRole('button', { name: 'PB progression' }).click()
   const chart = panel.getByRole('figure', { name: 'PB progression' })
   await expect(chart.getByRole('img', { name: /Single personal-best progression/ })).toBeVisible()
   await chart.getByLabel('Metric', { exact: true }).selectOption('ao5')
@@ -257,6 +264,7 @@ test('chart metric dropdown, zoom, and keyboard inspection preserve real record 
 test('all practice metrics use one dropdown and x-axis drag, wheel, pan, and reset update the timeframe', async ({ page }) => {
   const { panel } = await openCubing(page)
   await panel.getByRole('button', { name: 'Unofficial', exact: true }).click()
+  await panel.getByRole('button', { name: 'PB progression' }).click()
   const chart = panel.getByRole('figure', { name: 'PB progression' })
   const selector = chart.getByLabel('Metric', { exact: true })
   await expect(selector.locator('option')).toHaveText(['Single', 'Mo3', 'Ao5', 'Ao12', 'Ao50', 'Ao100', 'Ao1000'])
@@ -298,6 +306,7 @@ test('chart records can be inspected by tapping on a touch device', async ({ bro
     const page = await context.newPage()
     const { panel } = await openCubing(page)
     await panel.getByRole('button', { name: 'Unofficial', exact: true }).tap()
+    await panel.getByRole('button', { name: 'PB progression' }).tap()
     const chart = panel.getByRole('figure', { name: 'PB progression' })
     await chart.getByLabel('Metric', { exact: true }).selectOption('mo3')
     const inspector = chart.getByRole('button', { name: 'Inspect Mo3 progression' })
@@ -368,6 +377,9 @@ test('cubing panel passes scoped axe checks in both themes and sources', async (
       expect(results.violations).toEqual([])
     }
   }
+  await panel.getByRole('button', { name: 'PB progression' }).click()
+  const expandedResults = await new AxeBuilder({ page }).include('#hobbies [role="region"]').analyze()
+  expect(expandedResults.violations).toEqual([])
 })
 
 test('source switching remains usable with reduced motion', async ({ page }) => {

@@ -1,6 +1,7 @@
 import type { RefObject } from 'react'
 import { cubingSnapshot, getCubingView, type CubingSource } from '../data/cubing'
 import type { Detail } from '../data/types'
+import { ChartDropdown } from './ChartDropdown'
 import { CubingControls, CubingExtras } from './CubingStats'
 import { CubingProgression } from './CubingProgression'
 import cubingStyles from './CubingStats.module.css'
@@ -45,12 +46,14 @@ export function CubingPanel({
       afterStats={(
         <>
           <CubingExtras stats={view.extraStats} />
-          <CubingProgression
-            key={`${source}-${eventId}`}
-            histories={view.progression}
-            metrics={view.progressionMetrics}
-            updatedAt={view.updatedAt}
-          />
+          <ChartDropdown label="PB progression">
+            <CubingProgression
+              key={`${source}-${eventId}`}
+              histories={view.progression}
+              metrics={view.progressionMetrics}
+              updatedAt={view.updatedAt}
+            />
+          </ChartDropdown>
         </>
       )}
     />

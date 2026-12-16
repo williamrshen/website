@@ -1,4 +1,4 @@
-.sparkline { margin: 26px 0 0; min-width: 0; }
+.sparkline { margin: 16px 0 0; min-width: 0; }
 .header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .title { font: 9px var(--font-mono); letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
 .zoom { display: inline-flex; gap: 5px; }

@@ -344,13 +344,22 @@ export const objectTypes: { [K in ObjectType]: ObjectBuilder<K> } = {
 
   puzzleCube(b, { scale = 1 }) {
     const size = 0.75 * scale, cell = size / 3, gap = cell * 0.08, sticker = cell - gap * 2, z = 0.02
-    const x0 = -size / 2, y0 = -size / 2, color = () => ({ swatch: 'cube' as const, index: Math.floor(b.random() * 6) })
+    const x0 = -size / 2, y0 = -size / 2
+    // Swatch indices in palette.swatches.cube: W=0, Y=1, R=2, O=3, B=4, G=5.
+    const paletteIndex: Record<string, number> = { W: 0, Y: 1, R: 2, O: 3, B: 4, G: 5 }
+    const paint = (code: string) => ({ swatch: 'cube' as const, index: paletteIndex[code] })
+    // Visible faces written top-to-bottom, left-to-right as seen looking straight at each face.
+    const faces = {
+      U: ['YRW', 'RWW', 'OYR'],
+      F: ['GGW', 'GGB', 'WYO'],
+      R: ['GGO', 'RRO', 'BGY'],
+    }
     b.box(x0, y0, z, size, size, size, 'cubeCore')
     for (let i = 0; i < 3; i++) {
       for (let j = 0; j < 3; j++) {
-        b.box(x0 + i * cell + gap, y0 + j * cell + gap, z + size, sticker, sticker, 0.015, color())
-        b.box(x0 + i * cell + gap, y0 + size, z + j * cell + gap, sticker, 0.015, sticker, color())
-        b.box(x0 + size, y0 + i * cell + gap, z + j * cell + gap, 0.015, sticker, sticker, color())
+        b.box(x0 + i * cell + gap, y0 + j * cell + gap, z + size, sticker, sticker, 0.015, paint(faces.U[j][i]))
+        b.box(x0 + i * cell + gap, y0 + size, z + j * cell + gap, sticker, 0.015, sticker, paint(faces.F[2 - j][i]))
+        b.box(x0 + size, y0 + i * cell + gap, z + j * cell + gap, 0.015, sticker, sticker, paint(faces.R[2 - j][2 - i]))
       }
     }
   },

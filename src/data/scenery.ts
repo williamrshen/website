@@ -1,8 +1,7 @@
 import type { SceneryConfig } from '../garden/scenery.ts'
 import { contact } from './contact.ts'
-import { experience } from './experience.ts'
+import { experienceEntries } from './experienceEntries.ts'
 import { projectPlants } from './garden.ts'
-import { projectEntries } from './projectEntries.ts'
 
 /**
  * Scenery down the page: a few small scenes beside the blocks, in either margin. Blocks are the
@@ -49,11 +48,10 @@ export const scenery: SceneryConfig = {
       // A workshop with a signpost: one sign per role.
       right: {
         down: 6, out: 5.1,
-        opens: { label: 'experience', href: `#experience/${experience[0].id}` },
         islands: [{ x: 0, y: 0, radius: 2.1 }],
         objects: [
           { id: 'shed', type: 'house', shed: true, weathervane: true, width: 1.6, depth: 1.3, wallHeight: 0.95 },
-          { id: 'signpost', type: 'signpost', x: -0.4, y: 1.4, boards: experience.length },
+          { id: 'signpost', type: 'signpost', x: -0.4, y: 1.4, boards: experienceEntries.length },
           { id: 'lamp', type: 'lamppost', x: 0.5, y: -1.4 },
         ],
       },
@@ -62,7 +60,6 @@ export const scenery: SceneryConfig = {
       // A raised bed with one plant per project, as in the garden.
       left: {
         down: 6, out: 5.1,
-        opens: { label: 'projects', href: `#work/${projectEntries[0].id}` },
         islands: [{ x: 0, y: 0, radius: 2.2 }],
         objects: [
           { id: 'planter', type: 'planter', length: 2.6, width: 0.8 },

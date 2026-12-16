@@ -60,13 +60,13 @@
 }
 
 .visual[data-tone='1'] { background: #e4e6dc; }
-.visual[data-tone='2'] { background: #eae5d8; }
+.visual[data-tone='2'] { background: #e6e7da; }
 .visual img { width: 43px; height: 43px; }
 .monogram { font-family: var(--font-serif); font-size: 22px; letter-spacing: -0.5px; color: #5e7654; }
 
 :global([data-theme='evening']) .visual { background: #354739; }
 :global([data-theme='evening']) .visual[data-tone='1'] { background: #354742; }
-:global([data-theme='evening']) .visual[data-tone='2'] { background: #4b4c39; }
+:global([data-theme='evening']) .visual[data-tone='2'] { background: #3b4839; }
 :global([data-theme='evening']) .monogram { color: #c9d9a8; }
 
 .text { min-width: 0; }

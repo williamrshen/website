@@ -3,7 +3,7 @@ import cubingSnapshot from '../src/data/generated/cubing.json' with { type: 'jso
 import mcsrSnapshot from '../src/data/generated/mcsr.json' with { type: 'json' }
 import tetrioSnapshot from '../src/data/generated/tetrio.json' with { type: 'json' }
 import { contactLinks } from '../src/data/contact'
-import { experience } from '../src/data/experience'
+import { experienceEntries } from '../src/data/experienceEntries'
 
 test.beforeEach(async ({ page }) => {
   // Theme interactions start from an explicit preference, independent of the clock.
@@ -318,6 +318,11 @@ test('hobbies show live and sample stats and open hobby details in a side panel'
   await expect(panel).toContainText('Started playing tetris')
   await expect(panel.locator('dt')).toHaveCount(6)
   const firstPoint = tetrioSnapshot.history.points[0]
+  const tetrioChartToggle = panel.getByRole('button', { name: 'tetra league tr history', exact: true })
+  await expect(tetrioChartToggle).toHaveAttribute('aria-expanded', 'false')
+  await expect(panel.getByRole('img', { name: new RegExp(`tetra league tr history: ${firstPoint.value.toLocaleString('en-US')} on ${firstPoint.label}`) })).toHaveCount(0)
+  await tetrioChartToggle.click()
+  await expect(tetrioChartToggle).toHaveAttribute('aria-expanded', 'true')
   await expect(panel.getByRole('img', { name: new RegExp(`tetra league tr history: ${firstPoint.value.toLocaleString('en-US')} on ${firstPoint.label}`) })).toBeVisible()
   for (const stat of tetrioSnapshot.stats) await expect(panel).toContainText(stat.value)
   await expect(panel.getByRole('link', { name: /View TETR.IO profile/ })).toHaveAttribute('href', 'https://ch.tetr.io/u/uselessleaf')
@@ -329,6 +334,10 @@ test('hobbies show live and sample stats and open hobby details in a side panel'
   const mcsr = section.getByRole('region', { name: 'MCSR Ranked' })
   await expect(mcsr.locator('dt')).toHaveCount(mcsrSnapshot.stats.length)
   for (const stat of mcsrSnapshot.stats) await expect(mcsr).toContainText(stat.value)
+  const mcsrChartToggle = mcsr.getByRole('button', { name: 'ranked elo history', exact: true })
+  await expect(mcsrChartToggle).toHaveAttribute('aria-expanded', 'false')
+  await expect(mcsr.getByRole('img', { name: /ranked elo history/ })).toHaveCount(0)
+  await mcsrChartToggle.click()
   await expect(mcsr.getByRole('img', { name: /ranked elo history/ })).toBeVisible()
   await expect(mcsr).toContainText('Live stats from')
   await tiles.nth(2).click()
@@ -341,6 +350,10 @@ test('hobbies show live and sample stats and open hobby details in a side panel'
   const single = cubingSnapshot.sources.official.events['333'].single
   await expect(cubing).toContainText(`${(single.timeMs / 1000).toFixed(2)}s`)
   await expect(cubing.getByRole('button', { name: 'Official', exact: true })).toHaveAttribute('aria-pressed', 'true')
+  const cubingChartToggle = cubing.getByRole('button', { name: 'PB progression', exact: true })
+  await expect(cubingChartToggle).toHaveAttribute('aria-expanded', 'false')
+  await expect(cubing.getByRole('img', { name: /personal-best progression/ })).toHaveCount(0)
+  await cubingChartToggle.click()
   await expect(cubing.getByRole('img', { name: /personal-best progression/ })).toHaveCount(1)
 
   // Clicking the selected hobby again closes the panel and restores the full tiles.
@@ -368,6 +381,11 @@ test('hobby history charts show values on hover and zoom, pan, and reset', async
     const panel = section.getByRole('region', { name })
     await expect(panel).toBeVisible()
     await page.waitForFunction(() => !document.documentElement.matches(':active-view-transition'))
+    const chartToggle = panel.getByRole('button', { name: label, exact: true })
+    await expect(chartToggle).toHaveAttribute('aria-expanded', 'false')
+    await expect(panel.getByRole('figure', { name: label })).toHaveCount(0)
+    await chartToggle.click()
+    await expect(chartToggle).toHaveAttribute('aria-expanded', 'true')
     const chart = panel.getByRole('figure', { name: label })
     const inspector = chart.getByRole('button', { name: `Inspect ${label}` })
     await inspector.scrollIntoViewIfNeeded()
@@ -655,7 +673,7 @@ test('introduction shows identity, portrait, and current focus', async ({ page }
 test("#section/<id> links open the card's side panel, on load and when followed", async ({ page }) => {
   await page.goto('/#experience/young-engineers')
   const role = page.locator('#experience [role="region"]')
-  await expect(role.getByRole('heading', { level: 3 })).toHaveText(experience.find((item) => item.id === 'young-engineers')!.title)
+  await expect(role.getByRole('heading', { level: 3 })).toHaveText(experienceEntries.find((item) => item.id === 'young-engineers')!.role)
   await expect(role).toBeInViewport()
   // A link to another section's item opens it there.
   await page.evaluate(() => { location.hash = '#work/snowballistic' })

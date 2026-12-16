@@ -106,9 +106,10 @@ test('clicking the scenes opens their dialogs and panels', async ({ page }) => {
   await page.keyboard.press('Escape')
   await expect(dialog).toHaveCount(0)
 
+  await expect(page.locator('[data-scenery-opener="experience-right"]')).toHaveCount(0)
+  await expect(page.locator('[data-scenery-opener="work-left"]')).toHaveCount(0)
+
   for (const [openerId, sectionId, heading] of [
-    ['experience-right', 'experience', 'Software Development Intern'],
-    ['work-left', 'work', 'Garden Portfolio'],
     ['hobbies-left-portal', 'hobbies', 'MCSR Ranked'],
     ['hobbies-left-cube', 'hobbies', 'Speedcubing'],
     ['hobbies-right-tetromino', 'hobbies', 'TETR.IO'],

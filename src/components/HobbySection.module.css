@@ -57,11 +57,11 @@
 }
 
 .icon[data-tone='1'] { background: #e4e6dc; }
-.icon[data-tone='2'] { background: #eae5d8; }
+.icon[data-tone='2'] { background: #e6e7da; }
 .icon img { width: 34px; height: 34px; }
 :global([data-theme='evening']) .icon { background: #354739; }
 :global([data-theme='evening']) .icon[data-tone='1'] { background: #354742; }
-:global([data-theme='evening']) .icon[data-tone='2'] { background: #4b4c39; }
+:global([data-theme='evening']) .icon[data-tone='2'] { background: #3b4839; }
 
 .eyebrow { display: block; margin-bottom: 4px; font: 9px var(--font-mono); letter-spacing: 1.4px; text-transform: uppercase; color: var(--muted); }
 .title { display: block; font-size: 15px; font-weight: 600; }
