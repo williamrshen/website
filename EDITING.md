@@ -1,0 +1,95 @@
+# Manual Editing Guide
+
+A practical guide for making content, garden, and scenery updates by hand without tripping over cross-file links or CI checks.
+
+---
+
+## 1. Content Updates
+
+### Bio, "Now" line, and hero photos
+- **File:** `src/data/profile.ts` (section headline is in `src/components/About.tsx`)
+- **Adding a slideshow photo:**
+  1. Add both `.avif` and `.webp` versions of the photo to `src/assets/` (strip EXIF metadata first).
+  2. Import both in `src/data/profile.ts` and add an entry to `profile.portraits` with `width`, `height`, `alt`, `caption`, and CSS `position` (`object-position`, e.g. `'50% 20%'`).
+
+### Résumé
+- Replace `public/resume.pdf` directly. It stays served at `/resume.pdf` and downloads cleanly from the introduction link.
+
+### Work experience
+- **File:** `src/data/experience.ts`
+- Roles are listed **newest first**; the first 3 appear before clicking "Show all".
+- **Watch out for tests:** If you add a new role at the top or change the first 3 roles, update the hardcoded assertions in:
+  - `tests/portfolio.spec.ts` (checks the top 3 role summaries and panel interactions)
+  - `tests/scenery.spec.ts` (checks that clicking the right-margin workshop opens the first role's title)
+
+### Projects
+Adding or reordering a project touches **3 files** (plus garden snapshots):
+1. **`src/data/projectEntries.ts`** — Add the project object with a unique `id` and a `plant` species (`'sunflower' | 'tulips' | 'lavender' | 'snowball' | 'mushrooms'`). The first 3 show before expanding.
+2. **`src/data/projects.ts`** — Add an SVG icon in `src/assets/projects/` and map `project.id` to it in `icons` (otherwise the card image will be missing).
+3. **`src/data/garden.ts`** — Each project grows a plant in `garden.bed.spots`. There are currently **6 spots** for 6 projects; adding a 7th project requires adding a 7th `{ x, y }` spot.
+- **Watch out for tests:**
+  - Update project names in `tests/portfolio.spec.ts` and `tests/scenery.spec.ts` (which expects clicking the margin planter to open the first project).
+  - Adding/reordering projects changes the garden canvas, so you'll also need to refresh garden snapshots (see [Garden Visual Snapshots](#garden-visual-snapshots)).
+
+### Hobbies & live stats
+- **Copy & table tennis:** Edit `src/data/hobbies.ts` (table tennis uses static sample data; TETR.IO, MCSR Ranked, and speedcubing read from `src/data/generated/*.json`).
+- **Usernames / cubing session mapping:** Edit `config/hobbies.json` or `config/cubing.json`, then run `npm run stats:refresh`.
+
+### Contact links & SEO metadata
+- **File:** `src/data/contact.ts`
+- **Keep `index.html` in sync:** If you change your email, LinkedIn, or GitHub URL, update the matching `email` / `sameAs` values inside `<script type="application/ld+json">` in `index.html`. `tests/portfolio.spec.ts` enforces that they match.
+
+---
+
+## 2. Editing the Garden (`src/data/garden.ts`)
+
+You don't need to guess isometric coordinates by hand—use the built-in dev tools with `npm run dev`.
+
+### Visual editor (`/?garden=debug,edit`)
+- **Hot reload:** Saving `src/data/garden.ts` updates the live canvas without losing scroll or editor state.
+- **Debug overlay (`debug`):** Shows island radii, object anchors, world axes, link hitboxes, and lint warnings in red.
+- **Interactive editing (`edit`):**
+  - Click an object or island to select it; drag to move.
+  - Keyboard shortcuts: Arrow keys move (`Shift` for larger steps), `[` / `]` scale or resize, `r` / `Shift+r` rotate, `m` mirror, `s` reroll seed, `e` explore seeds, `d` duplicate, `Delete` remove, `Ctrl+Z` undo, `Esc` deselect.
+  - Click **Copy config** or **Copy palette** in the panel and paste into `src/data/garden.ts` (note: **Copy config** drops inline comments in that block).
+- **Seed picker (`/?garden=seeds&object=<id>`):** Previews 12 random seeds for one object (e.g. `creek` or `oak`); clicking one copies its `seed: …` value.
+
+### Colors & seasons
+- Palettes live in `gardenPalettes` / `gardenSeasons` in `src/data/garden.ts`.
+- Evening palettes are derived via `atEvening(...)`, which dims lighting and turns on `glow` for windows, lamps, and portals.
+- Preview any season live with `?season=spring|summer|autumn|winter` or the footer switcher.
+
+### Garden lint rules
+`src/garden/lint.ts` checks your layout in the dev console and during `npm test`. It catches:
+- Objects placed off their island or over bare grid
+- Overlapping object footprints (piled rocks are allowed)
+- Unused links or links pointing to missing `#section` anchors
+- `seed` properties on object types that don't use randomness
+
+### Garden visual snapshots
+Any visual change to the garden (moving an object, tweaking a color, adding a project plant) will fail `tests/garden.spec.ts`, which pixel-compares the canvas against PNG baselines in `tests/garden.spec.ts-snapshots/`.
+
+1. Run `npm run test:e2e` and inspect the diff images in `test-results/` to confirm the visual change is intentional.
+2. Refresh the baselines and commit the updated PNGs:
+   ```sh
+   npx playwright test tests/garden.spec.ts --update-snapshots
+   ```
+3. *(Optional)* `public/og-image.png` (1200 × 630 social preview) is a manual static screenshot—re-capture it if the summer daylight garden changes noticeably.
+
+---
+
+## 3. Editing Margin Scenery (`src/data/scenery.ts`)
+
+- Each page section (`about`, `experience`, `work`, `hobbies`, `footer`) can define a `left` and/or `right` scene positioned by `down` (tiles below section top) and `out` (tiles away from the content column).
+- Any garden object type works here. Add `opens: { label, detail }` or `opens: { label, href }` to make a scene or object clickable.
+- **Built-in safety checks:** `npm test` runs `src/garden/scenery.test.ts` across viewport widths to ensure scenes never intrude into the text column, get clipped at the top, or have overlapping click hitboxes.
+
+---
+
+## 4. Before Pushing
+
+CI (`.github/workflows/ci.yml`) runs every check on pushes to `main`. Run the full local verification pass first:
+
+```sh
+npm test && npm run lint && npm run build && npm run test:e2e
+```

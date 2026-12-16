@@ -60,13 +60,15 @@ tests/                    Playwright e2e suites and garden visual regression sna
 
 ## Customization & Dev Tools
 
+For step-by-step instructions and test/CI gotchas when editing the site by hand, see **[EDITING.md](EDITING.md)**.
+
 ### Content & Styling
 
 - **Profile & portraits:** `src/data/profile.ts` (headline in `src/components/About.tsx`, images in `src/assets/`)
 - **Experience, projects, hobbies, contact:** `src/data/experience.ts`, `src/data/projectEntries.ts`, `src/data/projects.ts`, `src/data/hobbies.ts`, `src/data/contact.ts`
 - **Garden & scenery:** `src/data/garden.ts` and `src/data/scenery.ts`
 - **Theme tokens:** CSS custom properties in `src/index.css`
-- **Résumé & SEO:** Replace `public/resume.pdf`; keep `index.html` JSON-LD metadata in sync with `contact.ts` and the latest role in `experience.ts` (verified by `tests/portfolio.spec.ts`)
+- **Résumé & SEO:** Replace `public/resume.pdf`; keep `index.html` JSON-LD metadata in sync with `src/data/contact.ts` (verified by `tests/portfolio.spec.ts`)
 
 ### Garden Dev Tools
 
