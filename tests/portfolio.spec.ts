@@ -326,7 +326,8 @@ test('hobbies show live and sample stats and open hobby details in a side panel'
   await expect(panel.getByRole('img', { name: new RegExp(`tetra league tr history: ${firstPoint.value.toLocaleString('en-US')} on ${firstPoint.label}`) })).toBeVisible()
   for (const stat of tetrioSnapshot.stats) await expect(panel).toContainText(stat.value)
   await expect(panel.getByRole('link', { name: /View TETR.IO profile/ })).toHaveAttribute('href', 'https://ch.tetr.io/u/uselessleaf')
-  await expect(panel).toContainText('Live stats from')
+  await expect(panel).toContainText('Last updated ')
+  await expect(panel).not.toContainText('refreshed weekly')
   await expect(panel).not.toContainText('not live')
 
   // MCSR Ranked is live too, while table tennis keeps its sample numbers.
@@ -339,9 +340,12 @@ test('hobbies show live and sample stats and open hobby details in a side panel'
   await expect(mcsr.getByRole('img', { name: /ranked elo history/ })).toHaveCount(0)
   await mcsrChartToggle.click()
   await expect(mcsr.getByRole('img', { name: /ranked elo history/ })).toBeVisible()
-  await expect(mcsr).toContainText('Live stats from')
+  await expect(mcsr).toContainText('Last updated ')
+  await expect(mcsr).not.toContainText('refreshed weekly')
   await tiles.nth(2).click()
-  await expect(section.getByRole('region', { name: 'Table Tennis' })).toContainText('Last updated Oct 2, 2026 · not live')
+  const tableTennis = section.getByRole('region', { name: 'Table Tennis' })
+  await expect(tableTennis).toContainText('Last updated Oct 2, 2026')
+  await expect(tableTennis).not.toContainText('not live')
 
   // Switching hobbies swaps the panel in place.
   const cubingTile = tiles.nth(3)

@@ -7,7 +7,7 @@ import type { Hobby } from './types'
 
 /** Hobbies backed by a weekly API refresh say when they were last fetched instead of "sample". */
 const liveNote = (fetchedAt: string) =>
-  `Live stats from ${new Date(fetchedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })} · refreshed weekly`
+  `Last updated ${new Date(fetchedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}`
 
 export const hobbySnapshotDate = 'Oct 2, 2026'
 

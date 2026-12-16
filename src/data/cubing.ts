@@ -167,10 +167,7 @@ export function getCubingView(source: CubingSource, eventId: string, snapshot: C
         detail: record?.sessionName,
       })) : []
   const updated = formatCubingDate(data.fetchedAt)
-  const note = [
-    source === 'official' ? 'Official WCA results' : 'Unofficial practice results',
-    updated ? `last updated ${updated}` : 'waiting for first import',
-  ].join(' · ')
+  const note = updated ? `Last updated ${updated}` : 'waiting for first import'
 
   return {
     stats, extraStats, emptyMessage, note,
