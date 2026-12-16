@@ -14,14 +14,13 @@ A practical guide for making content, garden, and scenery updates by hand withou
   2. Import both in `src/data/profile.ts` and add an entry to `profile.portraits` with `width`, `height`, `alt`, `caption`, and CSS `position` (`object-position`, e.g. `'50% 20%'`).
 
 ### Résumé
-- Replace `public/resume.pdf` directly. It stays served at `/resume.pdf` and downloads cleanly from the introduction link.
+- Replace `public/resume.pdf` directly. It stays served at `/resume.pdf` and opens in a new tab from the introduction link.
 
 ### Work experience
-- **File:** `src/data/experience.ts`
-- Roles are listed **newest first**; the first 3 appear before clicking "Show all".
-- **Watch out for tests:** If you add a new role at the top or change the first 3 roles, update the hardcoded assertions in:
-  - `tests/portfolio.spec.ts` (checks the top 3 role summaries and panel interactions)
-  - `tests/scenery.spec.ts` (checks that clicking the right-margin workshop opens the first role's title)
+Adding a role touches **2 files**:
+1. **`src/data/experienceEntries.ts`** — Add the role object (listed **newest first**; the first 3 appear before clicking "Show all").
+2. **`src/data/experience.ts`** — Add an SVG icon in `src/assets/experience/` and map `role.id` to it in `icons` (otherwise the card image will be missing).
+- **Watch out for tests:** If you add a new role at the top or change the first 3 roles, update the hardcoded assertions in `tests/portfolio.spec.ts`.
 
 ### Projects
 Adding or reordering a project touches **3 files** (plus garden snapshots):
@@ -29,7 +28,7 @@ Adding or reordering a project touches **3 files** (plus garden snapshots):
 2. **`src/data/projects.ts`** — Add an SVG icon in `src/assets/projects/` and map `project.id` to it in `icons` (otherwise the card image will be missing).
 3. **`src/data/garden.ts`** — Each project grows a plant in `garden.bed.spots`. There are currently **6 spots** for 6 projects; adding a 7th project requires adding a 7th `{ x, y }` spot.
 - **Watch out for tests:**
-  - Update project names in `tests/portfolio.spec.ts` and `tests/scenery.spec.ts` (which expects clicking the margin planter to open the first project).
+  - Update project names/IDs in `tests/portfolio.spec.ts` and `tests/garden-links.spec.ts`.
   - Adding/reordering projects changes the garden canvas, so you'll also need to refresh garden snapshots (see [Garden Visual Snapshots](#garden-visual-snapshots)).
 
 ### Hobbies & live stats

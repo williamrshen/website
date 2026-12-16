@@ -11,7 +11,7 @@ Built with React, TypeScript, Vite, CSS Modules, and the Canvas 2D API. All asse
 - **Interactive voxel garden** — Full-screen Canvas 2D scene with cached rendering layers, cursor glow, clickable landmarks/project plants, and a scroll transition that morphs the garden into the navbar.
 - **Themes & seasons** — Daylight and evening palettes across all four seasons (auto-detected by date, or previewed with `?season=spring|summer|autumn|winter`), complete with seasonal particles and reduced-motion support.
 - **Margin scenery** — Decorative and interactive side scenes appear along page margins on wide screens (`>= 1392px`) and aren't loaded on narrow viewports.
-- **Routing & real 404s** — Single-page navigation via `#about`, `#experience`, `#work`, and `#hobbies`, plus `#experience/<id>` and `#work/<id>` deep links that open side panels. Unknown routes serve `404.html` with a true `404` status.
+- **Routing & real 404s** — Single-page navigation via `#about`, `#experience`, `#work`, and `#hobbies`, plus `#experience/<id>`, `#work/<id>`, and `#hobbies/<id>` deep links that open side panels. Unknown routes serve `404.html` with a true `404` status.
 - **Build-time hobby stats** — Speedcubing (WCA official + csTimer practice with interactive PB progression charts), TETR.IO, and MCSR Ranked snapshots refreshed weekly via GitHub Actions.
 
 ---
@@ -43,7 +43,7 @@ npm run dev
 
 ```text
 src/
-├── assets/               Portrait photos, project SVGs, and hobby icons
+├── assets/               Portrait photos and experience, project, and hobby SVGs
 ├── components/           UI sections, dialogs, cubing charts, and 404 page
 ├── data/                 Site copy, garden/scenery configs, and generated/*.json
 ├── garden/               Pure geometry builders, seasonal particles, Canvas 2D renderer, dev tools
@@ -64,7 +64,7 @@ For step-by-step instructions and test/CI gotchas when editing the site by hand,
 ### Content & Styling
 
 - **Profile & portraits:** `src/data/profile.ts` (headline in `src/components/About.tsx`, images in `src/assets/`)
-- **Experience, projects, hobbies, contact:** `src/data/experience.ts`, `src/data/projectEntries.ts`, `src/data/projects.ts`, `src/data/hobbies.ts`, `src/data/contact.ts`
+- **Experience, projects, hobbies, contact:** `src/data/experienceEntries.ts`, `src/data/experience.ts`, `src/data/projectEntries.ts`, `src/data/projects.ts`, `src/data/hobbies.ts`, `src/data/contact.ts`
 - **Garden & scenery:** `src/data/garden.ts` and `src/data/scenery.ts`
 - **Theme tokens:** CSS custom properties in `src/index.css`
 - **Résumé & SEO:** Replace `public/resume.pdf`; keep `index.html` JSON-LD metadata in sync with `src/data/contact.ts` (verified by `tests/portfolio.spec.ts`)
