@@ -7,7 +7,8 @@ A practical guide for making content, garden, and scenery updates by hand withou
 ## 1. Content Updates
 
 ### Bio, "Now" line, and hero photos
-- **File:** `src/data/profile.ts` (section headline is in `src/components/About.tsx`)
+- **File:** `src/data/profile.ts`
+- **Static copy outside `src/data/`:** Intro kicker/greeting live in `src/components/About.tsx`, section headings in `src/App.tsx`, and the footer motto/verse in `src/components/Footer.tsx`.
 - **Adding a slideshow photo:**
   1. Add both `.avif` and `.webp` versions of the photo to `src/assets/` (strip EXIF metadata first).
   2. Import both in `src/data/profile.ts` and add an entry to `profile.portraits` with `width`, `height`, `alt`, `caption`, and CSS `position` (`object-position`, e.g. `'50% 20%'`).
@@ -33,11 +34,13 @@ Adding or reordering a project touches **3 files** (plus garden snapshots):
 
 ### Hobbies & live stats
 - **Copy & table tennis:** Edit `src/data/hobbies.ts` (table tennis uses static sample data; TETR.IO, MCSR Ranked, and speedcubing read from `src/data/generated/*.json`).
-- **Usernames / cubing session mapping:** Edit `config/hobbies.json` or `config/cubing.json`, then run `npm run stats:refresh`.
+- **Usernames & cubing sessions:** Edit `config/hobbies.json` or `config/cubing.json`, then run `npm run stats:refresh`. To track a new csTimer event, add its exact session name to `events.<id>.sessionNames` in `config/cubing.json` and hit **Export to server** in csTimer before refreshing.
 
 ### Contact links & SEO metadata
 - **File:** `src/data/contact.ts`
-- **Keep `index.html` in sync:** If you change your email, LinkedIn, or GitHub URL, update the matching `email` / `sameAs` values inside `<script type="application/ld+json">` in `index.html`. `tests/portfolio.spec.ts` enforces that they match.
+- **Keep `index.html` in sync:**
+  - Updating email, LinkedIn, or GitHub requires updating `email` / `sameAs` in `index.html`'s JSON-LD (`tests/portfolio.spec.ts` checks this).
+  - Updating your school year or graduation status in `profile.bio` also requires updating `index.html` (`meta description`, `og:description`, `twitter:description`, and JSON-LD `Person.description` / `affiliation` — `tests/portfolio.spec.ts` asserts `affiliation.name`).
 
 ---
 
@@ -54,10 +57,11 @@ You don't need to guess isometric coordinates by hand—use the built-in dev too
   - Click **Copy config** or **Copy palette** in the panel and paste into `src/data/garden.ts` (note: **Copy config** drops inline comments in that block).
 - **Seed picker (`/?garden=seeds&object=<id>`):** Previews 12 random seeds for one object (e.g. `creek` or `oak`); clicking one copies its `seed: …` value.
 
-### Colors & seasons
+### Colors, seasons & custom object types
 - Palettes live in `gardenPalettes` / `gardenSeasons` in `src/data/garden.ts`.
 - Evening palettes are derived via `atEvening(...)`, which dims lighting and turns on `glow` for windows, lamps, and portals.
 - Preview any season live with `?season=spring|summer|autumn|winter` or the footer switcher.
+- **New object types:** Adding a brand-new 3D voxel type (beyond existing ones like `oak`, `house`, `pond`) requires defining its params in `src/garden/types.ts` and adding a builder to `objectTypes` in `src/garden/objects.ts`.
 
 ### Garden lint rules
 `src/garden/lint.ts` checks your layout in the dev console and during `npm test`. It catches:
