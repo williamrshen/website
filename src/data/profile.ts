@@ -38,5 +38,30 @@ export const profile = {
     href: '/resume.pdf',
   },
   bio: 'third-year math student at uwaterloo who likes software dev, games, good food, and jesus',
-  now: '3b term @ uwaterloo',
+  now: [
+    {
+      heading: '3b term @ uwaterloo',
+      items: [
+        { code: 'CS 487', text: 'Introduction to Symbolic Computation' },
+        { code: 'STAT 340', text: 'Stochastic Simulation Methods' },
+        { code: 'CO 487', text: 'Applied Cryptography' },
+        { code: 'MTHEL 298', text: 'Mathematics Elective Topics 2' },
+        { code: 'CLAS 104', text: 'Classical Mythology' },
+      ],
+    },
+    {
+      heading: 'personal',
+      items: [
+        { text: 'reading philippians and exodus' },
+        { text: 'pushing for diamond rank in mcsr ranked' },
+        { text: 'chasing a sub-9 global 3×3 average in speedcubing' },
+      ],
+    },
+    {
+      heading: 'projects',
+      items: [
+        { text: 'getting into content creation' },
+      ],
+    },
+  ],
 }

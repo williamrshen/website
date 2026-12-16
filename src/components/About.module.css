@@ -13,9 +13,17 @@
 .kicker { font: 11px var(--font-mono); letter-spacing: 1px; color: var(--muted); margin: 0 0 18px; }
 .intro h1 { font-size: clamp(44px, 4.8vw, 69px); font-weight: 400; line-height: 1.1; letter-spacing: -3.5px; margin: 0 0 32px; }
 .intro h1 em { font-family: var(--font-serif); font-weight: 400; color: var(--accent); }
-.bio { font-size: 18px; line-height: 1.7; color: var(--ink); max-width: 400px; margin: 0; }
-.bio + .bio { margin-top: 16px; }
-.links { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 32px; margin-top: 32px; }
+.bio { font-size: 18px; line-height: 1.7; color: var(--ink); max-width: 440px; margin: 0; }
+.now { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--line); max-width: 440px; }
+.nowHeading { font: 11px var(--font-mono); letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
+.nowList { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.nowGroup { display: grid; gap: 5px; }
+.nowTitle { font-size: 15px; font-weight: 500; color: var(--ink); line-height: 1.4; }
+.nowItems { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.nowItems li { display: flex; align-items: baseline; gap: 8px; font-size: 13.5px; line-height: 1.55; color: var(--muted); }
+.nowItems li::before { content: '–'; color: var(--accent); flex: none; }
+.courseCode { font: 11px var(--font-mono); letter-spacing: 0.3px; color: var(--ink); flex: none; }
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 32px; margin-top: 28px; }
 .link { display: inline-flex; align-items: center; gap: 8px; padding: 0 0 6px; border: 0; border-bottom: 1px solid #9ba98b; background: none; font: inherit; font-size: 13px; font-weight: 600; color: var(--ink); cursor: pointer; white-space: nowrap; }
 .link [aria-hidden] { transition: transform 0.2s; }
 .link:hover [aria-hidden] { transform: translate(2px, -2px); }
@@ -29,5 +37,6 @@
   .hero { grid-template-columns: 1fr; gap: 34px; padding: 38px 0 60px; min-height: 0; }
   .intro h1 { font-size: 49px; letter-spacing: -2.8px; margin-bottom: 24px; }
   .bio { font-size: 17px; max-width: none; }
+  .now { max-width: none; }
   .links { margin-top: 26px; }
 }

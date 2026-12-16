@@ -83,7 +83,7 @@ export function HobbySection() {
   return (
     <section className={styles.section} ref={sectionRef} id="hobbies" aria-labelledby="hobbies-heading">
       <div className={styles.heading}>
-        <h2 id="hobbies-heading">in my spare time</h2>
+        <h2 id="hobbies-heading">when i've time</h2>
         <span>HOBBIES /</span>
       </div>
       <div className={isSplit ? `${split.split} ${styles.split}` : undefined} {...panel.containerProps}>

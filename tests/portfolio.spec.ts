@@ -241,7 +241,7 @@ test('projects show three at a time, expand to all five, and show project detail
   const meta = section.getByText('PROJECTS /', { exact: true })
   await expect(meta).toBeVisible()
   // Projects mirror the experience section: title on the right, meta on the left.
-  const heading = (await section.getByRole('heading', { name: "a few things i've grown" }).boundingBox())!
+  const heading = (await section.getByRole('heading', { name: "what i've grown" }).boundingBox())!
   expect((await meta.boundingBox())!.x).toBeLessThan(heading.x)
   const cards = section.getByRole('listitem').getByRole('button')
   await expect(cards).toHaveCount(3)
@@ -295,7 +295,7 @@ test('hobbies show live and sample stats and open hobby details in a side panel'
   await scrollTo(page, await collapseDistance(page))
   await page.getByRole('navigation').getByRole('link', { name: 'for fun', exact: true }).click()
   const section = page.locator('#hobbies')
-  await expect(section.getByRole('heading', { name: 'in my spare time' })).toBeVisible()
+  await expect(section.getByRole('heading', { name: "when i've time" })).toBeVisible()
   await expect(section.getByText('HOBBIES /', { exact: true })).toBeVisible()
   const tiles = section.getByRole('listitem').getByRole('button')
   await expect(tiles).toHaveCount(4)
@@ -664,7 +664,11 @@ test('introduction shows identity, portrait, and current focus', async ({ page }
   expect(await portrait.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth)).toBe(1000)
   await expect(about.locator('figcaption')).toHaveText('01 / lobster on the east coast')
   await expect(about).not.toContainText('HELLO, WORLD')
-  await expect(about.getByText('now — 3b term @ uwaterloo')).toBeVisible()
+  await expect(about.getByRole('heading', { name: 'now', exact: true })).toBeVisible()
+  await expect(about.getByText('3b term @ uwaterloo')).toBeVisible()
+  await expect(about.getByText('Introduction to Symbolic Computation')).toBeVisible()
+  await expect(about.getByText('pushing for diamond rank in mcsr ranked')).toBeVisible()
+  await expect(about.getByText('getting into content creation')).toBeVisible()
   for (const removed of ['aka uselessleaf', 'Explore my work']) {
     await expect(about.getByText(removed)).toHaveCount(0)
   }

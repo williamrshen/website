@@ -93,7 +93,7 @@ function App() {
           />
           <CardSection
             id="work"
-            title="a few things i've grown"
+            title="what i've grown"
             meta="PROJECTS /"
             items={projects}
             itemNoun="projects"
