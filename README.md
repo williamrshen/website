@@ -36,7 +36,6 @@ npm run dev
 | `npm test` | Run unit tests (stats scripts, garden geometry, scenery, dev tools) |
 | `npm run test:e2e` | Run Playwright browser, accessibility, and visual regression tests |
 | `npm run stats:refresh` | Refresh cubing, TETR.IO, and MCSR Ranked snapshots |
-| `npm run stats:refresh:hobbies` | Refresh TETR.IO and MCSR Ranked snapshots only |
 
 ---
 
