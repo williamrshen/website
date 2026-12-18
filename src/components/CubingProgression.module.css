@@ -1,11 +1,9 @@
 .progression { margin: 16px 0 0; min-width: 0; }
-.header, .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-.header h4 { margin: 0; font: 9px var(--font-mono); letter-spacing: 1px; text-transform: uppercase; }
+.header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .metric { display: flex; align-items: center; gap: 8px; }
 .metric label { font: 9px var(--font-mono); letter-spacing: 1px; text-transform: uppercase; }
 .metric select { min-height: 36px; max-width: 165px; padding: 7px 24px 7px 9px; border: 1px solid var(--line); border-radius: 7px; background: var(--paper); color: var(--ink); font-size: 11px; }
-.toolbar { margin-top: 12px; }
-.summary { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; max-width: 100%; }
+.summary { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; margin-top: 10px; max-width: 100%; }
 .zoom { display: inline-flex; gap: 5px; }
 .zoom button { min-width: 34px; min-height: 34px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; background: transparent; font-size: 11px; cursor: pointer; }
 .zoom button:hover:not(:disabled) { border-color: var(--accent); background: #a7bd8115; }

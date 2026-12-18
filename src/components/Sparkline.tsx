@@ -184,7 +184,7 @@ export function Sparkline({ series }: Props) {
   return (
     <figure className={styles.sparkline} aria-label={series.label}>
       <div className={styles.header}>
-        <span className={styles.title}>{series.label}</span>
+        <p className={styles.peak}>{model.zoomed ? 'peak in view:' : 'peak:'} <b>{format(peak.value)}</b></p>
         <div className={styles.zoom} role="group" aria-label="Chart zoom">
           <button type="button" aria-label="Zoom out" title="Zoom out" disabled={!model.zoomed} onClick={() => zoom(2)}>−</button>
           <button type="button" aria-label="Zoom in" title="Zoom in"
@@ -192,7 +192,6 @@ export function Sparkline({ series }: Props) {
           <button type="button" disabled={!model.zoomed} onClick={resetZoom}>Reset zoom</button>
         </div>
       </div>
-      <p className={styles.peak}>{model.zoomed ? 'peak in view:' : 'peak:'} <b>{format(peak.value)}</b></p>
       <div className={styles.plot} ref={plotRef} data-view-start={model.window.start} data-view-end={model.window.end}>
         <svg className={styles.chart} viewBox={`0 0 ${width} ${HISTORY_HEIGHT}`} role="img" aria-label={description}>
           <defs>

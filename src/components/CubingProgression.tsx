@@ -195,9 +195,8 @@ export function CubingProgression({ histories, metrics, updatedAt }: Props) {
     : `No dated ${label} personal-best history available.`
 
   return (
-    <figure className={styles.progression} aria-labelledby={`${id}-title`}>
+    <figure className={styles.progression} aria-label="PB progression">
       <div className={styles.header}>
-        <h4 id={`${id}-title`}>PB progression</h4>
         <div className={styles.metric}>
           <label htmlFor={`${id}-metric`}>Metric</label>
           <select id={`${id}-metric`} value={selected} onChange={event => {
@@ -210,16 +209,14 @@ export function CubingProgression({ histories, metrics, updatedAt }: Props) {
             </option>)}
           </select>
         </div>
-      </div>
-      {model && <div className={styles.toolbar}>
-        <div className={styles.summary}>
-          <span className={styles.best}>{model?.zoomed ? 'PB in view:' : 'PB:'} <b>{formatCubingTime(visiblePB)}</b></span>
-        </div>
         {model && <div className={styles.zoom} role="group" aria-label="Chart zoom">
           <button type="button" aria-label="Zoom out on time axis" title="Zoom out" disabled={!model.zoomed} onClick={() => zoom(2)}>−</button>
           <button type="button" aria-label="Zoom in on time axis" title="Zoom in" disabled={model.window.end - model.window.start <= model.minimumSpan} onClick={() => zoom(0.5)}>+</button>
           <button type="button" disabled={!model.zoomed} onClick={resetZoom}>Reset zoom</button>
         </div>}
+      </div>
+      {model && <div className={styles.summary}>
+        <span className={styles.best}>{model.zoomed ? 'PB in view:' : 'PB:'} <b>{formatCubingTime(visiblePB)}</b></span>
       </div>}
       {model ? (
         <div className={styles.plot} ref={plotRef} data-view-start={model.window.start} data-view-end={model.window.end}>
