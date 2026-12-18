@@ -1,9 +1,38 @@
-import type { ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import type { Detail } from '../data/types'
 import { ChartDropdown } from './ChartDropdown'
 import { ContactIcon } from './ContactIcon'
 import { Sparkline } from './Sparkline'
 import styles from './DetailContent.module.css'
+
+function CopyEmailButton({ email }: { email: string }) {
+  const [copied, setCopied] = useState(false)
+
+  useEffect(() => {
+    if (!copied) return
+    const timer = window.setTimeout(() => setCopied(false), 2000)
+    return () => window.clearTimeout(timer)
+  }, [copied])
+
+  const copy = () => {
+    void navigator.clipboard?.writeText(email).then(() => setCopied(true)).catch(() => {})
+  }
+
+  return (
+    <button
+      type="button"
+      className={styles.copyButton}
+      aria-label={copied ? 'Email copied' : `Copy ${email}`}
+      data-copied={copied || undefined}
+      onClick={copy}
+    >
+      {copied ? 'Copied' : 'Copy'}
+      <span className={styles.visuallyHidden} role="status" aria-live="polite">
+        {copied ? 'Email copied to clipboard' : ''}
+      </span>
+    </button>
+  )
+}
 
 type Props = {
   detail: Detail
@@ -56,7 +85,7 @@ export function DetailContent({ detail, titleId, descriptionId, headingLevel = 2
           {detail.contacts.map((contact) => {
             const isWeb = /^https?:/.test(contact.href)
             return (
-              <li key={contact.kind}>
+              <li key={contact.kind} className={styles.contactRow}>
                 <a href={contact.href} {...(isWeb ? { target: '_blank', rel: 'noreferrer' } : {})}>
                   <span className={styles.contactIcon}><ContactIcon kind={contact.kind} /></span>
                   <span className={styles.contactText}>
@@ -66,6 +95,7 @@ export function DetailContent({ detail, titleId, descriptionId, headingLevel = 2
                   <span className={styles.contactArrow} aria-hidden="true">↗</span>
                   {isWeb && <span className={styles.visuallyHidden}> (opens in a new tab)</span>}
                 </a>
+                {contact.kind === 'email' && <CopyEmailButton email={contact.value} />}
               </li>
             )
           })}

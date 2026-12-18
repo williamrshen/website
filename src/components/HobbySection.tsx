@@ -5,7 +5,7 @@ import tableTennisIcon from '../assets/hobbies/table-tennis.svg'
 import tetrisIcon from '../assets/hobbies/tetris.svg'
 import { hobbies, hobbySnapshotDate, type HobbyId } from '../data/hobbies'
 import type { Detail, Hobby } from '../data/types'
-import { clearSectionHash, useDetailPanel, useHashPanel } from '../hooks/useDetailPanel'
+import { clearSectionHash, setSectionHash, useDetailPanel, useHashPanel } from '../hooks/useDetailPanel'
 import type { CubingSource } from '../data/cubing'
 import { DetailPanel } from './DetailPanel'
 import split from './DetailPanel.module.css'
@@ -54,6 +54,7 @@ export function HobbySection() {
   // squashes) their snapshots during the morph. See index.css.
   const panel = useDetailPanel(items, 'hobby', {
     transitionClass: 'hobby-tile',
+    onSelect: (selectedId) => setSectionHash('hobbies', selectedId),
     onClose: () => clearSectionHash('hobbies'),
   })
   useHashPanel('hobbies', items, panel.open)

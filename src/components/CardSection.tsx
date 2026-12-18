@@ -1,6 +1,6 @@
 import { useId, useState, type CSSProperties } from 'react'
 import type { CardItem, OpenDetail } from '../data/types'
-import { clearSectionHash, useDetailPanel, useHashPanel } from '../hooks/useDetailPanel'
+import { clearSectionHash, setSectionHash, useDetailPanel, useHashPanel } from '../hooks/useDetailPanel'
 import { DetailPanel } from './DetailPanel'
 import split from './DetailPanel.module.css'
 import styles from './CardSection.module.css'
@@ -32,6 +32,7 @@ export function CardSection({
   const visible = items.slice(0, initialCount)
   const extra = items.slice(initialCount)
   const panel = useDetailPanel(layout === 'panel' ? items : [], `${id}-card`, {
+    onSelect: (selectedId) => setSectionHash(id, selectedId),
     // Keep the extra cards open if the selection lives there, so focus can return to it.
     onClose: (closedId) => {
       if (extra.some((item) => item.id === closedId)) setExpanded(true)

@@ -55,8 +55,11 @@
 .content .note { margin: 22px 0 0; font: 9px var(--font-mono); letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
 
 .contacts { display: grid; gap: 10px; margin: 24px 0 0; padding: 0; list-style: none; }
+.contactRow { display: flex; gap: 8px; align-items: stretch; }
 
 .contacts a {
+  flex: 1;
+  min-width: 0;
   display: flex;
   align-items: center;
   gap: 14px;
@@ -67,6 +70,24 @@
 }
 
 .contacts a:hover { border-color: #b9c79f; background: #a7bd8115; }
+
+.copyButton {
+  flex: none;
+  min-width: 70px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink);
+  font: 10px var(--font-mono);
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, color 0.2s;
+}
+
+.copyButton:hover { border-color: #b9c79f; background: #a7bd8115; }
+.copyButton[data-copied='true'] { border-color: var(--accent); color: var(--accent); background: #a7bd811c; }
 .contactIcon { width: 36px; height: 36px; flex: none; display: grid; place-items: center; border-radius: 50%; background: #e5e9d9; color: #4f6b46; }
 .contactIcon svg { width: 17px; height: 17px; }
 :global([data-theme='evening']) .contactIcon { background: #354739; color: #c9d9a8; }

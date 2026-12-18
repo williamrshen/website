@@ -518,7 +518,8 @@ test('hero slideshow does not autoplay when reduced motion is preferred', async 
   await expect(caption).toHaveText('01 / lobster on the east coast')
 })
 
-test('contact dialog lists email, LinkedIn, and GitHub', async ({ page }) => {
+test('contact dialog lists email, LinkedIn, and GitHub', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
   await page.goto('/')
   await scrollTo(page, await collapseDistance(page))
   for (const trigger of [
@@ -530,6 +531,10 @@ test('contact dialog lists email, LinkedIn, and GitHub', async ({ page }) => {
     await expect(dialog).toContainText('Feel free to message me about anything.')
     await expect(dialog.getByRole('link', { name: /Email w22shen@uwaterloo.ca/ })).toHaveAttribute('href', 'mailto:w22shen@uwaterloo.ca')
     await expect(dialog.getByRole('link', { name: /Email/ })).not.toHaveAttribute('target')
+    const copy = dialog.getByRole('button', { name: /Copy w22shen@uwaterloo.ca/ })
+    await copy.click()
+    await expect(dialog.getByRole('button', { name: 'Email copied' })).toHaveText(/Copied/)
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('w22shen@uwaterloo.ca')
     const linkedIn = dialog.getByRole('link', { name: /LinkedIn/ })
     await expect(linkedIn).toHaveAttribute('href', 'https://www.linkedin.com/in/williamrshen/')
     await expect(linkedIn).toHaveAttribute('target', '_blank')
@@ -637,11 +642,13 @@ test('unknown and retired URLs return the 404 page', async ({ page }) => {
     await expect(page).toHaveTitle('Page not found · William Shen')
     await expect(page.getByRole('heading', { level: 1 })).toHaveText("Nothing's grown here yet.")
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'daylight')
+    await expect(page.getByRole('link', { name: 'William Shen home' })).toHaveText('william shen.')
   }
   await page.addInitScript(() => localStorage.setItem('theme', 'evening'))
   await page.reload()
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'evening')
   await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#192a29')
+  await expect(page.getByRole('link', { name: 'William Shen home' })).toHaveText('uselessleaf.')
   await page.getByRole('link', { name: /Back to the garden/ }).click()
   await expect(page).toHaveURL('/')
   await expect(page.locator('#world')).toBeVisible()
@@ -705,9 +712,13 @@ test("#section/<id> links open the card's side panel, on load and when followed"
   await expect(project.getByRole('heading', { level: 3 })).toHaveText('Snowballistic')
   await expect(project).toBeInViewport()
   await expect(page.locator('#work').getByRole('button', { name: /Snowballistic/ })).toBeFocused()
-  // Closing the panel forgets the item.
+  // Closing the panel forgets the item; opening a card updates the hash for sharing.
   await project.getByRole('button', { name: 'Close details' }).click()
   await expect(project).toHaveCount(0)
+  await expect(page).toHaveURL(/\/$/)
+  await page.locator('#work').getByRole('button', { name: /Garden Portfolio/ }).click()
+  await expect(page).toHaveURL(/#work\/garden-portfolio$/)
+  await page.locator('#work').getByRole('button', { name: 'Close details' }).click()
   await expect(page).toHaveURL(/\/$/)
 })
 

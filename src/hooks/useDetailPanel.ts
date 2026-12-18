@@ -46,6 +46,8 @@ function morph(elements: Map<string, HTMLElement>, prefix: string, options: Morp
 }
 
 type Options = MorphOptions & {
+  /** Runs when an item is selected or switched to via user interaction. */
+  onSelect?: (id: string) => void
   /** Runs in the same render as closing; e.g. to reveal the card that focus returns to. */
   onClose?: (id: string) => void
 }
@@ -97,8 +99,13 @@ export function useDetailPanel<T extends { id: string }>(items: T[], prefix: str
   /** Open an item, switch to it, or close the panel if it is already selected. */
   const select = (id: string) => {
     if (split && id === selectedId) close()
-    else if (split) setSelectedId(id)
-    else morph(cardRefs.current, prefix, options, () => flushSync(() => setSelectedId(id)))
+    else if (split) {
+      setSelectedId(id)
+      options.onSelect?.(id)
+    } else {
+      morph(cardRefs.current, prefix, options, () => flushSync(() => setSelectedId(id)))
+      options.onSelect?.(id)
+    }
   }
 
   /**
@@ -138,6 +145,14 @@ export function useDetailPanel<T extends { id: string }>(items: T[], prefix: str
   }
 
   return { selected, split, select, open, close, cardProps, containerProps, itemsRef, panelRef, panelId, panelTitleId }
+}
+
+/** Update the URL hash to `#<section>/<item>` via replaceState so open panels are directly shareable. */
+export function setSectionHash(sectionId: string, itemId: string) {
+  const hash = `#${sectionId}/${encodeURIComponent(itemId)}`
+  if (location.hash !== hash) {
+    history.replaceState(history.state, '', `${location.pathname}${location.search}${hash}`)
+  }
 }
 
 /** Forget a `#<section>/<item>` deep link so reloading doesn't reopen a closed panel. */
