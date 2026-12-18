@@ -584,6 +584,7 @@ test('crawlers and installers find robots.txt, the sitemap, icons, and the manif
   expect([favicon.readUInt32BE(16), favicon.readUInt32BE(20)]).toEqual([48, 48])
   const manifest = await (await request.get('/site.webmanifest')).json()
   expect(manifest.start_url).toBe('/')
+  expect(manifest.description).toBe(await page.locator('head meta[name="description"]').getAttribute('content'))
   const icons = [...hrefs, ...manifest.icons.map((icon: { src: string }) => icon.src)]
   for (const href of new Set(icons)) {
     const response = await request.get(href)
