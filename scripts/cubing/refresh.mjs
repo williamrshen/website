@@ -25,12 +25,11 @@ try {
   await writeFile(summaryTempPath, JSON.stringify(summarizeSnapshot(snapshot, config), null, 2) + '\n')
   await rename(summaryTempPath, summaryPath)
   console.log('Updated src/data/generated/cubing.json and cubing-summary.json')
-  for (const warning of warnings) console.warn(`Kept last-good data for ${warning}`)
+  for (const warning of warnings) console.warn(`${process.env.GITHUB_ACTIONS ? '::warning::' : ''}Kept last-good data for ${warning}`)
   if (!id) console.log('Practice refresh skipped: set CSTIMER_ID in .env.local or the workflow secret.')
   const officialEvents = Object.keys(snapshot.sources.official.events).length
   const practiceEvents = Object.keys(snapshot.sources.unofficial.events).length
   console.log(`Published ${officialEvents} official events and ${practiceEvents} practice events.`)
 } catch (error) {
-  console.error(error.message)
-  process.exitCode = 1
+  console.warn(`${process.env.GITHUB_ACTIONS ? '::warning::' : ''}Kept last-good cubing data: ${error.message}`)
 }
