@@ -101,7 +101,7 @@ export function HobbySection() {
               const [featured] = hobby.stats
               return (
                 <li key={hobby.id}>
-                  <button {...panel.cardProps(hobby.id)} className={styles.tile}>
+                  <button {...panel.cardProps(hobby.id)} type="button" className={styles.tile}>
                     <span className={styles.top}>
                       <span className={styles.icon} data-tone={index % 3}><img src={icons[hobby.id]} alt="" /></span>
                       <span>

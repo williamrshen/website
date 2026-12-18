@@ -49,6 +49,7 @@ export function CardSection({
       <li key={item.id} style={{ '--i': index - initialCount } as CSSProperties}>
         <button
           {...cardProps}
+          type="button"
           className={styles.card}
           onClick={layout === 'panel' ? cardProps.onClick : () => onOpenDetail(item.detail)}
         >
@@ -102,6 +103,7 @@ export function CardSection({
       </div>
       {extra.length > 0 && !isSplit && (
         <button
+          type="button"
           className={styles.toggle}
           aria-expanded={expanded}
           aria-controls={extraId}

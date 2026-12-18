@@ -12,8 +12,8 @@ export function About({ onOpenDetail }: { onOpenDetail: OpenDetail }) {
         <p className={styles.kicker}>WELCOME TO MY GARDEN /</p>
         <h1 id="intro-heading"><em>hello!</em> i'm william</h1>
         <p className={styles.bio}>{profile.bio}</p>
-        <div className={styles.now} aria-labelledby="now-heading">
-          <h2 className={styles.nowHeading} id="now-heading">now</h2>
+        <div className={styles.now}>
+          <h2 className={styles.nowHeading}>now</h2>
           <ul className={styles.nowList}>
             {profile.now.map((group) => (
               <li key={group.heading} className={styles.nowGroup}>
@@ -35,7 +35,7 @@ export function About({ onOpenDetail }: { onOpenDetail: OpenDetail }) {
             résumé <span aria-hidden="true">↗</span>
             <span className={styles.visuallyHidden}> (PDF, opens in a new tab)</span>
           </a>
-          <button className={styles.link} onClick={() => onOpenDetail(contact)}>
+          <button type="button" className={styles.link} onClick={() => onOpenDetail(contact)}>
             say hello <span aria-hidden="true">↗</span>
           </button>
         </div>

@@ -27,6 +27,7 @@ export function GardenExperience({ evening, season, dialogOpen, onToggleTheme, o
           <Logo />{evening ? profile.alias : profile.wordmark}<span className={styles.brandDot}>.</span>
         </a>
         <button
+          type="button"
           className={styles.mode}
           ref={mode}
           id="mode"
@@ -45,7 +46,7 @@ export function GardenExperience({ evening, season, dialogOpen, onToggleTheme, o
           <a className={styles.workLink} href="#experience">work</a>
           <a href="#work">projects</a>
           <a className={styles.forFunLink} href="#hobbies">for fun</a>
-          <button className={styles.contactLink} onClick={() => onOpenDetail(contact)}>contact</button>
+          <button type="button" className={styles.contactLink} onClick={() => onOpenDetail(contact)}>contact</button>
         </nav>
       </header>
       <section className={styles.garden} ref={garden} id="garden" aria-label="Welcome to my little corner of the internet">

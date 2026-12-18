@@ -17,7 +17,7 @@ export function DetailDialog({ detail, onClose }: { detail: Detail | null; onClo
     <dialog
       className={styles.dialog}
       ref={ref}
-      aria-labelledby="dialog-title"
+      aria-labelledby={detail ? 'dialog-title' : undefined}
       aria-describedby={detail?.description ? 'dialog-description' : undefined}
       onClose={onClose}
       onClick={(event) => {
@@ -26,7 +26,7 @@ export function DetailDialog({ detail, onClose }: { detail: Detail | null; onClo
         if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) event.currentTarget.close()
       }}
     >
-      <button className={styles.close} aria-label="Close dialog" onClick={() => ref.current?.close()}>×</button>
+      <button type="button" className={styles.close} aria-label="Close dialog" onClick={() => ref.current?.close()}>×</button>
       {detail && <DetailContent detail={detail} titleId="dialog-title" descriptionId="dialog-description" />}
     </dialog>
   )

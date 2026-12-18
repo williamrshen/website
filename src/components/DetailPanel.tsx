@@ -19,7 +19,7 @@ type Props = {
 export function DetailPanel({ detail, itemKey, id, titleId, panelRef, onClose, contentClassName, beforeStats, afterStats }: Props) {
   return (
     <div className={styles.panel} id={id} ref={panelRef} role="region" aria-labelledby={titleId}>
-      <button className={styles.close} aria-label="Close details" onClick={onClose}>×</button>
+      <button type="button" className={styles.close} aria-label="Close details" onClick={onClose}>×</button>
       <div className={styles.panelBody} key={itemKey}>
         <DetailContent detail={detail} titleId={titleId} headingLevel={3} className={contentClassName}
           beforeStats={beforeStats} afterStats={afterStats} />
