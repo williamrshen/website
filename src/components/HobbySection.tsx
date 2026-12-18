@@ -19,7 +19,10 @@ type CubingBundle = {
 let cubingPromise: Promise<CubingBundle> | null = null
 const loadCubing = () => (cubingPromise ??= Promise.all([import('./CubingPanel'), import('../data/cubing')]).then(
   ([{ CubingPanel }, { cubingTileMeta, featuredCubingEvent }]) => ({ CubingPanel, cubingTileMeta, featuredCubingEvent }),
-))
+).catch((error) => {
+  cubingPromise = null
+  throw error
+}))
 
 const icons: Record<string, string> = {
   tetris: tetrisIcon,
@@ -41,6 +44,8 @@ const toDetail = (hobby: Hobby): Detail => ({
 export function HobbySection() {
   const sectionRef = useRef<HTMLElement>(null)
   const [cubing, setCubing] = useState<CubingBundle | null>(null)
+  const [cubingError, setCubingError] = useState(false)
+  const [cubingAttempt, setCubingAttempt] = useState(0)
   const [cubingSource, setCubingSource] = useState<CubingSource>('official')
   const [cubingEvent, setCubingEvent] = useState('333')
   const items = hobbies.map((hobby) => hobby.id === 'speedcubing' && cubing
@@ -62,13 +67,16 @@ export function HobbySection() {
     if (cubing) return
     let active = true
     const fetchNow = () => {
+      setCubingError(false)
       void loadCubing().then((module) => {
         if (!active) return
         setCubing(module)
         setCubingEvent((current) => current || module.featuredCubingEvent)
+      }).catch(() => {
+        if (active) setCubingError(true)
       })
     }
-    if (isCubing) { fetchNow(); return () => { active = false } }
+    if (isCubing || cubingAttempt > 0) { fetchNow(); return () => { active = false } }
     const element = sectionRef.current
     if (!element) return
     const observer = new IntersectionObserver((entries) => {
@@ -78,7 +86,7 @@ export function HobbySection() {
     }, { rootMargin: '80% 0px' })
     observer.observe(element)
     return () => { active = false; observer.disconnect() }
-  }, [cubing, isCubing])
+  }, [cubing, isCubing, cubingAttempt])
 
   return (
     <section className={styles.section} ref={sectionRef} id="hobbies" aria-labelledby="hobbies-heading">
@@ -113,7 +121,7 @@ export function HobbySection() {
           </ul>
         </div>
         {selected && (isCubing ? (
-          cubing && (
+          cubing ? (
             <cubing.CubingPanel
               baseDetail={toDetail(selected)}
               source={cubingSource}
@@ -124,6 +132,28 @@ export function HobbySection() {
               titleId={panel.panelTitleId}
               panelRef={panelRef}
               onClose={panel.close}
+            />
+          ) : (
+            <DetailPanel
+              detail={{
+                ...toDetail(selected),
+                stats: undefined,
+                note: cubingError ? 'Couldn’t load speedcubing stats.' : 'Loading speedcubing stats…',
+              }}
+              itemKey="speedcubing-loading"
+              id={panel.panelId}
+              titleId={panel.panelTitleId}
+              panelRef={panelRef}
+              onClose={panel.close}
+              beforeStats={cubingError ? (
+                <button
+                  type="button"
+                  className={styles.retry}
+                  onClick={() => setCubingAttempt((attempt) => attempt + 1)}
+                >
+                  Retry loading stats
+                </button>
+              ) : undefined}
             />
           )
         ) : (

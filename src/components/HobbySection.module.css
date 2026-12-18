@@ -82,6 +82,18 @@
 :global([data-theme='evening']) .split .tile[aria-current='true'] { border-color: #5d7155; background: #a7bd8114; }
 .split .tile:focus-visible { outline-offset: -2px; }
 
+.retry {
+  margin-top: 20px;
+  padding: 10px 18px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: transparent;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.retry:hover { background: #a7bd8120; }
+
 @media (max-width: 1000px) {
   .grid { grid-template-columns: repeat(2, 1fr); }
 }
