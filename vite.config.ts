@@ -15,7 +15,12 @@ const root = import.meta.dirname
 function notFoundPage(): Plugin {
   const handler = (directory: string, render: (url: string, html: string) => Promise<string> | string) =>
     async (req: IncomingMessage, res: ServerResponse, next: (error?: unknown) => void) => {
-      const pathname = decodeURIComponent(new URL(req.url ?? '/', 'http://localhost').pathname)
+      let pathname = '/'
+      try {
+        pathname = decodeURIComponent(new URL(req.url ?? '/', 'http://localhost').pathname)
+      } catch {
+        // Treat malformed percent-encoding as an unmatched path so it gets the 404 page.
+      }
       // Existing HTML pages (index.html, 404.html) continue to Vite's own handlers.
       if ((req.method !== 'GET' && req.method !== 'HEAD') || (pathname.endsWith('.html') && existsSync(join(directory, pathname)))) {
         next()

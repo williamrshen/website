@@ -165,7 +165,8 @@ export function useHashPanel<T extends { id: string }>(
     const prefix = `#${sectionId}/`
     const linked = (hash: string) => {
       if (!hash.startsWith(prefix)) return null
-      const item = decodeURIComponent(hash.slice(prefix.length))
+      let item: string
+      try { item = decodeURIComponent(hash.slice(prefix.length)) } catch { return null }
       return latest.current.items.some((entry) => entry.id === item) ? item : null
     }
     const show = (item: string, focus: boolean) => {
