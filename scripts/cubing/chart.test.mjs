@@ -51,3 +51,18 @@ test('time-axis labels gain detail for narrow windows and single-point histories
   assert.equal(model.window.end - model.window.start, 60)
   assert.equal(progressionChart([], null, null, 300), null)
 })
+
+test('y-axis labels format times over a minute as m:ss', () => {
+  const start = Date.parse('2026-01-01T00:00:00Z') / 1000
+  const model = progressionChart([
+    { timestamp: start, timeMs: 240_000, precisionMs: 10 },
+    { timestamp: start + 86400, timeMs: 180_000, precisionMs: 10 },
+  ], null, '2026-01-03T00:00:00Z', 600)
+  assert.deepEqual(model.yTicks.map(tick => tick.label), ['4:07', '3:30', '2:53'])
+
+  const subMinute = progressionChart([
+    { timestamp: start, timeMs: 10_000, precisionMs: 10 },
+    { timestamp: start + 86400, timeMs: 8_000, precisionMs: 10 },
+  ], null, '2026-01-03T00:00:00Z', 600)
+  assert.deepEqual(subMinute.yTicks.map(tick => tick.label), ['10.3s', '9s', '7.7s'])
+})

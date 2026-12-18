@@ -233,7 +233,7 @@ export function CubingProgression({ histories, metrics, updatedAt }: Props) {
             {model.yTicks.map((tick, index) => (
               <g key={index} aria-hidden="true">
                 <line className={styles.grid} x1={model.left} x2={model.endX} y1={tick.y} y2={tick.y} />
-                <text className={styles.axis} x={model.left - 7} y={tick.y + 3} textAnchor="end">{tick.label}s</text>
+                <text className={styles.axis} x={model.left - 7} y={tick.y + 3} textAnchor="end">{tick.label}</text>
               </g>
             ))}
             <path d={model.fill} fill={`url(#${id}-fill)`} />
