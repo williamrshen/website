@@ -19,13 +19,13 @@ A practical guide for making content, garden, and scenery updates by hand withou
 ### Work experience
 Adding a role touches **2 files**:
 1. **`src/data/experienceEntries.ts`** — Add the role object (listed **newest first**; the first 3 appear before clicking "Show all").
-2. **`src/data/experience.ts`** — Add an SVG icon in `src/assets/experience/` and map `role.id` to it in `icons` (otherwise the card image will be missing).
+2. **`src/data/experience.ts`** — Add an SVG icon in `src/assets/experience/` and map `role.id` to it in `icons` (enforced by TypeScript).
 - **Watch out for tests:** If you add a new role at the top or change the first 3 roles, update the hardcoded assertions in `tests/portfolio.spec.ts`.
 
 ### Projects
 Adding or reordering a project touches **3 files** (plus garden snapshots):
 1. **`src/data/projectEntries.ts`** — Add the project object with a unique `id` and a `plant` species (`'sunflower' | 'tulips' | 'lavender' | 'snowball' | 'mushrooms'`). The first 3 show before expanding.
-2. **`src/data/projects.ts`** — Add an SVG icon in `src/assets/projects/` and map `project.id` to it in `icons` (otherwise the card image will be missing).
+2. **`src/data/projects.ts`** — Add an SVG icon in `src/assets/projects/` and map `project.id` to it in `icons` (enforced by TypeScript).
 3. **`src/data/garden.ts`** — Each project grows a plant in `garden.bed.spots`. There are currently **6 spots** for 6 projects; adding a 7th project requires adding a 7th `{ x, y }` spot.
 - **Watch out for tests:**
   - Update project names/IDs in `tests/portfolio.spec.ts` and `tests/garden-links.spec.ts`.
@@ -37,9 +37,9 @@ Adding or reordering a project touches **3 files** (plus garden snapshots):
 
 ### Contact links & SEO metadata
 - **File:** `src/data/contact.ts`
-- **Keep `index.html` in sync:**
+- **Keep `index.html` and `public/site.webmanifest` in sync:**
   - Updating email, LinkedIn, or GitHub requires updating `email` / `sameAs` in `index.html`'s JSON-LD (`tests/portfolio.spec.ts` checks this).
-  - Updating your school year or graduation status in `profile.bio` also requires updating `index.html` (`meta description`, `og:description`, `twitter:description`, and JSON-LD `Person.description` / `affiliation` — `tests/portfolio.spec.ts` asserts `affiliation.name`).
+  - Updating your school year or graduation status in `profile.bio` also requires updating `index.html` (`meta description`, `og:description`, `twitter:description`, and JSON-LD `Person.description` / `affiliation`) and `description` in `public/site.webmanifest` (`tests/portfolio.spec.ts` checks both `affiliation.name` and manifest description parity).
 
 ---
 

@@ -82,7 +82,7 @@ Available in `npm run dev` (stripped from production builds) via the `?garden=` 
 
 ## Refreshing Stats
 
-Snapshots are written to `src/data/generated/` (`cubing.json`, `tetrio.json`, `mcsr.json`). If an upstream API fails, the previous snapshot is preserved.
+Snapshots are written to `src/data/generated/` (`cubing.json`, `cubing-summary.json`, `tetrio.json`, `mcsr.json`). If an upstream API fails, the previous snapshot is preserved.
 
 ```sh
 cp .env.example .env.local
