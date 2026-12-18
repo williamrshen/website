@@ -625,7 +625,12 @@ test('unknown and retired URLs return the 404 page', async ({ page }) => {
     expect(response!.status(), path).toBe(404)
     await expect(page).toHaveTitle('Page not found · William Shen')
     await expect(page.getByRole('heading', { level: 1 })).toHaveText("Nothing's grown here yet.")
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'daylight')
   }
+  await page.addInitScript(() => localStorage.setItem('theme', 'evening'))
+  await page.reload()
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'evening')
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#192a29')
   await page.getByRole('link', { name: /Back to the garden/ }).click()
   await expect(page).toHaveURL('/')
   await expect(page.locator('#world')).toBeVisible()
