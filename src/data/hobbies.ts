@@ -12,7 +12,7 @@ const liveNote = (fetchedAt: string) =>
 
 export const hobbySnapshotDate = 'Oct 2, 2026'
 
-export const hobbies: Hobby[] = [
+export const hobbies = [
   {
     id: 'tetris',
     title: 'TETR.IO',
@@ -82,4 +82,6 @@ export const hobbies: Hobby[] = [
     stats: cubingSummary.stats,
     link: { label: 'View WCA profile', href: `https://www.worldcubeassociation.org/persons/${cubingSummary.wcaId}` },
   },
-]
+] as const satisfies readonly Hobby[]
+
+export type HobbyId = (typeof hobbies)[number]['id']

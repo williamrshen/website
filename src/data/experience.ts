@@ -2,10 +2,10 @@ import codeNinjasIcon from '../assets/experience/code-ninjas.svg'
 import geotabIcon from '../assets/experience/geotab.svg'
 import sunLifeIcon from '../assets/experience/sun-life.svg'
 import youngEngineersIcon from '../assets/experience/young-engineers.svg'
-import { experienceEntries } from './experienceEntries'
+import { experienceEntries, type RoleId } from './experienceEntries'
 import type { CardItem } from './types'
 
-const icons: Record<string, string> = {
+const icons: Record<RoleId, string> = {
   geotab: geotabIcon,
   'sun-life': sunLifeIcon,
   'code-ninjas': codeNinjasIcon,

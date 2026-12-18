@@ -3,7 +3,7 @@ import mcsrIcon from '../assets/hobbies/mcsr.svg'
 import speedcubingIcon from '../assets/hobbies/speedcubing.svg'
 import tableTennisIcon from '../assets/hobbies/table-tennis.svg'
 import tetrisIcon from '../assets/hobbies/tetris.svg'
-import { hobbies, hobbySnapshotDate } from '../data/hobbies'
+import { hobbies, hobbySnapshotDate, type HobbyId } from '../data/hobbies'
 import type { Detail, Hobby } from '../data/types'
 import { clearSectionHash, useDetailPanel, useHashPanel } from '../hooks/useDetailPanel'
 import type { CubingSource } from '../data/cubing'
@@ -24,7 +24,7 @@ const loadCubing = () => (cubingPromise ??= Promise.all([import('./CubingPanel')
   throw error
 }))
 
-const icons: Record<string, string> = {
+const icons: Record<HobbyId, string> = {
   tetris: tetrisIcon,
   mcsr: mcsrIcon,
   'table-tennis': tableTennisIcon,

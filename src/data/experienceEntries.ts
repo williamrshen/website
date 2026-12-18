@@ -5,12 +5,12 @@ export type RoleEntry = {
   company: string
   time: string
   url: string
-  bullets: string[]
-  tags: string[]
+  bullets: readonly string[]
+  tags: readonly string[]
 }
 
 // Most recent first. The first three are shown before expanding.
-export const experienceEntries: RoleEntry[] = [
+export const experienceEntries = [
   {
     id: 'geotab',
     role: 'Software Development Intern',
@@ -67,4 +67,6 @@ export const experienceEntries: RoleEntry[] = [
     ],
     tags: ['STEM', 'Curriculum Design', 'Team Management', 'Robotics'],
   },
-]
+] as const satisfies readonly RoleEntry[]
+
+export type RoleId = (typeof experienceEntries)[number]['id']

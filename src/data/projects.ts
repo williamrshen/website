@@ -4,10 +4,10 @@ import gardenPortfolioIcon from '../assets/projects/garden-portfolio.svg'
 import gendentifyIcon from '../assets/projects/gendentify.svg'
 import snowballisticIcon from '../assets/projects/snowballistic.svg'
 import youtubeIcon from '../assets/projects/youtube.svg'
-import { projectEntries } from './projectEntries'
+import { projectEntries, type ProjectId } from './projectEntries'
 import type { CardItem } from './types'
 
-const icons: Record<string, string> = {
+const icons: Record<ProjectId, string> = {
   'garden-portfolio': gardenPortfolioIcon,
   'communal-catalogue': communalCatalogueIcon,
   snowballistic: snowballisticIcon,

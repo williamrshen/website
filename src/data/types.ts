@@ -18,7 +18,7 @@ export type Stat = {
 
 export type HistorySeries = {
   label: string
-  points: { label: string; value: number }[]
+  points: readonly { label: string; value: number }[]
 }
 
 /** Content for the shared modal dialog. Optional fields render only when present. */
@@ -27,11 +27,11 @@ export type Detail = {
   title: string
   subtitle?: string
   description?: string
-  bullets?: string[]
-  tags?: string[]
-  stats?: Stat[]
+  bullets?: readonly string[]
+  tags?: readonly string[]
+  stats?: readonly Stat[]
   history?: HistorySeries
-  contacts?: ContactLink[]
+  contacts?: readonly ContactLink[]
   link?: DetailLink
   note?: string
 }
@@ -47,7 +47,7 @@ export type Hobby = {
   title: string
   eyebrow: string
   blurb: string
-  stats: Stat[]
+  stats: readonly Stat[]
   history?: HistorySeries
   link?: DetailLink
   /** Overrides the default "sample stats" footnote for hobbies with live data. */

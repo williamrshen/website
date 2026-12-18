@@ -8,14 +8,14 @@ export type Project = {
   summary: string
   time: string
   link: DetailLink
-  bullets: string[]
-  tags: string[]
+  bullets: readonly string[]
+  tags: readonly string[]
   /** What grows for it in the garden's project bed. */
   plant: Species
 }
 
 // The first three are shown before expanding.
-export const projectEntries: Project[] = [
+export const projectEntries = [
   {
     id: 'garden-portfolio',
     name: 'Garden Portfolio',
@@ -103,4 +103,6 @@ export const projectEntries: Project[] = [
     tags: ['Video Editing', 'Content Creation', 'Gaming'],
     plant: 'tulips',
   },
-]
+] as const satisfies readonly Project[]
+
+export type ProjectId = (typeof projectEntries)[number]['id']
