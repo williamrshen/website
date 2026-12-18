@@ -22,7 +22,7 @@ function initialSeason(): Season {
   const fromUrl = new URLSearchParams(location.search).get('season')
   if (seasons.includes(fromUrl as Season)) return fromUrl as Season
   try {
-    const saved = localStorage.getItem(SEASON_KEY)
+    const saved = sessionStorage.getItem(SEASON_KEY)
     if (seasons.includes(saved as Season)) return saved as Season
   } catch { /* storage unavailable */ }
   return currentSeason(location.search, new Date())
@@ -107,7 +107,7 @@ function App() {
           season={season}
           onSelectSeason={(next) => {
             setSeason(next)
-            try { localStorage.setItem(SEASON_KEY, next) } catch { /* ignore */ }
+            try { sessionStorage.setItem(SEASON_KEY, next) } catch { /* ignore */ }
           }}
         />
       </div>
