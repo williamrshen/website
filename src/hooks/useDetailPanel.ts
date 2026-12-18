@@ -15,23 +15,34 @@ type MorphOptions = {
  * only in the new state are layered above the whole page (including the fixed nav) during
  * the transition, so those are left in the root snapshot and use their own CSS entrance.
  */
+const activeMorphs = new WeakMap<HTMLElement, number>()
+let morphId = 0
+
 function morph(elements: Map<string, HTMLElement>, prefix: string, options: MorphOptions, update: () => void) {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   if (!('startViewTransition' in document) || reduceMotion) {
     update()
     return
   }
+  const token = ++morphId
   const named = [...elements].filter(([, element]) => element.getClientRects().length > 0)
   for (const [key, element] of named) {
+    activeMorphs.set(element, token)
     element.style.viewTransitionName = transitionName(prefix, key)
     if (options.transitionClass) element.style.setProperty('view-transition-class', options.transitionClass)
   }
-  document.startViewTransition(update).finished.finally(() => {
+  const cleanup = () => {
     for (const [, element] of named) {
+      if (activeMorphs.get(element) !== token) continue
+      activeMorphs.delete(element)
       element.style.viewTransitionName = ''
       element.style.removeProperty('view-transition-class')
     }
-  })
+  }
+  const transition = document.startViewTransition(update)
+  transition.ready.catch(() => {})
+  transition.updateCallbackDone.catch(() => {})
+  transition.finished.then(cleanup, cleanup)
 }
 
 type Options = MorphOptions & {
