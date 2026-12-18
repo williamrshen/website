@@ -30,7 +30,6 @@ export function GardenExperience({ evening, season, dialogOpen, onToggleTheme, o
           className={styles.mode}
           ref={mode}
           id="mode"
-          aria-pressed={evening}
           aria-label={themeLabel}
           title={themeLabel}
           onClick={onToggleTheme}
