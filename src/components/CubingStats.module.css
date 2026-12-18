@@ -1,10 +1,6 @@
 .detail {
-  --muted: color-mix(in srgb, var(--ink) 82%, var(--paper));
-  --accent: #4e7035;
   font-variant-numeric: tabular-nums;
 }
-
-:global([data-theme='evening']) .detail { --accent: #bdd986; }
 
 .controls {
   display: flex;

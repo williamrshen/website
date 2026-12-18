@@ -45,7 +45,7 @@
   border-radius: 6px;
   background: none;
   color: var(--muted);
-  opacity: 0.6;
+  opacity: 0.78;
   cursor: pointer;
   transition: color 0.15s, opacity 0.15s, border-color 0.15s, background 0.15s;
 }
@@ -53,10 +53,10 @@
 .season svg { width: 15px; height: 15px; }
 .season:hover { opacity: 1; color: var(--ink); }
 .season[aria-pressed='true'] { opacity: 1; border-color: var(--line); background: rgb(167 189 129 / 12%); }
-.season[aria-pressed='true'][data-season='spring'] { color: #c96f86; }
-.season[aria-pressed='true'][data-season='summer'] { color: #c49b2d; }
-.season[aria-pressed='true'][data-season='autumn'] { color: #c8742f; }
-.season[aria-pressed='true'][data-season='winter'] { color: #6c93b5; }
+.season[aria-pressed='true'][data-season='spring'] { color: #b85670; }
+.season[aria-pressed='true'][data-season='summer'] { color: #947111; }
+.season[aria-pressed='true'][data-season='autumn'] { color: #b5611e; }
+.season[aria-pressed='true'][data-season='winter'] { color: #4c7498; }
 :global([data-theme='evening']) .season[aria-pressed='true'][data-season='spring'] { color: #eea8ba; }
 :global([data-theme='evening']) .season[aria-pressed='true'][data-season='summer'] { color: #ebd178; }
 :global([data-theme='evening']) .season[aria-pressed='true'][data-season='autumn'] { color: #e29958; }
