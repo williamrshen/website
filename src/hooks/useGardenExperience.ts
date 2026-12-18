@@ -42,7 +42,9 @@ export function useGardenExperience(evening: boolean, season: Season, dialogOpen
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
     const pointerQuery = window.matchMedia('(pointer: fine)')
     let night = initial.current.evening, modalOpen = initial.current.dialogOpen, progress = 0, visibleHeight = 0
-    let width = 0, height = 0, frame = 0
+    let width = 0, height = 0, navHeight = 76, gardenHeight = 0, brandWidth = 0, modeWidth = 0
+    let frame = 0, scrollTimer = 0, scrolling = false, cursorVisible = false
+    let navReady: boolean | null = null, hintInert: boolean | null = null, canvasHidden: boolean | null = null
 
     let palettes = gardenPalettes, config = gardenConfig
     let activeSeason = gardenSeasons[initial.current.season]
@@ -60,62 +62,93 @@ export function useGardenExperience(evening: boolean, season: Season, dialogOpen
     }
     const animate = (time: number) => {
       frame = 0
-      if (document.hidden || progress >= 1 || motionQuery.matches) return
+      if (document.hidden || progress >= 1 || scrolling || motionQuery.matches) return
       render(time)
       frame = requestAnimationFrame(animate)
     }
     const syncAnimation = () => {
-      if (document.hidden || progress >= 1 || motionQuery.matches) {
+      if (document.hidden || progress >= 1 || scrolling || motionQuery.matches) {
         cancelAnimationFrame(frame)
         frame = 0
       } else if (!frame && scene) frame = requestAnimationFrame(animate)
-      if (motionQuery.matches && !document.hidden) render()
+      if (motionQuery.matches && !document.hidden && !scrolling) render()
     }
     const hideCursor = () => {
+      if (!cursorVisible) return
+      cursorVisible = false
       scene?.setPointer(null)
       links?.hover(null)
       cursorElement.style.opacity = '0'
       delete document.body.dataset.gardenCursor
       if (motionQuery.matches) render()
     }
+    const measureHeader = () => {
+      brandWidth = brandElement.offsetWidth
+      modeWidth = modeElement.offsetWidth
+    }
+    const measureLayout = () => {
+      navHeight = parseFloat(getComputedStyle(root).getPropertyValue('--nav-height')) || 76
+      gardenHeight = gardenElement.offsetHeight
+      measureHeader()
+    }
     const updateScroll = () => {
-      const navHeight = parseFloat(getComputedStyle(root).getPropertyValue('--nav-height'))
-      progress = clamp(window.scrollY / Math.max(1, gardenElement.offsetHeight - navHeight))
+      const collapse = Math.max(1, gardenHeight - navHeight)
+      const scrollY = window.scrollY
+      progress = clamp(scrollY / collapse)
       const eased = smooth(progress)
-      visibleHeight = Math.max(navHeight, gardenElement.offsetHeight - window.scrollY)
+      const stuckOffset = Math.min(scrollY, collapse)
+      visibleHeight = Math.max(navHeight, gardenHeight - scrollY)
       const brandInset = width * (width <= 680 ? 0.06 : 0.07)
       const gap = width <= 680 ? 10 : 18
       // Brand and toggle start centered as one group, then split to the bar edges.
-      const brandStart = -(modeElement.offsetWidth + gap) / 2
-      const brandEnd = brandInset - (width - brandElement.offsetWidth) / 2
-      const modeStart = brandElement.offsetWidth / 2 + gap + brandStart
-      const modeEnd = width / 2 - brandInset - modeElement.offsetWidth
+      const brandStart = -(modeWidth + gap) / 2
+      const brandEnd = brandInset - (width - brandWidth) / 2
+      const modeStart = brandWidth / 2 + gap + brandStart
+      const modeEnd = width / 2 - brandInset - modeWidth
+      const fadeAmount = smooth(progress / 0.08) * (1 - smooth((progress - 0.3) / 0.35))
+      const headerOffset = ((width <= 680 ? 104 : 132) - navHeight) * 0.5 * (1 - eased)
       const properties: Record<string, string | number> = {
-        '--garden-height': `${visibleHeight}px`,
-        // Once scrolling, the garden's bottom edge fades into the page (and the path below it), until it becomes the bar.
-        '--edge-fade': `${64 * smooth(progress / 0.08) * (1 - smooth((progress - 0.3) / 0.35))}px`,
-        '--header-height': `${(width <= 680 ? 104 : 132) * (1 - eased) + navHeight * eased}px`,
+        // Once scrolling, the garden's bottom edge fades into the page until it becomes the bar.
+        '--edge-fade': `${64 * fadeAmount}px`,
+        '--fade-opacity': fadeAmount,
+        '--header-y': `${headerOffset}px`,
         '--brand-x': `${brandStart + (brandEnd - brandStart) * eased}px`,
         '--mode-x': `${modeStart + (modeEnd - modeStart) * eased}px`,
         '--scene-scale': 1 - 0.88 * eased,
-        '--scene-y': `${(navHeight / 2 - height * 0.5 * 0.12) * eased + height * 0.04 * Math.sin(progress * Math.PI)}px`,
+        '--scene-y': `${stuckOffset + (navHeight / 2 - height * 0.5 * 0.12) * eased + height * 0.04 * Math.sin(progress * Math.PI)}px`,
         '--scene-opacity': 1 - smooth((progress - 0.48) / 0.49),
         '--bar-opacity': smooth((progress - 0.42) / 0.58),
         '--hint-opacity': 1 - smooth(progress / 0.18),
         '--nav-opacity': smooth((progress - 0.8) / 0.2),
       }
       for (const [property, value] of Object.entries(properties)) root.style.setProperty(property, String(value))
-      root.dataset.navReady = String(progress > 0.8)
-      navElement.inert = progress <= 0.8
-      hintElement.inert = progress > 0.18
-      canvasElement.setAttribute('aria-hidden', String(progress >= 0.97))
-      links?.setEnabled(progress < 0.97)
+      const nextNavReady = progress > 0.8
+      if (nextNavReady !== navReady) {
+        navReady = nextNavReady
+        root.dataset.navReady = String(nextNavReady)
+        navElement.inert = !nextNavReady
+      }
+      const nextHintInert = progress > 0.18
+      if (nextHintInert !== hintInert) {
+        hintInert = nextHintInert
+        hintElement.inert = nextHintInert
+      }
+      const nextCanvasHidden = progress >= 0.97
+      if (nextCanvasHidden !== canvasHidden) {
+        canvasHidden = nextCanvasHidden
+        canvasElement.setAttribute('aria-hidden', String(nextCanvasHidden))
+        links?.setEnabled(!nextCanvasHidden)
+      }
       syncAnimation()
     }
     const resize = () => {
-      width = canvasElement.clientWidth
-      height = canvasElement.clientHeight
-      scene?.resize()
+      const nextWidth = canvasElement.clientWidth
+      const nextHeight = canvasElement.clientHeight
+      const resized = scene ? scene.resize() : (nextWidth !== width || nextHeight !== height)
+      if (!resized && width > 0) return
+      width = nextWidth
+      height = nextHeight
+      measureLayout()
       links?.sync()
       hideCursor()
       updateScroll()
@@ -124,8 +157,11 @@ export function useGardenExperience(evening: boolean, season: Season, dialogOpen
     const onPointerMove = (event: PointerEvent) => {
       if (event.pointerType === 'touch' || !pointerQuery.matches) { hideCursor(); return }
       if (event.clientY > visibleHeight || progress >= 0.97 || modalOpen) { hideCursor(); return }
-      document.body.dataset.gardenCursor = 'true'
-      cursorElement.style.opacity = '1'
+      if (!cursorVisible) {
+        cursorVisible = true
+        document.body.dataset.gardenCursor = 'true'
+        cursorElement.style.opacity = '1'
+      }
       cursorElement.style.left = `${event.clientX}px`
       cursorElement.style.top = `${event.clientY}px`
       const point = canvasPoint(event)
@@ -141,7 +177,15 @@ export function useGardenExperience(evening: boolean, season: Season, dialogOpen
       const pointerType = 'pointerType' in event && typeof event.pointerType === 'string' && event.pointerType ? event.pointerType : 'mouse'
       links?.click(canvasPoint(event), pointerType)
     }
-    const onScroll = () => { hideCursor(); links?.disarm(); updateScroll() }
+    const onScroll = () => {
+      // Pause canvas particle blits while scrolling so the main thread stays responsive.
+      scrolling = true
+      window.clearTimeout(scrollTimer)
+      scrollTimer = window.setTimeout(() => { scrolling = false; syncAnimation() }, 120)
+      hideCursor()
+      links?.disarm()
+      updateScroll()
+    }
     const onVisibility = () => { hideCursor(); syncAnimation() }
     const onMotionChange = () => { syncAnimation(); render() }
 
@@ -167,9 +211,24 @@ export function useGardenExperience(evening: boolean, season: Season, dialogOpen
 
     controller.current = {
       // The wordmark changes width with the theme, so re-measure the header.
-      setEvening(value) { night = value; updateScroll(); render() },
-      setSeason(value) { activeSeason = gardenSeasons[value]; render() },
-      setDialogOpen(value) { modalOpen = value; if (value) hideCursor() },
+      setEvening(value) {
+        if (value === night) return
+        night = value
+        measureHeader()
+        updateScroll()
+        render()
+      },
+      setSeason(value) {
+        const next = gardenSeasons[value]
+        if (next === activeSeason) return
+        activeSeason = next
+        render()
+      },
+      setDialogOpen(value) {
+        if (value === modalOpen) return
+        modalOpen = value
+        if (value) hideCursor()
+      },
     }
     resize()
     // ResizeObserver also catches viewport-unit changes from mobile browser chrome.
@@ -188,6 +247,7 @@ export function useGardenExperience(evening: boolean, season: Season, dialogOpen
     return () => {
       disposed = true
       detachDevTools?.()
+      window.clearTimeout(scrollTimer)
       cancelAnimationFrame(frame)
       resizeObserver.disconnect()
       window.removeEventListener('resize', resize)

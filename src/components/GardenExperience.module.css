@@ -1,7 +1,7 @@
 .experience {
-  --garden-height: 100svh;
   --edge-fade: 0px;
-  --header-height: 132px;
+  --fade-opacity: 0;
+  --header-y: 28px;
   --brand-x: 0px;
   --mode-width: 96px;
   --mode-x: 95px;
@@ -12,19 +12,25 @@
   --scene-y: 0px;
 }
 
-.garden { height: 100svh; position: relative; }
-
-/* One surface shrinks from the full-screen garden to the fixed navigation bar. */
-.surface {
-  position: fixed;
-  inset: 0 0 auto;
+/*
+ * Scrolls up natively on the compositor thread right above #about so page content can never
+ * slide underneath the garden, then pins as the fixed navbar at --nav-height.
+ */
+.garden {
+  height: 100svh;
+  position: sticky;
+  top: calc(var(--nav-height) - 100svh);
   z-index: 10;
-  height: var(--garden-height);
+}
+
+/* One surface moves with the garden and pins as the fixed navigation bar. */
+.surface {
+  position: relative;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
   background: var(--paper);
   isolation: isolate;
-  will-change: height;
-  mask-image: linear-gradient(to bottom, #000 calc(100% - var(--edge-fade)), #0000);
   /* Captured as its own layer so view-transition snapshots of page content stay beneath it. */
   view-transition-name: garden-surface;
 }
@@ -36,6 +42,16 @@
   z-index: 2;
   background: var(--green);
   opacity: var(--bar-opacity);
+  pointer-events: none;
+}
+
+.edgeFade {
+  position: absolute;
+  inset: auto 0 0;
+  height: 64px;
+  z-index: 3;
+  background: linear-gradient(to bottom, transparent, var(--paper));
+  opacity: var(--fade-opacity);
   pointer-events: none;
 }
 
@@ -86,7 +102,8 @@
   position: fixed;
   inset: 0 0 auto;
   z-index: 12;
-  height: var(--header-height);
+  height: var(--nav-height);
+  transform: translateY(var(--header-y));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -170,7 +187,7 @@
   transform: translateX(-50%);
   display: flex;
   opacity: var(--hint-opacity);
-  z-index: 3;
+  z-index: 4;
 }
 
 .down {
@@ -225,7 +242,7 @@
 }
 
 @media (max-width: 680px) {
-  .experience { --header-height: 104px; --mode-width: 32px; }
+  .experience { --header-y: 16px; --mode-width: 32px; }
   .brand { font-size: 13px; gap: 7px; }
   .brand svg { width: 22px; height: 28px; }
   .navigation { inset: 0 calc(6% + var(--mode-width) + 8px) 0 6%; gap: 8px; font-size: 11.5px; }

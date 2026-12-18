@@ -33,7 +33,7 @@ async function scrollTo(page: Page, top: number) {
   await expect.poll(() => page.locator('[data-garden-surface]').evaluate((surface) => {
     const navHeight = parseFloat(getComputedStyle(surface).getPropertyValue('--nav-height'))
     const garden = document.getElementById('garden')!
-    return Math.abs(surface.clientHeight - Math.max(navHeight, garden.clientHeight - window.scrollY))
+    return Math.abs(surface.getBoundingClientRect().bottom - Math.max(navHeight, garden.clientHeight - window.scrollY))
   })).toBeLessThan(1)
 }
 
@@ -85,7 +85,7 @@ test('landing, scroll morph, moving theme toggle, dialogs, and local-only assets
   const finalMode = (await mode.boundingBox())!
   expect(finalBrand.x).toBeCloseTo(1440 * 0.07, 0)
   expect(finalMode.x + finalMode.width).toBeCloseTo(1440 * 0.93, 0)
-  expect((await page.locator('[data-garden-surface]').boundingBox())!.height).toBe(76)
+  expect(await page.locator('[data-garden-surface]').evaluate((surface) => surface.getBoundingClientRect().bottom)).toBe(76)
   expect((await page.locator('#about').boundingBox())!.y).toBe(76)
   const portrait = (await page.locator('#about figure').boundingBox())!
   const heading = (await page.getByRole('heading', { level: 1 }).boundingBox())!

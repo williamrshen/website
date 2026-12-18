@@ -23,13 +23,14 @@ export class GardenScene {
   private target: CanvasRenderingContext2D
   private canvas: HTMLCanvasElement
   private world: World
-  private layers: { ground?: Layer; objects?: Layer; highlighted?: Layer } = {}
+  private layers: { ground?: Layer; objects?: Layer; base?: Layer; highlighted?: Layer } = {}
   private shapes: Shape[] | null = null
   private highlight: { link: string; ring: boolean } | null = null
   /** Turned off by tools that use clicks for something else (the dev editor). */
   linksEnabled = true
   private dpr = 1
   private view: { center: Point; span: number } | null = null
+  private viewDirty = false
   /** Development tools draw on top of each frame here, in CSS pixels. */
   afterRender?: (context: CanvasRenderingContext2D) => void
   private visibleTiles: Tile[] = []
@@ -82,17 +83,23 @@ export class GardenScene {
     drawBox(this.surface, x, y, z, width, depth, height, paint, palette, faces)
   }
 
-  resize() {
+  resize(): boolean {
     // CSS layout dimensions are independent of the scroll-driven transform.
-    this.width = this.canvas.clientWidth
-    this.height = this.canvas.clientHeight
-    const dpr = Math.min(window.devicePixelRatio || 1, 2)
-    this.dpr = dpr
+    const nextWidth = this.canvas.clientWidth
+    const nextHeight = this.canvas.clientHeight
+    const nextDpr = Math.min(window.devicePixelRatio || 1, 2)
+    if (!this.viewDirty && nextWidth === this.width && nextHeight === this.height && nextDpr === this.dpr && this.width > 0) {
+      return false
+    }
+    this.viewDirty = false
+    this.width = nextWidth
+    this.height = nextHeight
+    this.dpr = nextDpr
     this.layers = {}
     this.shapes = null
-    this.canvas.width = this.width * dpr
-    this.canvas.height = this.height * dpr
-    this.context.setTransform(dpr, 0, 0, dpr, 0, 0)
+    this.canvas.width = this.width * nextDpr
+    this.canvas.height = this.height * nextDpr
+    this.context.setTransform(nextDpr, 0, 0, nextDpr, 0, 0)
     if (this.view) {
       // Fit `span` tiles across the smaller side, with the ground point `center` in the middle.
       const { center, span } = this.view
@@ -104,11 +111,13 @@ export class GardenScene {
       this.origin = { x: this.width * 0.48, y: this.height * 0.59 + this.unit * 0.3 }
     }
     this.cullTiles()
+    return true
   }
 
   /** Frames a part of the world instead of the default hero framing (used by dev thumbnails). */
   setView(view: { center: Point; span: number } | null) {
     this.view = view
+    this.viewDirty = true
     this.resize()
   }
 
@@ -189,12 +198,13 @@ export class GardenScene {
   }
 
   /** Copies a cached layer onto the visible canvas pixel for pixel. */
-  private blit(layer: Layer) {
+  private blit(layer: Layer, replace = false) {
     const ctx = this.context
-    ctx.save()
     ctx.setTransform(1, 0, 0, 1, 0, 0)
+    if (replace) ctx.globalCompositeOperation = 'copy'
     ctx.drawImage(layer.canvas, 0, 0)
-    ctx.restore()
+    if (replace) ctx.globalCompositeOperation = 'source-over'
+    ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0)
   }
 
   /** Grass and grid lines; `pointer` brightens the tiles around it. */
@@ -325,21 +335,31 @@ export class GardenScene {
 
   render(time: number, palette: Palette, reducedMotion: boolean) {
     const ctx = this.context, unit = this.unit, layers = this.layers
-    ctx.clearRect(0, 0, this.width, this.height)
-    if (layers.ground?.palette !== palette) layers.ground = this.layer(palette, () => this.drawGround(palette, null))
-    this.blit(layers.ground)
-    if (this.pointer) this.relight(palette, this.pointer)
     const highlight = this.highlight
-    if (highlight) {
-      // A second cached copy of the objects with the linked ones lit, rebuilt only when that changes.
-      if (layers.highlighted?.palette !== palette || layers.highlighted.highlight !== highlight.link) {
-        layers.highlighted = { ...this.layer(palette, () => this.drawObjects(palette, highlight.link)), highlight: highlight.link }
+    if (!this.pointer && !highlight) {
+      // Common idle path: copy one pre-composited layer (ground + objects) with 'copy' to skip clearRect + blending.
+      if (layers.base?.palette !== palette) {
+        layers.base = this.layer(palette, () => {
+          this.drawGround(palette, null)
+          this.drawObjects(palette)
+        })
       }
-      this.blit(layers.highlighted)
-      if (highlight.ring) this.drawFocusRing(palette, highlight.link)
+      this.blit(layers.base, true)
     } else {
-      if (layers.objects?.palette !== palette) layers.objects = this.layer(palette, () => this.drawObjects(palette))
-      this.blit(layers.objects)
+      if (layers.ground?.palette !== palette) layers.ground = this.layer(palette, () => this.drawGround(palette, null))
+      this.blit(layers.ground, true)
+      if (this.pointer) this.relight(palette, this.pointer)
+      if (highlight) {
+        // A second cached copy of the objects with the linked ones lit, rebuilt only when that changes.
+        if (layers.highlighted?.palette !== palette || layers.highlighted.highlight !== highlight.link) {
+          layers.highlighted = { ...this.layer(palette, () => this.drawObjects(palette, highlight.link)), highlight: highlight.link }
+        }
+        this.blit(layers.highlighted)
+        if (highlight.ring) this.drawFocusRing(palette, highlight.link)
+      } else {
+        if (layers.objects?.palette !== palette) layers.objects = this.layer(palette, () => this.drawObjects(palette))
+        this.blit(layers.objects)
+      }
     }
 
     // Seasonal effect over everything; reduced motion freezes it at t = 0.

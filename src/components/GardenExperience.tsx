@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { contact } from '../data/contact'
 import { profile } from '../data/profile'
 import type { OpenDetail } from '../data/types'
@@ -12,9 +13,10 @@ type Props = {
   dialogOpen: boolean
   onToggleTheme: () => void
   onOpenDetail: OpenDetail
+  children?: ReactNode
 }
 
-export function GardenExperience({ evening, season, dialogOpen, onToggleTheme, onOpenDetail }: Props) {
+export function GardenExperience({ evening, season, dialogOpen, onToggleTheme, onOpenDetail, children }: Props) {
   const { experience, garden, canvas, targets, label, brand, mode, navigation, hint, cursor } = useGardenExperience(evening, season, dialogOpen, {
     target: styles.target,
   })
@@ -23,7 +25,17 @@ export function GardenExperience({ evening, season, dialogOpen, onToggleTheme, o
   return (
     <div className={styles.experience} ref={experience}>
       <header className={styles.header}>
-        <a className={styles.brand} ref={brand} href="#garden" aria-label={`${profile.name} home`}>
+        <a
+          className={styles.brand}
+          ref={brand}
+          href="#garden"
+          aria-label={`${profile.name} home`}
+          onClick={(event) => {
+            event.preventDefault()
+            window.scrollTo({ top: 0 })
+            if (location.hash) history.replaceState(history.state, '', location.pathname + location.search)
+          }}
+        >
           <Logo />{evening ? profile.alias : profile.wordmark}<span className={styles.brandDot}>.</span>
         </a>
         <button
@@ -65,8 +77,10 @@ export function GardenExperience({ evening, season, dialogOpen, onToggleTheme, o
           <a className={styles.hint} ref={hint} href="#about" aria-label="Scroll to introduction">
             <span className={styles.down} aria-hidden="true">↓</span>
           </a>
+          <div className={styles.edgeFade} aria-hidden="true" />
         </div>
       </section>
+      {children}
       <div className={styles.cursor} ref={cursor} data-garden-cursor aria-hidden="true" />
     </div>
   )

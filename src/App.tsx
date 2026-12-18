@@ -73,44 +73,45 @@ function App() {
         }}
         onOpenDetail={setActiveDetail}
         dialogOpen={activeDetail !== null}
-      />
-      <div className={styles.site}>
-        {hasMargins && (
-          <Suspense fallback={null}>
-            <Scenery evening={evening} season={season} onOpenDetail={setActiveDetail} />
-          </Suspense>
-        )}
-        <main>
-          <About onOpenDetail={setActiveDetail} />
-          <CardSection
-            id="experience"
-            title="where i've worked"
-            meta="EXPERIENCE /"
-            items={experience}
-            itemNoun="roles"
-            onOpenDetail={setActiveDetail}
-            layout="panel"
+      >
+        <div className={styles.site}>
+          {hasMargins && (
+            <Suspense fallback={null}>
+              <Scenery evening={evening} season={season} onOpenDetail={setActiveDetail} />
+            </Suspense>
+          )}
+          <main>
+            <About onOpenDetail={setActiveDetail} />
+            <CardSection
+              id="experience"
+              title="where i've worked"
+              meta="EXPERIENCE /"
+              items={experience}
+              itemNoun="roles"
+              onOpenDetail={setActiveDetail}
+              layout="panel"
+            />
+            <CardSection
+              id="work"
+              title="what i've grown"
+              meta="PROJECTS /"
+              items={projects}
+              itemNoun="projects"
+              onOpenDetail={setActiveDetail}
+              layout="panel"
+              mirrored
+            />
+            <HobbySection />
+          </main>
+          <Footer
+            season={season}
+            onSelectSeason={(next) => {
+              setSeason(next)
+              try { sessionStorage.setItem(SEASON_KEY, next) } catch { /* ignore */ }
+            }}
           />
-          <CardSection
-            id="work"
-            title="what i've grown"
-            meta="PROJECTS /"
-            items={projects}
-            itemNoun="projects"
-            onOpenDetail={setActiveDetail}
-            layout="panel"
-            mirrored
-          />
-          <HobbySection />
-        </main>
-        <Footer
-          season={season}
-          onSelectSeason={(next) => {
-            setSeason(next)
-            try { sessionStorage.setItem(SEASON_KEY, next) } catch { /* ignore */ }
-          }}
-        />
-      </div>
+        </div>
+      </GardenExperience>
       <div className={styles.grain} aria-hidden="true" />
       <DetailDialog detail={activeDetail} onClose={() => setActiveDetail(null)} />
     </div>

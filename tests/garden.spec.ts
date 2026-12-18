@@ -137,7 +137,7 @@ test.describe('with motion', () => {
         await new Promise((resolve) => setTimeout(resolve, 500))
         return { ...counts }
       })
-      const frames = counts.drawImage / 2
+      const frames = counts.drawImage
       expect(frames).toBeGreaterThan(5)
       // Leaves are one polygon each, blooms a few small boxes, snow only rectangles; the scene itself is cached.
       expect(counts.fill / frames).toBeLessThan(140)
