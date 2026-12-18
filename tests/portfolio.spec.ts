@@ -1,9 +1,19 @@
-import { expect, test, type Page } from '@playwright/test'
+import AxeBuilder from '@axe-core/playwright'
+import { expect, test as base, type Page } from '@playwright/test'
 import cubingSnapshot from '../src/data/generated/cubing.json' with { type: 'json' }
 import mcsrSnapshot from '../src/data/generated/mcsr.json' with { type: 'json' }
 import tetrioSnapshot from '../src/data/generated/tetrio.json' with { type: 'json' }
 import { contactLinks } from '../src/data/contact'
 import { experienceEntries } from '../src/data/experienceEntries'
+
+const test = base.extend({
+  page: async ({ page }, run) => {
+    const errors: string[] = []
+    page.on('pageerror', (error) => errors.push(error.message))
+    await run(page)
+    expect(errors, 'unexpected uncaught page errors').toEqual([])
+  },
+})
 
 test.beforeEach(async ({ page }) => {
   // Theme interactions start from an explicit preference, independent of the clock.
@@ -233,7 +243,7 @@ test('experience shows three roles, expands to all, and shows role details in a 
   await expect(sunLife).toBeFocused()
 })
 
-test('projects show three at a time, expand to all five, and show project details in a side panel', async ({ page }) => {
+test('projects show three at a time, expand to all six, and show project details in a side panel', async ({ page }) => {
   await page.goto('/')
   await scrollTo(page, await collapseDistance(page))
   await page.getByRole('navigation').getByRole('link', { name: 'projects', exact: true }).click()
@@ -700,3 +710,32 @@ test("#section/<id> links open the card's side panel, on load and when followed"
   await expect(project).toHaveCount(0)
   await expect(page).toHaveURL(/\/$/)
 })
+
+for (const theme of ['daylight', 'evening'] as const) {
+  test(`full page, panels, dialog, and 404 pass axe checks in ${theme}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.addInitScript((value) => localStorage.setItem('theme', value), theme)
+    await page.goto('/')
+    await scrollTo(page, await collapseDistance(page))
+    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
+
+    await page.locator('#experience').getByRole('button', { name: /Geotab/ }).click()
+    await expect(page.locator('#experience [role="region"]')).toBeVisible()
+    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
+
+    await page.locator('#hobbies').getByRole('button', { name: /TETR\.IO/ }).click()
+    const hobbyPanel = page.locator('#hobbies [role="region"]')
+    await hobbyPanel.getByRole('button', { name: 'tetra league tr history', exact: true }).click()
+    await expect(hobbyPanel.getByRole('figure', { name: 'tetra league tr history' })).toBeVisible()
+    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
+
+    await page.getByRole('navigation').getByRole('button', { name: 'contact', exact: true }).click()
+    await expect(page.getByRole('dialog')).toBeVisible()
+    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
+    await page.keyboard.press('Escape')
+
+    await page.goto('/not/a/page')
+    await expect(page.locator('html')).toHaveAttribute('data-theme', theme)
+    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
+  })
+}
