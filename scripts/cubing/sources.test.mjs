@@ -4,7 +4,7 @@ import test from 'node:test'
 import LZString from 'lz-string'
 import { fetchBackup, normalizePractice } from './cstimer.mjs'
 import { normalizeOfficial } from './wca.mjs'
-import { refreshSnapshot, validateConfig, validateSnapshot } from './snapshot.mjs'
+import { refreshSnapshot, summarizeSnapshot, validateConfig, validateSnapshot } from './snapshot.mjs'
 
 const config = JSON.parse(await readFile(new URL('../../config/cubing.json', import.meta.url), 'utf8'))
 const now = '2026-10-12T04:17:00.000Z'
@@ -224,4 +224,10 @@ test('invalid fetched metadata is not allowed to replace the last-good source', 
   })
   assert.deepEqual(result.snapshot.sources.official, previous.sources.official)
   assert.equal(result.warnings.length, 1)
+})
+
+test('cubing summary matches the published cubing snapshot', async () => {
+  const published = JSON.parse(await readFile(new URL('../../src/data/generated/cubing.json', import.meta.url), 'utf8'))
+  const summary = JSON.parse(await readFile(new URL('../../src/data/generated/cubing-summary.json', import.meta.url), 'utf8'))
+  assert.deepEqual(summary, summarizeSnapshot(published, config))
 })

@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "wcaId": "2016SHEN13",
+  "featuredEvent": "333",
+  "stats": [
+    {
+      "label": "Single · official",
+      "value": "8.15s"
+    },
+    {
+      "label": "average · Ao5",
+      "value": "8.79s"
+    }
+  ]
+}

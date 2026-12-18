@@ -116,3 +116,35 @@ export async function refreshSnapshot({ previous, config, loadOfficial, loadPrac
   snapshot.generatedAt = now
   return { snapshot: validateSnapshot(snapshot, config), warnings }
 }
+
+function formatRecordTime(record) {
+  if (!record) return '—'
+  const decimals = record.precisionMs === 1 ? 3 : 2
+  const ticksPerSecond = decimals === 3 ? 1000 : 100
+  const ticks = Math.round(record.timeMs / (1000 / ticksPerSecond))
+  const minutes = Math.floor(ticks / (60 * ticksPerSecond))
+  const seconds = (ticks % (60 * ticksPerSecond)) / ticksPerSecond
+  return minutes
+    ? `${minutes}:${seconds.toFixed(decimals).padStart(decimals + 3, '0')}`
+    : `${seconds.toFixed(decimals)}s`
+}
+
+/** Tiny featured-event summary for the Speedcubing tile, so the full snapshot loads on demand. */
+export function summarizeSnapshot(snapshot, config) {
+  const eventId = config.featuredEvent
+  const event = config.events[eventId]
+  const bests = snapshot.sources.official.events[eventId]
+  const averageKind = bests?.average?.kind ?? event.averageKind
+  const averageLabel = averageKind === 'custom' ? 'custom Ao5'
+    : averageKind === 'mo3' ? 'mean · Mo3'
+      : averageKind === 'ao5' ? 'average · Ao5' : 'average'
+  return {
+    schemaVersion: 1,
+    wcaId: snapshot.wcaId,
+    featuredEvent: eventId,
+    stats: [
+      { label: 'Single · official', value: formatRecordTime(bests?.single) },
+      { label: averageLabel, value: formatRecordTime(bests?.average) },
+    ],
+  }
+}

@@ -1,6 +1,7 @@
 // Static sample copied once from the old site's stats snapshot (2026-10-02T16:00:42.073Z).
 // Table tennis uses these sample numbers. TETR.IO, MCSR Ranked, and speedcubing come from generated snapshots.
 // Histories are downsampled to at most 36 points.
+import cubingSummary from './generated/cubing-summary.json'
 import mcsr from './generated/mcsr.json'
 import tetrio from './generated/tetrio.json'
 import type { Hobby } from './types'
@@ -78,10 +79,7 @@ export const hobbies: Hobby[] = [
     // "×" rather than "x": the eyebrow is uppercased, which would turn "3x3" into "3X3".
     eyebrow: '3×3 Main',
     blurb: 'Been cubing since 2012! Started with a Rubik\'s brand cube and truly started speedcubing in 2015. A 3×3 main through and through. Trying to learn some more events now!',
-    stats: [
-      { label: '3×3 single', value: '—' },
-      { label: '3×3 average', value: '—' },
-    ],
-    link: { label: 'View WCA profile', href: 'https://www.worldcubeassociation.org/persons/2016SHEN13' },
+    stats: cubingSummary.stats,
+    link: { label: 'View WCA profile', href: `https://www.worldcubeassociation.org/persons/${cubingSummary.wcaId}` },
   },
 ]

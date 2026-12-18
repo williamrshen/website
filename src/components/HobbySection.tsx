@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import mcsrIcon from '../assets/hobbies/mcsr.svg'
 import speedcubingIcon from '../assets/hobbies/speedcubing.svg'
 import tableTennisIcon from '../assets/hobbies/table-tennis.svg'
@@ -42,7 +42,6 @@ const toDetail = (hobby: Hobby): Detail => ({
 })
 
 export function HobbySection() {
-  const sectionRef = useRef<HTMLElement>(null)
   const [cubing, setCubing] = useState<CubingBundle | null>(null)
   const [cubingError, setCubingError] = useState(false)
   const [cubingAttempt, setCubingAttempt] = useState(0)
@@ -61,35 +60,24 @@ export function HobbySection() {
   const { selected, split: isSplit, itemsRef, panelRef } = panel
   const isCubing = selected?.id === 'speedcubing'
 
-  // The cubing snapshot and progression charts live in their own chunk; fetch it once the
-  // section nears the screen (or right away if Speedcubing is opened directly).
+  // The full cubing snapshot and progression charts live in their own chunk; only fetch it
+  // when Speedcubing is opened (the tile itself reads the tiny generated summary).
   useEffect(() => {
-    if (cubing) return
+    if (cubing || (!isCubing && cubingAttempt === 0)) return
     let active = true
-    const fetchNow = () => {
+    void loadCubing().then((module) => {
+      if (!active) return
       setCubingError(false)
-      void loadCubing().then((module) => {
-        if (!active) return
-        setCubing(module)
-        setCubingEvent((current) => current || module.featuredCubingEvent)
-      }).catch(() => {
-        if (active) setCubingError(true)
-      })
-    }
-    if (isCubing || cubingAttempt > 0) { fetchNow(); return () => { active = false } }
-    const element = sectionRef.current
-    if (!element) return
-    const observer = new IntersectionObserver((entries) => {
-      if (!entries.some((entry) => entry.isIntersecting)) return
-      observer.disconnect()
-      fetchNow()
-    }, { rootMargin: '80% 0px' })
-    observer.observe(element)
-    return () => { active = false; observer.disconnect() }
+      setCubing(module)
+      setCubingEvent((current) => current || module.featuredCubingEvent)
+    }).catch(() => {
+      if (active) setCubingError(true)
+    })
+    return () => { active = false }
   }, [cubing, isCubing, cubingAttempt])
 
   return (
-    <section className={styles.section} ref={sectionRef} id="hobbies" aria-labelledby="hobbies-heading">
+    <section className={styles.section} id="hobbies" aria-labelledby="hobbies-heading">
       <div className={styles.heading}>
         <h2 id="hobbies-heading">when i've time</h2>
         <span>HOBBIES /</span>
@@ -149,7 +137,7 @@ export function HobbySection() {
                 <button
                   type="button"
                   className={styles.retry}
-                  onClick={() => setCubingAttempt((attempt) => attempt + 1)}
+                  onClick={() => { setCubingError(false); setCubingAttempt((attempt) => attempt + 1) }}
                 >
                   Retry loading stats
                 </button>
