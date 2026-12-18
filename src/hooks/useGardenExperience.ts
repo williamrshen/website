@@ -41,8 +41,10 @@ export function useGardenExperience(evening: boolean, season: Season, dialogOpen
     const scene = context ? new GardenScene(canvasElement, context, gardenConfig) : null
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
     const pointerQuery = window.matchMedia('(pointer: fine)')
+    const cssScrollDriven = typeof CSS !== 'undefined' && CSS.supports('animation-timeline', 'scroll()')
     let night = initial.current.evening, modalOpen = initial.current.dialogOpen, progress = 0, visibleHeight = 0
     let width = 0, height = 0, navHeight = 76, gardenHeight = 0, brandWidth = 0, modeWidth = 0
+    let brandStart = 0, brandEnd = 0, modeStart = 0, modeEnd = 0
     let frame = 0, scrollTimer = 0, scrolling = false, cursorVisible = false
     let navReady: boolean | null = null, hintInert: boolean | null = null, canvasHidden: boolean | null = null
 
@@ -85,6 +87,17 @@ export function useGardenExperience(evening: boolean, season: Season, dialogOpen
     const measureHeader = () => {
       brandWidth = brandElement.offsetWidth
       modeWidth = modeElement.offsetWidth
+      const brandInset = width * (width <= 680 ? 0.06 : 0.07)
+      const gap = width <= 680 ? 10 : 18
+      // Brand and toggle start centered as one group, then split to the bar edges.
+      brandStart = -(modeWidth + gap) / 2
+      brandEnd = brandInset - (width - brandWidth) / 2
+      modeStart = brandWidth / 2 + gap + brandStart
+      modeEnd = width / 2 - brandInset - modeWidth
+      root.style.setProperty('--brand-start', `${brandStart}px`)
+      root.style.setProperty('--brand-end', `${brandEnd}px`)
+      root.style.setProperty('--mode-start', `${modeStart}px`)
+      root.style.setProperty('--mode-end', `${modeEnd}px`)
     }
     const measureLayout = () => {
       navHeight = parseFloat(getComputedStyle(root).getPropertyValue('--nav-height')) || 76
@@ -95,33 +108,29 @@ export function useGardenExperience(evening: boolean, season: Season, dialogOpen
       const collapse = Math.max(1, gardenHeight - navHeight)
       const scrollY = window.scrollY
       progress = clamp(scrollY / collapse)
-      const eased = smooth(progress)
-      const stuckOffset = Math.min(scrollY, collapse)
       visibleHeight = Math.max(navHeight, gardenHeight - scrollY)
-      const brandInset = width * (width <= 680 ? 0.06 : 0.07)
-      const gap = width <= 680 ? 10 : 18
-      // Brand and toggle start centered as one group, then split to the bar edges.
-      const brandStart = -(modeWidth + gap) / 2
-      const brandEnd = brandInset - (width - brandWidth) / 2
-      const modeStart = brandWidth / 2 + gap + brandStart
-      const modeEnd = width / 2 - brandInset - modeWidth
       const fadeAmount = smooth(progress / 0.08) * (1 - smooth((progress - 0.3) / 0.35))
-      const headerOffset = ((width <= 680 ? 104 : 132) - navHeight) * 0.5 * (1 - eased)
-      const properties: Record<string, string | number> = {
-        // Once scrolling, the garden's bottom edge fades into the page until it becomes the bar.
-        '--edge-fade': `${64 * fadeAmount}px`,
-        '--fade-opacity': fadeAmount,
-        '--header-y': `${headerOffset}px`,
-        '--brand-x': `${brandStart + (brandEnd - brandStart) * eased}px`,
-        '--mode-x': `${modeStart + (modeEnd - modeStart) * eased}px`,
-        '--scene-scale': 1 - 0.88 * eased,
-        '--scene-y': `${stuckOffset + (navHeight / 2 - height * 0.5 * 0.12) * eased + height * 0.04 * Math.sin(progress * Math.PI)}px`,
-        '--scene-opacity': 1 - smooth((progress - 0.48) / 0.49),
-        '--bar-opacity': smooth((progress - 0.42) / 0.58),
-        '--hint-opacity': 1 - smooth(progress / 0.18),
-        '--nav-opacity': smooth((progress - 0.8) / 0.2),
+      root.style.setProperty('--edge-fade', `${64 * fadeAmount}px`)
+      if (!cssScrollDriven) {
+        const eased = smooth(progress)
+        const stuckOffset = Math.min(scrollY, collapse)
+        const headerOffset = ((width <= 680 ? 104 : 132) - navHeight) * 0.5 * (1 - eased)
+        const properties: Record<string, string | number> = {
+          '--fade-opacity': fadeAmount,
+          '--header-y': `${headerOffset}px`,
+          '--brand-x': `${brandStart + (brandEnd - brandStart) * eased}px`,
+          '--mode-x': `${modeStart + (modeEnd - modeStart) * eased}px`,
+          '--scene-scale': 1 - 0.88 * eased,
+          '--scene-y': `${stuckOffset + (navHeight / 2 - height * 0.5 * 0.12) * eased + height * 0.04 * Math.sin(progress * Math.PI)}px`,
+          '--scene-opacity': 1 - smooth((progress - 0.48) / 0.49),
+          '--bar-opacity': smooth((progress - 0.42) / 0.58),
+          '--hint-opacity': 1 - smooth(progress / 0.18),
+          '--nav-opacity': smooth((progress - 0.8) / 0.2),
+        }
+        for (const [property, value] of Object.entries(properties)) root.style.setProperty(property, String(value))
+      } else if (motionQuery.matches) {
+        root.style.setProperty('--scene-opacity', String(1 - smooth((progress - 0.48) / 0.49)))
       }
-      for (const [property, value] of Object.entries(properties)) root.style.setProperty(property, String(value))
       const nextNavReady = progress > 0.8
       if (nextNavReady !== navReady) {
         navReady = nextNavReady

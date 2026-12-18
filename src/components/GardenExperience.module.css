@@ -2,8 +2,12 @@
   --edge-fade: 0px;
   --fade-opacity: 0;
   --header-y: 28px;
+  --brand-start: 0px;
+  --brand-end: 0px;
   --brand-x: 0px;
   --mode-width: 96px;
+  --mode-start: 95px;
+  --mode-end: 95px;
   --mode-x: 95px;
   --bar-opacity: 0;
   --scene-opacity: 1;
@@ -259,7 +263,101 @@
   .navigation { gap: 7px; font-size: 10.5px; }
 }
 
+/*
+ * Compositor-thread scroll morph for browsers with CSS Scroll-Driven Animations.
+ * Keeps the garden's shrink/fade locked to sticky scroll at native 60/120fps with zero JS lag;
+ * browsers without animation-timeline fall back to the CSS variables updated in useGardenExperience.
+ */
+@keyframes gardenScene {
+  0% { transform: translateY(0px) scale(1); opacity: 1; }
+  10% { transform: translateY(calc(11.068svh - 6.54px)) scale(0.9754); opacity: 1; }
+  20% { transform: translateY(calc(21.727svh - 11.25px)) scale(0.9085); opacity: 1; }
+  30% { transform: translateY(calc(31.94svh - 14.59px)) scale(0.8099); opacity: 1; }
+  40% { transform: translateY(calc(41.692svh - 17.02px)) scale(0.6902); opacity: 1; }
+  50% { transform: translateY(calc(51svh - 19px)) scale(0.56); opacity: 0.9951; }
+  60% { transform: translateY(calc(59.916svh - 20.98px)) scale(0.4298); opacity: 0.8495; }
+  70% { transform: translateY(calc(68.532svh - 23.41px)) scale(0.3101); opacity: 0.5763; }
+  80% { transform: translateY(calc(76.975svh - 26.75px)) scale(0.2115); opacity: 0.2776; }
+  90% { transform: translateY(calc(85.404svh - 31.46px)) scale(0.1446); opacity: 0.0554; }
+  100% { transform: translateY(calc(94svh - 38px)) scale(0.12); opacity: 0; }
+}
+
+@keyframes gardenSceneMobile {
+  0% { transform: translateY(0px) scale(1); opacity: 1; }
+  10% { transform: translateY(calc(11.068svh - 6.19px)) scale(0.9754); opacity: 1; }
+  20% { transform: translateY(calc(21.727svh - 10.66px)) scale(0.9085); opacity: 1; }
+  30% { transform: translateY(calc(31.94svh - 13.82px)) scale(0.8099); opacity: 1; }
+  40% { transform: translateY(calc(41.692svh - 16.13px)) scale(0.6902); opacity: 1; }
+  50% { transform: translateY(calc(51svh - 18px)) scale(0.56); opacity: 0.9951; }
+  60% { transform: translateY(calc(59.916svh - 19.87px)) scale(0.4298); opacity: 0.8495; }
+  70% { transform: translateY(calc(68.532svh - 22.18px)) scale(0.3101); opacity: 0.5763; }
+  80% { transform: translateY(calc(76.975svh - 25.34px)) scale(0.2115); opacity: 0.2776; }
+  90% { transform: translateY(calc(85.404svh - 29.81px)) scale(0.1446); opacity: 0.0554; }
+  100% { transform: translateY(calc(94svh - 36px)) scale(0.12); opacity: 0; }
+}
+
+@keyframes gardenBar {
+  0%, 42% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes gardenEdgeFade {
+  0% { opacity: 0; }
+  8%, 30% { opacity: 1; }
+  65%, 100% { opacity: 0; }
+}
+
+@keyframes gardenHint {
+  0% { opacity: 1; }
+  18%, 100% { opacity: 0; }
+}
+
+@keyframes gardenNav {
+  0%, 80% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes gardenHeader {
+  from { transform: translateY(28px); }
+  to { transform: translateY(0px); }
+}
+
+@keyframes gardenHeaderMobile {
+  from { transform: translateY(16px); }
+  to { transform: translateY(0px); }
+}
+
+@keyframes gardenBrand {
+  from { transform: translateX(var(--brand-start)); }
+  to { transform: translateX(var(--brand-end)); }
+}
+
+@keyframes gardenMode {
+  from { transform: translateX(var(--mode-start)); }
+  to { transform: translateX(var(--mode-end)); }
+}
+
+@supports (animation-timeline: scroll()) {
+  .world, .targets, .surface::after, .edgeFade, .hint, .navigation, .header, .brand, .mode {
+    animation-timeline: scroll(root block);
+    animation-range: 0px calc(100svh - var(--nav-height));
+  }
+  .world, .targets { animation-name: gardenScene; animation-timing-function: linear; animation-fill-mode: both; }
+  .surface::after { animation-name: gardenBar; animation-timing-function: ease-in-out; animation-fill-mode: both; }
+  .edgeFade { animation-name: gardenEdgeFade; animation-timing-function: ease-in-out; animation-fill-mode: both; }
+  .hint { animation-name: gardenHint; animation-timing-function: ease-in-out; animation-fill-mode: both; }
+  .navigation { animation-name: gardenNav; animation-timing-function: ease-in-out; animation-fill-mode: both; }
+  .header { animation-name: gardenHeader; animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1); animation-fill-mode: both; }
+  .brand { animation-name: gardenBrand; animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1); animation-fill-mode: both; }
+  .mode { animation-name: gardenMode; animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1); animation-fill-mode: both; }
+
+  @media (max-width: 680px) {
+    .world, .targets { animation-name: gardenSceneMobile; }
+    .header { animation-name: gardenHeaderMobile; }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .world, .targets { transform: none; will-change: auto; }
+  .world, .targets { animation: none; transform: none; opacity: var(--scene-opacity); will-change: auto; }
   .label { transition: none; }
 }
