@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "wcaId": "2016SHEN13",
-  "generatedAt": "2026-12-14T20:56:50.327Z",
+  "generatedAt": "2026-12-21T11:51:52.841Z",
   "sources": {
     "official": {
-      "fetchedAt": "2026-12-14T20:56:50.327Z",
-      "exportDate": "2026-12-14T00:30:25Z",
+      "fetchedAt": "2026-12-21T11:51:52.841Z",
+      "exportDate": "2026-12-20T00:30:13Z",
       "country": "CA",
       "competitionCount": 6,
       "events": {
@@ -14,8 +14,8 @@
             "timeMs": 2820,
             "precisionMs": 10,
             "rank": {
-              "world": 23700,
-              "continent": 6528,
+              "world": 23740,
+              "continent": 6531,
               "country": 835
             }
           },
@@ -23,8 +23,8 @@
             "timeMs": 3640,
             "precisionMs": 10,
             "rank": {
-              "world": 10206,
-              "continent": 2831,
+              "world": 10230,
+              "continent": 2832,
               "country": 377
             },
             "kind": "ao5"
@@ -89,8 +89,8 @@
             "timeMs": 8150,
             "precisionMs": 10,
             "rank": {
-              "world": 9125,
-              "continent": 2355,
+              "world": 9150,
+              "continent": 2357,
               "country": 314
             }
           },
@@ -98,9 +98,9 @@
             "timeMs": 8790,
             "precisionMs": 10,
             "rank": {
-              "world": 4015,
-              "continent": 1077,
-              "country": 146
+              "world": 4022,
+              "continent": 1079,
+              "country": 147
             },
             "kind": "ao5"
           },
@@ -202,18 +202,18 @@
             "timeMs": 37080,
             "precisionMs": 10,
             "rank": {
-              "world": 7688,
-              "continent": 1845,
-              "country": 213
+              "world": 7714,
+              "continent": 1855,
+              "country": 214
             }
           },
           "average": {
             "timeMs": 42690,
             "precisionMs": 10,
             "rank": {
-              "world": 7601,
-              "continent": 1847,
-              "country": 213
+              "world": 7620,
+              "continent": 1852,
+              "country": 214
             },
             "kind": "ao5"
           },
@@ -286,7 +286,7 @@
             "timeMs": 271750,
             "precisionMs": 10,
             "rank": {
-              "world": 9345,
+              "world": 9358,
               "continent": 2115,
               "country": 271
             }
@@ -322,8 +322,8 @@
             "timeMs": 19110,
             "precisionMs": 10,
             "rank": {
-              "world": 13819,
-              "continent": 3284,
+              "world": 13842,
+              "continent": 3288,
               "country": 401
             }
           },
@@ -331,7 +331,7 @@
             "timeMs": 20930,
             "precisionMs": 10,
             "rank": {
-              "world": 9346,
+              "world": 9367,
               "continent": 2217,
               "country": 281
             },
@@ -378,8 +378,8 @@
             "timeMs": 49590,
             "precisionMs": 10,
             "rank": {
-              "world": 32526,
-              "continent": 11032,
+              "world": 32617,
+              "continent": 11056,
               "country": 1045
             }
           },
@@ -414,8 +414,8 @@
             "timeMs": 5690,
             "precisionMs": 10,
             "rank": {
-              "world": 23656,
-              "continent": 6251,
+              "world": 23700,
+              "continent": 6269,
               "country": 737
             }
           },
@@ -423,8 +423,8 @@
             "timeMs": 9320,
             "precisionMs": 10,
             "rank": {
-              "world": 27293,
-              "continent": 7190,
+              "world": 27341,
+              "continent": 7197,
               "country": 895
             },
             "kind": "ao5"
@@ -470,8 +470,8 @@
             "timeMs": 5070,
             "precisionMs": 10,
             "rank": {
-              "world": 14102,
-              "continent": 3902,
+              "world": 14138,
+              "continent": 3907,
               "country": 436
             }
           },
@@ -479,8 +479,8 @@
             "timeMs": 7510,
             "precisionMs": 10,
             "rank": {
-              "world": 11624,
-              "continent": 3087,
+              "world": 11645,
+              "continent": 3089,
               "country": 368
             },
             "kind": "ao5"
@@ -526,8 +526,8 @@
             "timeMs": 35000,
             "precisionMs": 10,
             "rank": {
-              "world": 15257,
-              "continent": 4943,
+              "world": 15271,
+              "continent": 4951,
               "country": 538
             }
           },
@@ -535,8 +535,8 @@
             "timeMs": 39460,
             "precisionMs": 10,
             "rank": {
-              "world": 12407,
-              "continent": 4026,
+              "world": 12423,
+              "continent": 4033,
               "country": 428
             },
             "kind": "ao5"
@@ -580,7 +580,7 @@
       }
     },
     "unofficial": {
-      "fetchedAt": "2026-12-14T20:56:50.327Z",
+      "fetchedAt": "2026-12-21T11:51:52.841Z",
       "events": {
         "222": {
           "single": {
@@ -1252,7 +1252,7 @@
             "precisionMs": 10,
             "kind": "ao5"
           },
-          "solveCount": 72923,
+          "solveCount": 73947,
           "sessionCount": 1,
           "extras": {
             "mo3": {
@@ -1276,40 +1276,40 @@
               "kind": "ao12"
             },
             "ao50": {
-              "timeMs": 8547.727272727272,
-              "startSolveNumber": 64302,
-              "endSolveNumber": 64351,
-              "startTimestamp": 1791406821,
-              "endTimestamp": 1791407783,
+              "timeMs": 8514.772727272728,
+              "startSolveNumber": 73336,
+              "endSolveNumber": 73385,
+              "startTimestamp": 1797391928,
+              "endTimestamp": 1797392838,
               "sessionName": "3x3",
               "precisionMs": 10,
               "kind": "ao50"
             },
             "ao100": {
-              "timeMs": 8720.888888888889,
-              "startSolveNumber": 64274,
-              "endSolveNumber": 64373,
-              "startTimestamp": 1791406142,
-              "endTimestamp": 1791408220,
+              "timeMs": 8620.333333333334,
+              "startSolveNumber": 73335,
+              "endSolveNumber": 73434,
+              "startTimestamp": 1797391910,
+              "endTimestamp": 1797393748,
               "sessionName": "3x3",
               "precisionMs": 10,
               "kind": "ao100"
             },
             "ao1000": {
-              "timeMs": 9034.922222222222,
-              "startSolveNumber": 71842,
-              "endSolveNumber": 72841,
-              "startTimestamp": 1796605640,
-              "endTimestamp": 1796869873,
+              "timeMs": 9027.666666666666,
+              "startSolveNumber": 71988,
+              "endSolveNumber": 72987,
+              "startTimestamp": 1796683056,
+              "endTimestamp": 1797216746,
               "sessionName": "3x3",
               "precisionMs": 10,
               "kind": "ao1000"
             }
           },
           "sessionAverage": {
-            "timeMs": 9855.369499334915,
+            "timeMs": 9846.81717987207,
             "precisionMs": 10,
-            "validSolveCount": 72923
+            "validSolveCount": 73947
           },
           "progression": {
             "single": {
@@ -3363,6 +3363,28 @@
                   "sessionName": "3x3",
                   "precisionMs": 10,
                   "kind": "ao50"
+                },
+                {
+                  "timeMs": 8518.40909090909,
+                  "startSolveNumber": 73333,
+                  "endSolveNumber": 73382,
+                  "startTimestamp": 1797391869,
+                  "endTimestamp": 1797392786,
+                  "timestamp": 1797392786,
+                  "sessionName": "3x3",
+                  "precisionMs": 10,
+                  "kind": "ao50"
+                },
+                {
+                  "timeMs": 8514.772727272728,
+                  "startSolveNumber": 73336,
+                  "endSolveNumber": 73385,
+                  "startTimestamp": 1797391928,
+                  "endTimestamp": 1797392838,
+                  "timestamp": 1797392838,
+                  "sessionName": "3x3",
+                  "precisionMs": 10,
+                  "kind": "ao50"
                 }
               ]
             },
@@ -4928,6 +4950,105 @@
                   "startTimestamp": 1791406142,
                   "endTimestamp": 1791408220,
                   "timestamp": 1791408220,
+                  "sessionName": "3x3",
+                  "precisionMs": 10,
+                  "kind": "ao100"
+                },
+                {
+                  "timeMs": 8718.777777777777,
+                  "startSolveNumber": 73313,
+                  "endSolveNumber": 73412,
+                  "startTimestamp": 1797390367,
+                  "endTimestamp": 1797393352,
+                  "timestamp": 1797393352,
+                  "sessionName": "3x3",
+                  "precisionMs": 10,
+                  "kind": "ao100"
+                },
+                {
+                  "timeMs": 8703.333333333334,
+                  "startSolveNumber": 73316,
+                  "endSolveNumber": 73415,
+                  "startTimestamp": 1797390433,
+                  "endTimestamp": 1797393406,
+                  "timestamp": 1797393406,
+                  "sessionName": "3x3",
+                  "precisionMs": 10,
+                  "kind": "ao100"
+                },
+                {
+                  "timeMs": 8693,
+                  "startSolveNumber": 73318,
+                  "endSolveNumber": 73417,
+                  "startTimestamp": 1797390963,
+                  "endTimestamp": 1797393441,
+                  "timestamp": 1797393441,
+                  "sessionName": "3x3",
+                  "precisionMs": 10,
+                  "kind": "ao100"
+                },
+                {
+                  "timeMs": 8684.222222222223,
+                  "startSolveNumber": 73319,
+                  "endSolveNumber": 73418,
+                  "startTimestamp": 1797391101,
+                  "endTimestamp": 1797393457,
+                  "timestamp": 1797393457,
+                  "sessionName": "3x3",
+                  "precisionMs": 10,
+                  "kind": "ao100"
+                },
+                {
+                  "timeMs": 8678.666666666666,
+                  "startSolveNumber": 73323,
+                  "endSolveNumber": 73422,
+                  "startTimestamp": 1797391314,
+                  "endTimestamp": 1797393525,
+                  "timestamp": 1797393525,
+                  "sessionName": "3x3",
+                  "precisionMs": 10,
+                  "kind": "ao100"
+                },
+                {
+                  "timeMs": 8660.777777777777,
+                  "startSolveNumber": 73326,
+                  "endSolveNumber": 73425,
+                  "startTimestamp": 1797391699,
+                  "endTimestamp": 1797393578,
+                  "timestamp": 1797393578,
+                  "sessionName": "3x3",
+                  "precisionMs": 10,
+                  "kind": "ao100"
+                },
+                {
+                  "timeMs": 8650,
+                  "startSolveNumber": 73333,
+                  "endSolveNumber": 73432,
+                  "startTimestamp": 1797391869,
+                  "endTimestamp": 1797393715,
+                  "timestamp": 1797393715,
+                  "sessionName": "3x3",
+                  "precisionMs": 10,
+                  "kind": "ao100"
+                },
+                {
+                  "timeMs": 8641.333333333334,
+                  "startSolveNumber": 73334,
+                  "endSolveNumber": 73433,
+                  "startTimestamp": 1797391886,
+                  "endTimestamp": 1797393731,
+                  "timestamp": 1797393731,
+                  "sessionName": "3x3",
+                  "precisionMs": 10,
+                  "kind": "ao100"
+                },
+                {
+                  "timeMs": 8620.333333333334,
+                  "startSolveNumber": 73335,
+                  "endSolveNumber": 73434,
+                  "startTimestamp": 1797391910,
+                  "endTimestamp": 1797393748,
+                  "timestamp": 1797393748,
                   "sessionName": "3x3",
                   "precisionMs": 10,
                   "kind": "ao100"
@@ -15043,6 +15164,83 @@
                   "startTimestamp": 1796605640,
                   "endTimestamp": 1796869873,
                   "timestamp": 1796869873,
+                  "sessionName": "3x3",
+                  "precisionMs": 10,
+                  "kind": "ao1000"
+                },
+                {
+                  "timeMs": 9034.822222222223,
+                  "startSolveNumber": 71930,
+                  "endSolveNumber": 72929,
+                  "startTimestamp": 1796681801,
+                  "endTimestamp": 1797215370,
+                  "timestamp": 1797215370,
+                  "sessionName": "3x3",
+                  "precisionMs": 10,
+                  "kind": "ao1000"
+                },
+                {
+                  "timeMs": 9032.166666666666,
+                  "startSolveNumber": 71931,
+                  "endSolveNumber": 72930,
+                  "startTimestamp": 1796681862,
+                  "endTimestamp": 1797215388,
+                  "timestamp": 1797215388,
+                  "sessionName": "3x3",
+                  "precisionMs": 10,
+                  "kind": "ao1000"
+                },
+                {
+                  "timeMs": 9030.488888888889,
+                  "startSolveNumber": 71938,
+                  "endSolveNumber": 72937,
+                  "startTimestamp": 1796681993,
+                  "endTimestamp": 1797215540,
+                  "timestamp": 1797215540,
+                  "sessionName": "3x3",
+                  "precisionMs": 10,
+                  "kind": "ao1000"
+                },
+                {
+                  "timeMs": 9030.355555555556,
+                  "startSolveNumber": 71939,
+                  "endSolveNumber": 72938,
+                  "startTimestamp": 1796682008,
+                  "endTimestamp": 1797215555,
+                  "timestamp": 1797215555,
+                  "sessionName": "3x3",
+                  "precisionMs": 10,
+                  "kind": "ao1000"
+                },
+                {
+                  "timeMs": 9028.322222222223,
+                  "startSolveNumber": 71982,
+                  "endSolveNumber": 72981,
+                  "startTimestamp": 1796682875,
+                  "endTimestamp": 1797216631,
+                  "timestamp": 1797216631,
+                  "sessionName": "3x3",
+                  "precisionMs": 10,
+                  "kind": "ao1000"
+                },
+                {
+                  "timeMs": 9028.222222222223,
+                  "startSolveNumber": 71983,
+                  "endSolveNumber": 72982,
+                  "startTimestamp": 1796682929,
+                  "endTimestamp": 1797216646,
+                  "timestamp": 1797216646,
+                  "sessionName": "3x3",
+                  "precisionMs": 10,
+                  "kind": "ao1000"
+                },
+                {
+                  "timeMs": 9027.666666666666,
+                  "startSolveNumber": 71988,
+                  "endSolveNumber": 72987,
+                  "startTimestamp": 1796683056,
+                  "endTimestamp": 1797216746,
+                  "timestamp": 1797216746,
                   "sessionName": "3x3",
                   "precisionMs": 10,
                   "kind": "ao1000"

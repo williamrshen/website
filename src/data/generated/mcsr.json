@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "username": "uselessleaf",
-  "fetchedAt": "2026-12-14T20:56:55.566Z",
+  "fetchedAt": "2026-12-21T11:51:57.242Z",
   "stats": [
     {
       "label": "current elo",
-      "value": "1,211",
-      "detail": "rank #4,545 · Emerald I"
+      "value": "1,353",
+      "detail": "rank #2,402 · Emerald II"
     },
     {
       "label": "all-time best",
@@ -15,52 +15,40 @@
     },
     {
       "label": "ranked record",
-      "value": "400–370",
-      "detail": "51.9% win rate"
+      "value": "408–371",
+      "detail": "52.4% win rate"
     }
   ],
   "history": {
     "label": "ranked elo history",
     "points": [
       {
-        "label": "Aug 31, 2026",
-        "value": 1102
-      },
-      {
         "label": "Sep 1, 2026",
-        "value": 1121
-      },
-      {
-        "label": "Sep 1, 2026",
-        "value": 1121
-      },
-      {
-        "label": "Sep 1, 2026",
-        "value": 1142
+        "value": 1161
       },
       {
         "label": "Sep 18, 2026",
-        "value": 1101
+        "value": 1121
       },
       {
         "label": "Sep 21, 2026",
-        "value": 1118
+        "value": 1139
       },
       {
         "label": "Sep 21, 2026",
-        "value": 1118
+        "value": 1099
       },
       {
         "label": "Sep 24, 2026",
-        "value": 1180
+        "value": 1160
       },
       {
         "label": "Sep 30, 2026",
-        "value": 1200
+        "value": 1179
       },
       {
         "label": "Oct 1, 2026",
-        "value": 1179
+        "value": 1198
       },
       {
         "label": "Oct 1, 2026",
@@ -71,12 +59,12 @@
         "value": 1160
       },
       {
-        "label": "Oct 10, 2026",
-        "value": 1222
+        "label": "Oct 6, 2026",
+        "value": 1201
       },
       {
         "label": "Oct 10, 2026",
-        "value": 1219
+        "value": 1220
       },
       {
         "label": "Oct 11, 2026",
@@ -112,10 +100,10 @@
       },
       {
         "label": "Nov 5, 2026",
-        "value": 1154
+        "value": 1136
       },
       {
-        "label": "Nov 6, 2026",
+        "label": "Nov 8, 2026",
         "value": 1134
       },
       {
@@ -128,23 +116,23 @@
       },
       {
         "label": "Nov 13, 2026",
-        "value": 1120
+        "value": 1141
       },
       {
         "label": "Nov 13, 2026",
-        "value": 1181
+        "value": 1161
       },
       {
         "label": "Nov 14, 2026",
-        "value": 1121
-      },
-      {
-        "label": "Dec 2, 2026",
-        "value": 1118
+        "value": 1140
       },
       {
         "label": "Dec 4, 2026",
-        "value": 1118
+        "value": 1140
+      },
+      {
+        "label": "Dec 4, 2026",
+        "value": 1136
       },
       {
         "label": "Dec 4, 2026",
@@ -152,19 +140,31 @@
       },
       {
         "label": "Dec 5, 2026",
-        "value": 1133
+        "value": 1153
       },
       {
         "label": "Dec 5, 2026",
-        "value": 1111
+        "value": 1130
       },
       {
         "label": "Dec 5, 2026",
-        "value": 1152
+        "value": 1192
       },
       {
-        "label": "Dec 6, 2026",
-        "value": 1211
+        "label": "Dec 15, 2026",
+        "value": 1212
+      },
+      {
+        "label": "Dec 15, 2026",
+        "value": 1253
+      },
+      {
+        "label": "Dec 16, 2026",
+        "value": 1313
+      },
+      {
+        "label": "Dec 20, 2026",
+        "value": 1353
       }
     ]
   }
